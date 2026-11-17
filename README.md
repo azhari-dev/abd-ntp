@@ -1,0 +1,163 @@
+# Analisis Nilai Tukar Petani (NTP) Indonesia — Big Data 4V & Exploratory Data Analysis
+
+Repositori projek mata kuliah **Analisis Big Data (Semester 7)** yang berfokus pada pembuktian karakteristik **4V (Volume, Velocity, Variety, Veracity)**, pipeline ETL data resmi, analisis eksploratif (EDA), serta pengujian disparitas kesejahteraan petani antarprovinsi dan subsektor di Indonesia.
+
+---
+
+## 👥 Informasi Kelompok
+
+- **Mata Kuliah:** Analisis Big Data
+- **Semester:** 7
+- **Anggota Kelompok:**
+  1. **Muhammad Azhari** — NIM: `23-098`
+  2. *[Nama Anggota 2]* — NIM: `[NIM]`
+  3. *[Nama Anggota 3]* — NIM: `[NIM]`
+  *(Silakan lengkapi daftar nama anggota kelompok)*
+
+---
+
+## 📌 1. Latar Belakang & Konsep NTP
+
+**Nilai Tukar Petani (NTP)** merupakan rasio perbandingan antara indeks harga yang diterima petani ($I_t$) dengan indeks harga yang dibayar petani ($I_b$). NTP digunakan secara luas sebagai proksi daya beli dan kesejahteraan relatif petani.
+
+$$\text{NTP} = \left(\frac{I_t}{I_b}\right) \times 100$$
+
+$$\text{NTUP} = \left(\frac{I_t}{I_b\text{-BPPBM}}\right) \times 100$$
+
+- **$I_t$ (Indeks yang Diterima):** Fluktuasi harga jual komoditas hasil pertanian.
+- **$I_b$ (Indeks yang Dibayar):** Biaya konsumsi rumah tangga ($I_b\text{-KRT}$) dan biaya produksi & penambahan barang modal ($I_b\text{-BPPBM}$: bibit, pupuk, pestisida, upah buruh, sewa alat).
+- **Tahun Dasar:** $2018 = 100$.
+
+| Nilai NTP | Interpretasi Ekonomi |
+|---|---|
+| $\text{NTP} > 100$ | **Surplus:** Daya beli petani naik melampaui kenaikan biaya kebutuhan/produksi. |
+| $\text{NTP} = 100$ | **Impas:** Kenaikan harga jual sebanding dengan kenaikan biaya. |
+| $\text{NTP} < 100$ | **Defisit:** Kenaikan biaya hidup/produksi lebih cepat dibanding harga hasil tani. |
+
+---
+
+## 📊 2. Pemenuhan Karakteristik 4V Big Data
+
+| Dimensi | Bukti Implementasi pada Dataset Projek |
+|---|---|
+| **Volume** | **12.902 baris data** terstruktur pada `master_long.csv` yang mencakup 38 provinsi, level nasional, deret waktu multi-tahun, 8 subsektor, dan indikator silang (inflasi YoY & harga beras). |
+| **Velocity** | Survei Harga Perdesaan BPS & basis data Kementan diperbarui **secara rutin setiap bulan** (frekuensi bulanan 2018–2026), memungkinkan analisis tren musiman (*seasonality*). |
+| **Variety** | Keragaman multidimensi: **Spasial** (38 provinsi + nasional), **Temporal** (bulanan & tahunan), **Subsektor** (Tanaman Pangan, Hortikultura, Perkebunan Rakyat, Peternakan, Perikanan Tangkap, Pembudidayaan Ikan), dan **Multivariat** (It, Ib, NTP, NTUP, Inflasi YoY, Harga Beras). |
+| **Veracity** | Sumber data resmi dari **BPS** dan **Kementerian Pertanian RI**. Dilakukan audit integritas data: formula $I_t / I_b \times 100 = \text{NTP}$ diuji pada **2.756 titik observasi** dengan selisih rata-rata hanya **0,0039** (toleransi pembulatan resmi). |
+
+*Dokumentasi lengkap analisis 4V dapat dibaca di [docs/4V_Analisis_Big_Data.md](docs/4V_Analisis_Big_Data.md).*
+
+---
+
+## 🗂️ 3. Struktur Direktori Repositori
+
+```text
+.
+├── .gitignore                      # Konfigurasi file yang diabaikan Git
+├── README.md                       # Dokumentasi utama repositori
+├── requirements.txt                # Dependensi Python yang dibutuhkan
+│
+├── data/
+│   ├── source/                     # File mentah referensi resmi (PDF publikasi BPS)
+│   ├── raw/                        # Hasil unduh mentah terprogram (JSON/HTML)
+│   ├── processed/                  # Master dataset hasil ETL (master_long.csv, dll.)
+│   └── exports/                    # Hasil ekspor Excel (XLSX, ZIP)
+│
+├── notebooks/
+│   └── EDA_NTP.ipynb               # Jupyter Notebook utama analisis eksploratif data
+│
+├── output/
+│   └── figures/                    # 10 figur grafik visualisasi hasil analisis (PNG)
+│
+├── presentasi/
+│   ├── 23-098_Muhammad Azhari_NTP.pptx   # Slide presentasi (PowerPoint)
+│   ├── 23-098_Muhammad Azhari_NTP.pdf    # Versi dokumen PDF slide presentasi
+│   ├── 23-098_Muhammad Azhari_Ringkasan_NTP.pdf # Dokumen ringkasan eksekutif
+│   └── _preview/                         # Preview gambar per slide
+│
+├── docs/
+│   ├── README_NTP.md               # Catatan teknis & kamus data detail
+│   └── 4V_Analisis_Big_Data.md     # Pembahasan komprehensif 4V Big Data
+│
+└── _dev/                           # Skrip pipeline internal (ETL, scraping, parser)
+```
+
+---
+
+## ⚙️ 4. Panduan Menjalankan Projek (Setup Lokal)
+
+Bagi anggota kelompok yang ingin menjalankan kode di komputer lokal, ikuti langkah berikut:
+
+### 1. Clone Repositori
+```bash
+git clone https://github.com/USERNAME/analisis-big-data-ntp.git
+cd analisis-big-data-ntp
+```
+
+### 2. Buat dan Aktifkan Virtual Environment
+- **Windows (PowerShell):**
+  ```powershell
+  python -m venv .venv
+  .venv\Scripts\Activate.ps1
+  ```
+- **macOS / Linux:**
+  ```bash
+  python3 -m venv .venv
+  source .venv/bin/activate
+  ```
+
+### 3. Install Dependensi
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Menjalankan Notebook Analisis (EDA)
+```bash
+jupyter notebook notebooks/EDA_NTP.ipynb
+```
+
+---
+
+## 📈 5. Temuan Utama Analisis (Key Insights)
+
+1. **Tren Kesejahteraan Menanjak:** Secara nasional, rata-rata NTP antarprovinsi mengalami peningkatan dari **≈99 pada 2018** menjadi **≈124 pada 2025**, menunjukkan perbaikan daya beli relatif petani secara agregat.
+2. **Kesenjangan / Disparitas Wilayah Tinggi:** Terdapat rentang kesenjangan hingga **≈105 poin** pada tahun 2025. Wilayah sentra perkebunan sawit/karet (seperti Riau, Jambi, Bengkulu) mencatat NTP tertinggi (>180–200), sementara kawasan timur (Maluku, Papua) berada di rentang bawah.
+3. **Ketimpangan Antar-Subsektor:** Subsektor **Tanaman Perkebunan Rakyat (TPR)** menjadi pendorong utama surplus (NTP ≈142), sementara subsektor **Pembudidayaan Ikan** dan **Tanaman Pangan** relatif rentan dengan margin surplus yang jauh lebih tipis (NTP ≈102–108).
+4. **Pola Musiman (*Seasonality*):** Terjadi tekanan musiman pada indeks harga yang diterima ($I_t$) saat masa panen raya berlangsung (Maret–Mei), yang kemudian kembali naik pada akhir tahun seiring meningkatnya permintaan konsumsi.
+
+---
+
+## 🤝 6. Panduan Kolaborasi Git untuk Anggota Tim
+
+Agar pengerjaan tugas bersama tidak menimbulkan *merge conflict*:
+
+1. **Tarik perubahan terbaru sebelum mulai bekerja:**
+   ```bash
+   git checkout main
+   git pull origin main
+   ```
+2. **Buat branch baru untuk tugas/fitur Anda:**
+   ```bash
+   git checkout -b feature/nama-fitur
+   # contoh: git checkout -b feature/model-clustering
+   ```
+3. **Commit perubahan secara berkala:**
+   ```bash
+   git add .
+   git commit -m "feat: menambahkan visualisasi korelasi inflasi dan ntp"
+   git push origin feature/nama-fitur
+   ```
+4. **Buka Pull Request (PR):**
+   Buka PR di halaman GitHub repositori untuk direview dan digabungkan (*merge*) ke branch `main`.
+5. **Catatan File Notebook (`.ipynb`):**
+   Disarankan membuat notebook terpisah jika mengerjakan modul baru, atau jalankan **"Clear All Outputs"** sebelum commit jika mengedit notebook bersama untuk meminimalkan conflict JSON.
+
+---
+
+## 📚 7. Referensi Sumber Data
+
+- **Badan Pusat Statistik (BPS):**
+  - *Statistik Nilai Tukar Petani 2025* (No. Publikasi: `06200.26007`, ISSN: `1829-8834`)
+  - Tabel Statistik Bulanan NTP & Inflasi: [https://www.bps.go.id](https://www.bps.go.id)
+- **Kementerian Pertanian Republik Indonesia:**
+  - Basis Data Nilai Tukar Petani: [https://11ap.pertanian.go.id/ntp](https://11ap.pertanian.go.id/ntp)
