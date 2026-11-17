@@ -1,0 +1,25 @@
+<br />
+<b>Notice</b>:  session_start(): Ignoring session_start() because a session is already active in <b>/var/www/11ap.pertanian.go.id/public_html/ntp/func/login.php</b> on line <b>2</b><br />
+<br />
+  <p class="lead" align="center"><strong>Perkembangan IT, IB dan NTP Nasional Bulanan Tahun 2025<br /> Tahun Dasar 2018 = 100
+  </strong></p>
+
+<table class="table table-bordered table-hover" border="1">
+	<tr>
+    <td rowspan="2"><div align="center"><strong>Provinsi</strong></div></td>
+    	<td colspan='4'><div align='center'><strong>Jan</strong></div></td><td colspan='4'><div align='center'><strong>Feb</strong></div></td><td colspan='4'><div align='center'><strong>Mar</strong></div></td><td colspan='4'><div align='center'><strong>Apr</strong></div></td><td colspan='4'><div align='center'><strong>Mei</strong></div></td><td colspan='4'><div align='center'><strong>Jun</strong></div></td><td colspan='4'><div align='center'><strong>Jul</strong></div></td><td colspan='4'><div align='center'><strong>Agu</strong></div></td><td colspan='4'><div align='center'><strong>Sep</strong></div></td><td colspan='4'><div align='center'><strong>Okt</strong></div></td><td colspan='4'><div align='center'><strong>Nov</strong></div></td><td colspan='4'><div align='center'><strong>Des</strong></div></td>
+   	<td colspan="4"><div align='center'><strong>Rata-rata</strong></div></td>
+    </tr>  
+	<tr>
+    	<td><div align='center'><strong>IT</strong></div></td><td><div align='center'><strong>IB</strong></div></td><td><div align='center'><strong>NTP</strong></div></td><td><div align='center'><strong>NTUP</strong></div></td><td><div align='center'><strong>IT</strong></div></td><td><div align='center'><strong>IB</strong></div></td><td><div align='center'><strong>NTP</strong></div></td><td><div align='center'><strong>NTUP</strong></div></td><td><div align='center'><strong>IT</strong></div></td><td><div align='center'><strong>IB</strong></div></td><td><div align='center'><strong>NTP</strong></div></td><td><div align='center'><strong>NTUP</strong></div></td><td><div align='center'><strong>IT</strong></div></td><td><div align='center'><strong>IB</strong></div></td><td><div align='center'><strong>NTP</strong></div></td><td><div align='center'><strong>NTUP</strong></div></td><td><div align='center'><strong>IT</strong></div></td><td><div align='center'><strong>IB</strong></div></td><td><div align='center'><strong>NTP</strong></div></td><td><div align='center'><strong>NTUP</strong></div></td><td><div align='center'><strong>IT</strong></div></td><td><div align='center'><strong>IB</strong></div></td><td><div align='center'><strong>NTP</strong></div></td><td><div align='center'><strong>NTUP</strong></div></td><td><div align='center'><strong>IT</strong></div></td><td><div align='center'><strong>IB</strong></div></td><td><div align='center'><strong>NTP</strong></div></td><td><div align='center'><strong>NTUP</strong></div></td><td><div align='center'><strong>IT</strong></div></td><td><div align='center'><strong>IB</strong></div></td><td><div align='center'><strong>NTP</strong></div></td><td><div align='center'><strong>NTUP</strong></div></td><td><div align='center'><strong>IT</strong></div></td><td><div align='center'><strong>IB</strong></div></td><td><div align='center'><strong>NTP</strong></div></td><td><div align='center'><strong>NTUP</strong></div></td><td><div align='center'><strong>IT</strong></div></td><td><div align='center'><strong>IB</strong></div></td><td><div align='center'><strong>NTP</strong></div></td><td><div align='center'><strong>NTUP</strong></div></td><td><div align='center'><strong>IT</strong></div></td><td><div align='center'><strong>IB</strong></div></td><td><div align='center'><strong>NTP</strong></div></td><td><div align='center'><strong>NTUP</strong></div></td><td><div align='center'><strong>IT</strong></div></td><td><div align='center'><strong>IB</strong></div></td><td><div align='center'><strong>NTP</strong></div></td><td><div align='center'><strong>NTUP</strong></div></td><td><div align='center'><strong>IT</strong></div></td><td><div align='center'><strong>IB</strong></div></td><td><div align='center'><strong>NTP</strong></div></td><td><div align='center'><strong>NTUP</strong></div></td>     
+   </tr>
+   <br />
+<b>Warning</b>:  mysql_query(): No such file or directory in <b>/var/www/11ap.pertanian.go.id/public_html/ntp/provgab_bln_excel.php</b> on line <b>78</b><br />
+<br />
+<b>Warning</b>:  mysql_query(): A link to the server could not be established in <b>/var/www/11ap.pertanian.go.id/public_html/ntp/provgab_bln_excel.php</b> on line <b>78</b><br />
+<br />
+<b>Fatal error</b>:  Uncaught TypeError: mysql_fetch_array(): Argument #1 ($result) must be of type resource, bool given in /var/www/11ap.pertanian.go.id/public_html/ntp/provgab_bln_excel.php:79
+Stack trace:
+#0 /var/www/11ap.pertanian.go.id/public_html/ntp/provgab_bln_excel.php(79): mysql_fetch_array()
+#1 {main}
+  thrown in <b>/var/www/11ap.pertanian.go.id/public_html/ntp/provgab_bln_excel.php</b> on line <b>79</b><br />

@@ -1,0 +1,125 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="
+  default-src 'self' *.bps.go.id data:;
+script-src 'report-sample' 'self' https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.10.0/js/bootstrap-datepicker.min.js https://code.jquery.com/jquery-3.7.0.min.js https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js 'unsafe-inline';
+
+  style-src 'report-sample' 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://fonts.googleapis.com 'unsafe-inline';
+  
+  object-src 'none';
+  base-uri 'self';
+  connect-src 'self';
+  font-src 'self' data: https://cdn.jsdelivr.net https://fonts.gstatic.com;
+  frame-src 'self';
+  manifest-src 'self';
+  media-src 'self';
+  worker-src 'none';
+">
+
+
+
+    <meta name="description" content="AllStats Search merupakan situs pencarian data statistik BPS">
+    <meta name="keywords" content="AllStats, Badan Pusat Statistik, Statistik, Tabel, Publikasi, BPS, AllStats Search, Search">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#003C80">
+
+    <title>AllStats Search</title>
+    <link href="assets/css/main.css" rel="stylesheet">
+    <link  rel="stylesheet"  href="https://searchengine.web.bps.go.id/assets/css/swiper-bundle.min.css"/>
+    <link rel='shortcut icon' type='image/ico' href='assets/img/allstats.ico'>
+    <link rel="icon" type="image/x-icon" href='assets/img/allstats.ico'>
+    <link href="https://searchengine.web.bps.go.id/assets/css/select2.min.css" rel="stylesheet" />
+    <link href="https://searchengine.web.bps.go.id/assets/css/bootstrap-datepicker.min.css" rel="stylesheet" />
+  </head>
+  <body><nav class="navbar bg-dark py-3" data-bs-theme="dark">
+        <div class="container-xl">
+            <img class="img-fluid logo-brand me-auto" src="assets/img/allstats-logo-dark.webp">
+            <img class="img-fluid logo-brand" src="assets/img/bps-logo-dark.webp">
+        </div>
+    </nav>    <header class="header-bg py-5">
+        <div class="container-xl py-5">
+            <h1 class="display-5 text-white text-center fw-semibold pt-5 pb-4">Temukan Data<br>Semudah Mungkin</h1>
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-6 offset-lg-3 col-12 mb-3 bg-white p-1 rounded-3">
+                        <form action="search" method="get">
+                        <div class="input-group">
+                            <input id="q" type="text" name="q" class="form-control bg-white border-0" style="outline:none" placeholder="Cari data statistik disini...">
+                            <button type="submit" class="btn btn-info rounded-3 text-white" type="button"><i class="bi bi-search"></i></button>
+                        </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+                        <div id="stats" class="carousel slide carousel-fade" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <p class="text-white text-center mb-5">Sekitar <span class="fw-semibold">1.386.000</span> data statistik tersedia di sini.</p>
+                </div>
+                <div class="carousel-item"><p class="text-white text-center mb-5">Sekitar <span class="fw-semibold">273</span> Variabel Data Mikro tersedia di sini.</p></div><div class="carousel-item"><p class="text-white text-center mb-5">Sekitar <span class="fw-semibold">245.500</span> Publikasi tersedia di sini.</p></div><div class="carousel-item"><p class="text-white text-center mb-5">Sekitar <span class="fw-semibold">115.547</span> Metadata tersedia di sini.</p></div><div class="carousel-item"><p class="text-white text-center mb-5">Sekitar <span class="fw-semibold">0</span> Tabel SIMDASI tersedia di sini.</p></div><div class="carousel-item"><p class="text-white text-center mb-5">Sekitar <span class="fw-semibold">349.639</span> Tabel Statis tersedia di sini.</p></div><div class="carousel-item"><p class="text-white text-center mb-5">Sekitar <span class="fw-semibold">0</span> Indikator tersedia di sini.</p></div><div class="carousel-item"><p class="text-white text-center mb-5">Sekitar <span class="fw-semibold">259.818</span> Berita Resmi Statistik tersedia di sini.</p></div><div class="carousel-item"><p class="text-white text-center mb-5">Sekitar <span class="fw-semibold">288.093</span> Infografis tersedia di sini.</p></div><div class="carousel-item"><p class="text-white text-center mb-5">Sekitar <span class="fw-semibold">127.480</span> Berita Kegiatan tersedia di sini.</p></div><div class="carousel-item"><p class="text-white text-center mb-5">Sekitar <span class="fw-semibold">0</span> KBLI 2020 tersedia di sini.</p></div><div class="carousel-item"><p class="text-white text-center mb-5">Sekitar <span class="fw-semibold">0</span> KBLI 2017 tersedia di sini.</p></div><div class="carousel-item"><p class="text-white text-center mb-5">Sekitar <span class="fw-semibold">0</span> KBLI 2015 tersedia di sini.</p></div><div class="carousel-item"><p class="text-white text-center mb-5">Sekitar <span class="fw-semibold">0</span> KBLI 2009 tersedia di sini.</p></div><div class="carousel-item"><p class="text-white text-center mb-5">Sekitar <span class="fw-semibold">0</span> KBKI 2015 tersedia di sini.</p></div><div class="carousel-item"><p class="text-white text-center mb-5">Sekitar <span class="fw-semibold">0</span> Glosarium tersedia di sini.</p></div>            </div>
+            </div>
+            <!-- Swiper -->
+            <!-- <div class="swiper-container">
+                <div class="swiper mySwiper w-100 h-100 py-5">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide" style="height: auto"><div class="card border-0 rounded-4 p-2 h-100"><div class="card-body text-center pt-4"><span class="text-success fs-1 pt-3"><i class="bi bi-database-fill"></i></span><h5 class="text-dark mt-3 mb-0">273</h5><p class="text-body-secondary mb-0">Variabel Data Mikro</p></div></div></div><div class="swiper-slide" style="height: auto"><div class="card border-0 rounded-4 p-2 h-100"><div class="card-body text-center pt-4"><span class="text-success fs-1 pt-3"><i class="bi bi-book-fill"></i></span><h5 class="text-dark mt-3 mb-0">245.500</h5><p class="text-body-secondary mb-0">Publikasi</p></div></div></div><div class="swiper-slide" style="height: auto"><div class="card border-0 rounded-4 p-2 h-100"><div class="card-body text-center pt-4"><span class="text-success fs-1 pt-3"><i class="bi bi-info-circle-fill"></i></span><h5 class="text-dark mt-3 mb-0">115.547</h5><p class="text-body-secondary mb-0">Metadata</p></div></div></div><div class="swiper-slide" style="height: auto"><div class="card border-0 rounded-4 p-2 h-100"><div class="card-body text-center pt-4"><span class="text-success fs-1 pt-3"><i class="bi bi-file-spreadsheet-fill"></i></span><h5 class="text-dark mt-3 mb-0">0</h5><p class="text-body-secondary mb-0">Tabel SIMDASI</p></div></div></div><div class="swiper-slide" style="height: auto"><div class="card border-0 rounded-4 p-2 h-100"><div class="card-body text-center pt-4"><span class="text-success fs-1 pt-3"><i class="bi bi-file-spreadsheet-fill"></i></span><h5 class="text-dark mt-3 mb-0">349.639</h5><p class="text-body-secondary mb-0">Tabel Statis</p></div></div></div><div class="swiper-slide" style="height: auto"><div class="card border-0 rounded-4 p-2 h-100"><div class="card-body text-center pt-4"><span class="text-success fs-1 pt-3"><i class="bi bi-file-spreadsheet-fill"></i></span><h5 class="text-dark mt-3 mb-0">0</h5><p class="text-body-secondary mb-0">Indikator</p></div></div></div><div class="swiper-slide" style="height: auto"><div class="card border-0 rounded-4 p-2 h-100"><div class="card-body text-center pt-4"><span class="text-success fs-1 pt-3"><i class="bi bi-clipboard2-data-fill"></i></span><h5 class="text-dark mt-3 mb-0">259.818</h5><p class="text-body-secondary mb-0">Berita Resmi Statistik</p></div></div></div><div class="swiper-slide" style="height: auto"><div class="card border-0 rounded-4 p-2 h-100"><div class="card-body text-center pt-4"><span class="text-success fs-1 pt-3"><i class="bi bi-image-fill"></i></span><h5 class="text-dark mt-3 mb-0">288.093</h5><p class="text-body-secondary mb-0">Infografis</p></div></div></div><div class="swiper-slide" style="height: auto"><div class="card border-0 rounded-4 p-2 h-100"><div class="card-body text-center pt-4"><span class="text-success fs-1 pt-3"><i class="bi bi-newspaper"></i></span><h5 class="text-dark mt-3 mb-0">127.480</h5><p class="text-body-secondary mb-0">Berita Kegiatan</p></div></div></div><div class="swiper-slide" style="height: auto"><div class="card border-0 rounded-4 p-2 h-100"><div class="card-body text-center pt-4"><span class="text-success fs-1 pt-3"><i class="bi bi-stack"></i></span><h5 class="text-dark mt-3 mb-0">0</h5><p class="text-body-secondary mb-0">KBLI 2020</p></div></div></div><div class="swiper-slide" style="height: auto"><div class="card border-0 rounded-4 p-2 h-100"><div class="card-body text-center pt-4"><span class="text-success fs-1 pt-3"><i class="bi bi-stack"></i></span><h5 class="text-dark mt-3 mb-0">0</h5><p class="text-body-secondary mb-0">KBLI 2017</p></div></div></div><div class="swiper-slide" style="height: auto"><div class="card border-0 rounded-4 p-2 h-100"><div class="card-body text-center pt-4"><span class="text-success fs-1 pt-3"><i class="bi bi-stack"></i></span><h5 class="text-dark mt-3 mb-0">0</h5><p class="text-body-secondary mb-0">KBLI 2015</p></div></div></div><div class="swiper-slide" style="height: auto"><div class="card border-0 rounded-4 p-2 h-100"><div class="card-body text-center pt-4"><span class="text-success fs-1 pt-3"><i class="bi bi-stack"></i></span><h5 class="text-dark mt-3 mb-0">0</h5><p class="text-body-secondary mb-0">KBLI 2009</p></div></div></div><div class="swiper-slide" style="height: auto"><div class="card border-0 rounded-4 p-2 h-100"><div class="card-body text-center pt-4"><span class="text-success fs-1 pt-3"><i class="bi bi-stack"></i></span><h5 class="text-dark mt-3 mb-0">0</h5><p class="text-body-secondary mb-0">KBKI 2015</p></div></div></div><div class="swiper-slide" style="height: auto"><div class="card border-0 rounded-4 p-2 h-100"><div class="card-body text-center pt-4"><span class="text-success fs-1 pt-3"><i class="bi bi-stars"></i></span><h5 class="text-dark mt-3 mb-0">0</h5><p class="text-body-secondary mb-0">Glosarium</p></div></div></div>                    </div>
+                </div>
+                <div class="swiper-button-next">
+                    <img src="assets/img/swiper-right.svg">
+                </div>
+                <div class="swiper-button-prev d-inline-block">
+                    <img src="assets/img/swiper-left.svg">
+                </div>
+                <div class="swiper-pagination"></div>
+            </div> -->
+
+
+        </div>
+    </header><script src="https://searchengine.web.bps.go.id/assets/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      // Set focus on the input field when the page loads
+      document.querySelector("#q").focus();
+    });
+    const myCarouselElement = document.querySelector('#stats')
+
+const carousel = new bootstrap.Carousel(myCarouselElement, {
+  interval: 3000,
+  touch: false
+})
+    // var swiper = new Swiper(".mySwiper", {
+    //   rewind: true,
+    //   autoplay: {
+    //     delay: 2000
+    //   },
+    //   breakpoints: {
+    //     1140: {
+    //       slidesPerView: 5,
+    //       spaceBetween: 16,
+    //     },
+    //     768: {
+    //       slidesPerView: 3,
+    //       spaceBetween: 12,
+    //     },
+    //     576: {
+    //       slidesPerView: 2,
+    //       spaceBetween: 8,
+    //     },
+    // },
+    //   pagination: {
+    //     el: ".swiper-pagination",
+    //     clickable: true,
+    //     dynamicBullets: true,
+    //   },
+    //   navigation: {
+    //     nextEl: ".swiper-button-next",
+    //     prevEl: ".swiper-button-prev",
+    //   },
+    // });
+    </script></body>
+</html>

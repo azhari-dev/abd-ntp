@@ -1,0 +1,504 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="
+  default-src 'self' *.bps.go.id data:;
+script-src 'report-sample' 'self' https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.10.0/js/bootstrap-datepicker.min.js https://code.jquery.com/jquery-3.7.0.min.js https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js 'unsafe-inline';
+
+  style-src 'report-sample' 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://fonts.googleapis.com 'unsafe-inline';
+  
+  object-src 'none';
+  base-uri 'self';
+  connect-src 'self';
+  font-src 'self' data: https://cdn.jsdelivr.net https://fonts.gstatic.com;
+  frame-src 'self';
+  manifest-src 'self';
+  media-src 'self';
+  worker-src 'none';
+">
+
+
+
+    <meta name="description" content="AllStats Search merupakan situs pencarian data statistik BPS">
+    <meta name="keywords" content="AllStats, Badan Pusat Statistik, Statistik, Tabel, Publikasi, BPS, AllStats Search, Search">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#003C80">
+
+    <title>nilai tukar petani - AllStats Search</title>
+    <link href="assets/css/main.css" rel="stylesheet">
+    <link  rel="stylesheet"  href="https://searchengine.web.bps.go.id/assets/css/swiper-bundle.min.css"/>
+    <link rel='shortcut icon' type='image/ico' href='assets/img/allstats.ico'>
+    <link rel="icon" type="image/x-icon" href='assets/img/allstats.ico'>
+    <link href="https://searchengine.web.bps.go.id/assets/css/select2.min.css" rel="stylesheet" />
+    <link href="https://searchengine.web.bps.go.id/assets/css/bootstrap-datepicker.min.css" rel="stylesheet" />
+  </head>
+  <body><nav class="container-fluid bg-dark pt-4">
+        <div class="row">
+            <div class="col-lg-2 col-12 d-flex px-lg-4">
+                <a class="text-right ms-lg-auto" href="http://searchengine.web.bps.go.id/"><img class="img-fluid logo-brand mb-3" src="assets/img/allstats-logo-dark.webp"></a>
+            </div>
+            <div class="col-lg-9 col-12 px-lg-0 px-4">
+                <div class="row h-100">
+                    <div class="col-lg-6 col-12 mb-3 p-1 rounded-3 my-auto bg-white">
+                        <form onsubmit="changeQ(); return false;">
+                          <div class="input-group">
+                            <input type="text" id="q" name="q" class="form-control border-0" style="outline:none;" value="nilai tukar petani">
+                            <button type="submit" class="btn btn-info rounded-2 text-white" type="button"><i class="bi bi-search"></i></button>
+                          </div>
+                        </form>
+                    </div>
+                    <div class="col-12">
+                            <ul class="nav nav-underline" data-bs-theme="dark">
+                                <li class="nav-item">
+                                  <a onclick="changeContent('all')" class="nav-link text-white active px-lg-3 px-2" aria-current="page" href="#">Semua <i class="bi bi-grid-1x2-fill ms-2"></i></a>
+                                </li>
+                                <li class="nav-item">
+                                  <a onclick="changeContent('publication')" class="nav-link text-white  px-lg-3 px-2" href="#">Publikasi<i class="bi bi-book ms-2"></i></a>
+                                </li>
+                                <li class="nav-item">
+                                  <a onclick="changeContent('table')" class="nav-link text-white  px-lg-3 px-2" href="#">Tabel <i class="bi bi-file-spreadsheet ms-2"></i></a>
+                                </li>
+                                <li class="nav-item d-none d-lg-block">
+                                  <a onclick="changeContent('pressrelease')" class="nav-link text-white  px-lg-3 px-2" href="#"  data-bs-toggle="tooltip" data-bs-title="Berita Resmi Statistik" data-bs-placement="bottom">BRS <i class="bi bi-clipboard2-data ms-2"></i></a>
+                                </li>
+                                <li class="nav-item d-none d-lg-block">
+                                  <a onclick="changeContent('infographic')" class="nav-link text-white  px-lg-3 px-2" href="#">Infografis <i class="bi bi-image ms-2"></i></a>
+                                </li>
+                                <li class="nav-item d-none d-lg-block">
+                                  <!--<a onclick="changeContent('news')" class="nav-link text-white  px-lg-3 px-2" href="#">Berita <i class="bi bi-file-earmark-richtext ms-2"></i></a>-->
+                                  <a onclick="changeContent('microdata')" class="nav-link text-white  px-lg-3 px-2" href="#">Data Mikro <i class="bi bi-folder ms-2"></i></a>
+                                </li>
+                                <li class="nav-item dropdown" data-bs-theme="light">
+                                    <a class="nav-link dropdown-toggle  text-white px-lg-3 px-2 d-none d-lg-block" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false">Lainnya</a>
+                                    <a class="nav-link dropdown-toggle  text-white px-lg-3 px-2 d-block d-lg-none" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false">Lainnya</a>
+                                    <ul class="dropdown-menu shadow-sm border-0">
+                                      <li><a onclick="changeContent('pressrelease')" class="dropdown-item  d-block d-lg-none" href="#">Berita Kegiatan Statistik</a></li>
+                                      <li><a onclick="changeContent('infographic')" class="dropdown-item  d-block d-lg-none" href="#">Infografis</a></li>
+                                      <li><a onclick="changeContent('news')" class="dropdown-item  d-block d-lg-none" href="#">Berita Kegiatan</a></li>
+                                      <!--<li><a onclick="changeContent('metadata')" class="dropdown-item " href="#">Metadata</a></li>-->
+                                      <li><hr class="dropdown-divider d-block d-lg-none"></li>
+                                      <li><a onclick="changeContent('glosarium')" class="dropdown-item " href="#">Metadata</a></li>
+                                      <li><a onclick="changeContent('news')" class="dropdown-item " href="#">Berita Kegiatan</a></li>
+                                      <!-- <li><hr class="dropdown-divider"></li>
+                                      <li><a onclick="changeContent('kbli2020')" class="dropdown-item " href="#">KBLI 2020</a></li>
+                                      <li><a onclick="changeContent('kbli2017')" class="dropdown-item " href="#">KBLI 2017</a></li>
+                                      <li><a onclick="changeContent('kbli2015')" class="dropdown-item " href="#">KBLI 2015</a></li>
+                                      <li><a onclick="changeContent('kbli2009')" class="dropdown-item " href="#">KBLI 2009</a></li>
+                                      <li><hr class="dropdown-divider"></li>
+                                      <li><a onclick="changeContent('kbki2015')" class="dropdown-item " href="#">KBKI 2015</a></li> -->
+                                      
+                                      <!--<li><a onclick="changeContent('regulation')" class="dropdown-item " href="#">Peraturan</a></li>-->
+                                      
+                                    </ul>
+                                  </li>
+                            </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+      </nav><div class="container-fluid">
+        <div class="row">
+            <div class="col-lg-2 col-12 shadow-sm">
+              <div class="sticky-top">
+                <div class="accordion" id="accordionfilter">
+                  <div class="accordion-item border-0 shadow-0">
+                    <div class="d-block d-lg-none">
+                      <button class="accordion-button collapsed bg-white" type="button" data-bs-toggle="collapse" data-bs-target="#filter" aria-expanded="true" aria-controls="filter">
+                        <h6 class="fw-semibold text-dark mb-0"><i class="bi bi-funnel-fill"></i> Filter Pencarian</h6>
+                      </button>
+                    </div>
+                    <h6 class="fw-semibold text-dark mb-0 p-3 d-none d-lg-block"><i class="bi bi-funnel-fill"></i> Filter Pencarian</h6>
+                    <div id="filter" class="accordion-collapse collapse show pb-3" data-bs-parent="#accordionfilter">
+                      <div class="accordion-body p-0">
+                      <div class="p-3 bg-light rounded-4">
+                                  <div class="mb-3">
+                                    <label for="mfd" class="form-label w-100">Pilih Wilayah</label>
+                                    <select onchange="changeWilayah();" id="mfd" name="mfd" class="form-select w-100 border-0" aria-label="Pilih Wilayah">
+                                      <option  value="all" selected>Semua Wilayah</option>
+                                      <option value="0000">BPS Pusat</option><option value="1100">BPS Provinsi Aceh</option><option value="1101">BPS Kab. Simeulue</option><option value="1102">BPS Kab. Aceh Singkil</option><option value="1103">BPS Kab. Aceh Selatan</option><option value="1104">BPS Kab. Aceh Tenggara</option><option value="1105">BPS Kab. Aceh Timur</option><option value="1106">BPS Kab. Aceh Tengah</option><option value="1107">BPS Kab. Aceh Barat</option><option value="1108">BPS Kab. Aceh Besar</option><option value="1109">BPS Kab. Pidie</option><option value="1110">BPS Kab. Bireuen</option><option value="1111">BPS Kab. Aceh Utara</option><option value="1112">BPS Kab. Aceh Barat Daya</option><option value="1113">BPS Kab. Gayo Lues</option><option value="1114">BPS Kab. Aceh Tamiang</option><option value="1115">BPS Kab. Nagan Raya</option><option value="1116">BPS Kab. Aceh Jaya</option><option value="1117">BPS Kab. Bener Meriah</option><option value="1118">BPS Kab. Pidie Jaya</option><option value="1171">BPS Kota Banda Aceh</option><option value="1172">BPS Kota Sabang</option><option value="1173">BPS Kota Langsa</option><option value="1174">BPS Kota Lhokseumawe</option><option value="1175">BPS Kota Subulussalam</option><option value="1200">BPS Provinsi Sumatera Utara</option><option value="1201">BPS Kab. Nias</option><option value="1202">BPS Kab. Mandailing Natal</option><option value="1203">BPS Kab. Tapanuli Selatan</option><option value="1204">BPS Kab. Tapanuli Tengah</option><option value="1205">BPS Kab. Tapanuli Utara</option><option value="1206">BPS Kab. Toba</option><option value="1207">BPS Kab. Labuhan Batu</option><option value="1208">BPS Kab. Asahan</option><option value="1209">BPS Kab. Simalungun</option><option value="1210">BPS Kab. Dairi</option><option value="1211">BPS Kab. Karo</option><option value="1212">BPS Kab. Deli Serdang</option><option value="1213">BPS Kab. Langkat</option><option value="1214">BPS Kab. Nias Selatan</option><option value="1215">BPS Kab. Humbang Hasundutan</option><option value="1216">BPS Kab. Pakpak Bharat</option><option value="1217">BPS Kab. Samosir</option><option value="1218">BPS Kab. Serdang Bedagai</option><option value="1219">BPS Kab. Batu Bara</option><option value="1220">BPS Kab. Padang Lawas Utara</option><option value="1221">BPS Kab. Padang Lawas</option><option value="1222">BPS Kab. Labuhan Batu Selatan</option><option value="1223">BPS Kab. Labuhan Batu Utara</option><option value="1224">BPS Kab. Nias Utara</option><option value="1225">BPS Kab. Nias Barat</option><option value="1271">BPS Kota Sibolga</option><option value="1272">BPS Kota Tanjung Balai</option><option value="1273">BPS Kota Pematang Siantar</option><option value="1274">BPS Kota Tebing Tinggi</option><option value="1275">BPS Kota Medan</option><option value="1276">BPS Kota Binjai</option><option value="1277">BPS Kota Padangsidimpuan</option><option value="1278">BPS Kota Gunungsitoli</option><option value="1300">BPS Provinsi Sumatera Barat</option><option value="1301">BPS Kab. Kepulauan Mentawai</option><option value="1302">BPS Kab. Pesisir Selatan</option><option value="1303">BPS Kab. Solok</option><option value="1304">BPS Kab. Sijunjung</option><option value="1305">BPS Kab. Tanah Datar</option><option value="1306">BPS Kab. Padang Pariaman</option><option value="1307">BPS Kab. Agam</option><option value="1308">BPS Kab. Lima Puluh Kota</option><option value="1309">BPS Kab. Pasaman</option><option value="1310">BPS Kab. Solok Selatan</option><option value="1311">BPS Kab. Dharmasraya</option><option value="1312">BPS Kab. Pasaman Barat</option><option value="1371">BPS Kota Padang</option><option value="1372">BPS Kota Solok</option><option value="1373">BPS Kota Sawah Lunto</option><option value="1374">BPS Kota Padang Panjang</option><option value="1375">BPS Kota Bukittinggi</option><option value="1376">BPS Kota Payakumbuh</option><option value="1377">BPS Kota Pariaman</option><option value="1400">BPS Provinsi Riau</option><option value="1401">BPS Kab. Kuantan Singingi</option><option value="1402">BPS Kab. Indragiri Hulu</option><option value="1403">BPS Kab. Indragiri Hilir</option><option value="1404">BPS Kab. Pelalawan</option><option value="1405">BPS Kab. S I A K</option><option value="1406">BPS Kab. Kampar</option><option value="1407">BPS Kab. Rokan Hulu</option><option value="1408">BPS Kab. Bengkalis</option><option value="1409">BPS Kab. Rokan Hilir</option><option value="1410">BPS Kab. Kepulauan Meranti</option><option value="1471">BPS Kota Pekanbaru</option><option value="1473">BPS Kota D U M A I</option><option value="1500">BPS Provinsi Jambi</option><option value="1501">BPS Kab. Kerinci</option><option value="1502">BPS Kab. Merangin</option><option value="1503">BPS Kab. Sarolangun</option><option value="1504">BPS Kab. Batang Hari</option><option value="1505">BPS Kab. Muaro Jambi</option><option value="1506">BPS Kab. Tanjung Jabung Timur</option><option value="1507">BPS Kab. Tanjung Jabung Barat</option><option value="1508">BPS Kab. Tebo</option><option value="1509">BPS Kab. Bungo</option><option value="1571">BPS Kota Jambi</option><option value="1572">BPS Kota Sungai Penuh</option><option value="1600">BPS Provinsi Sumatera Selatan</option><option value="1601">BPS Kab. Ogan Komering Ulu</option><option value="1602">BPS Kab. Ogan Komering Ilir</option><option value="1603">BPS Kab. Muara Enim</option><option value="1604">BPS Kab. Lahat</option><option value="1605">BPS Kab. Musi Rawas</option><option value="1606">BPS Kab. Musi Banyuasin</option><option value="1607">BPS Kab. Banyu Asin</option><option value="1608">BPS Kab. Ogan Komering Ulu Selatan</option><option value="1609">BPS Kab. Ogan Komering Ulu Timur</option><option value="1610">BPS Kab. Ogan Ilir</option><option value="1611">BPS Kab. Empat Lawang</option><option value="1612">BPS Kab. Penukal Abab Lematang Ilir</option><option value="1613">BPS Kab. Musi Rawas Utara</option><option value="1671">BPS Kota Palembang</option><option value="1672">BPS Kota Prabumulih</option><option value="1673">BPS Kota Pagar Alam</option><option value="1674">BPS Kota Lubuklinggau</option><option value="1700">BPS Provinsi Bengkulu</option><option value="1701">BPS Kab. Bengkulu Selatan</option><option value="1702">BPS Kab. Rejang Lebong</option><option value="1703">BPS Kab. Bengkulu Utara</option><option value="1704">BPS Kab. Kaur</option><option value="1705">BPS Kab. Seluma</option><option value="1706">BPS Kab. Mukomuko</option><option value="1707">BPS Kab. Lebong</option><option value="1708">BPS Kab. Kepahiang</option><option value="1709">BPS Kab. Bengkulu Tengah</option><option value="1771">BPS Kota Bengkulu</option><option value="1800">BPS Provinsi Lampung</option><option value="1801">BPS Kab. Lampung Barat</option><option value="1802">BPS Kab. Tanggamus</option><option value="1803">BPS Kab. Lampung Selatan</option><option value="1804">BPS Kab. Lampung Timur</option><option value="1805">BPS Kab. Lampung Tengah</option><option value="1806">BPS Kab. Lampung Utara</option><option value="1807">BPS Kab. Way Kanan</option><option value="1808">BPS Kab. Tulangbawang</option><option value="1809">BPS Kab. Pesawaran</option><option value="1810">BPS Kab. Pringsewu</option><option value="1811">BPS Kab. Mesuji</option><option value="1812">BPS Kab. Tulang Bawang Barat</option><option value="1813">BPS Kab. Pesisir Barat</option><option value="1871">BPS Kota Bandar Lampung</option><option value="1872">BPS Kota Metro</option><option value="1900">BPS Provinsi Kep. Bangka Belitung</option><option value="1901">BPS Kab. Bangka</option><option value="1902">BPS Kab. Belitung</option><option value="1903">BPS Kab. Bangka Barat</option><option value="1904">BPS Kab. Bangka Tengah</option><option value="1905">BPS Kab. Bangka Selatan</option><option value="1906">BPS Kab. Belitung Timur</option><option value="1971">BPS Kota Pangkal Pinang</option><option value="2100">BPS Provinsi Kep. Riau</option><option value="2101">BPS Kab. Karimun</option><option value="2102">BPS Kab. Bintan</option><option value="2103">BPS Kab. Natuna</option><option value="2104">BPS Kab. Lingga</option><option value="2105">BPS Kab. Kepulauan Anambas</option><option value="2171">BPS Kota B A T A M</option><option value="2172">BPS Kota Tanjung Pinang</option><option value="3100">BPS Provinsi Dki Jakarta</option><option value="3101">BPS Kab. Kepulauan Seribu</option><option value="3171">BPS Kota Jakarta Selatan</option><option value="3172">BPS Kota Jakarta Timur</option><option value="3173">BPS Kota Jakarta Pusat</option><option value="3174">BPS Kota Jakarta Barat</option><option value="3175">BPS Kota Jakarta Utara</option><option value="3200">BPS Provinsi Jawa Barat</option><option value="3201">BPS Kab. Bogor</option><option value="3202">BPS Kab. Sukabumi</option><option value="3203">BPS Kab. Cianjur</option><option value="3204">BPS Kab. Bandung</option><option value="3205">BPS Kab. Garut</option><option value="3206">BPS Kab. Tasikmalaya</option><option value="3207">BPS Kab. Ciamis</option><option value="3208">BPS Kab. Kuningan</option><option value="3209">BPS Kab. Cirebon</option><option value="3210">BPS Kab. Majalengka</option><option value="3211">BPS Kab. Sumedang</option><option value="3212">BPS Kab. Indramayu</option><option value="3213">BPS Kab. Subang</option><option value="3214">BPS Kab. Purwakarta</option><option value="3215">BPS Kab. Karawang</option><option value="3216">BPS Kab. Bekasi</option><option value="3217">BPS Kab. Bandung Barat</option><option value="3218">BPS Kab. Pangandaran</option><option value="3271">BPS Kota Bogor</option><option value="3272">BPS Kota Sukabumi</option><option value="3273">BPS Kota Bandung</option><option value="3274">BPS Kota Cirebon</option><option value="3275">BPS Kota Bekasi</option><option value="3276">BPS Kota Depok</option><option value="3277">BPS Kota Cimahi</option><option value="3278">BPS Kota Tasikmalaya</option><option value="3279">BPS Kota Banjar</option><option value="3300">BPS Provinsi Jawa Tengah</option><option value="3301">BPS Kab. Cilacap</option><option value="3302">BPS Kab. Banyumas</option><option value="3303">BPS Kab. Purbalingga</option><option value="3304">BPS Kab. Banjarnegara</option><option value="3305">BPS Kab. Kebumen</option><option value="3306">BPS Kab. Purworejo</option><option value="3307">BPS Kab. Wonosobo</option><option value="3308">BPS Kab. Magelang</option><option value="3309">BPS Kab. Boyolali</option><option value="3310">BPS Kab. Klaten</option><option value="3311">BPS Kab. Sukoharjo</option><option value="3312">BPS Kab. Wonogiri</option><option value="3313">BPS Kab. Karanganyar</option><option value="3314">BPS Kab. Sragen</option><option value="3315">BPS Kab. Grobogan</option><option value="3316">BPS Kab. Blora</option><option value="3317">BPS Kab. Rembang</option><option value="3318">BPS Kab. Pati</option><option value="3319">BPS Kab. Kudus</option><option value="3320">BPS Kab. Jepara</option><option value="3321">BPS Kab. Demak</option><option value="3322">BPS Kab. Semarang</option><option value="3323">BPS Kab. Temanggung</option><option value="3324">BPS Kab. Kendal</option><option value="3325">BPS Kab. Batang</option><option value="3326">BPS Kab. Pekalongan</option><option value="3327">BPS Kab. Pemalang</option><option value="3328">BPS Kab. Tegal</option><option value="3329">BPS Kab. Brebes</option><option value="3371">BPS Kota Magelang</option><option value="3372">BPS Kota Surakarta</option><option value="3373">BPS Kota Salatiga</option><option value="3374">BPS Kota Semarang</option><option value="3375">BPS Kota Pekalongan</option><option value="3376">BPS Kota Tegal</option><option value="3400">BPS Provinsi Di Yogyakarta</option><option value="3401">BPS Kab. Kulon Progo</option><option value="3402">BPS Kab. Bantul</option><option value="3403">BPS Kab. Gunung Kidul</option><option value="3404">BPS Kab. Sleman</option><option value="3471">BPS Kota Yogyakarta</option><option value="3500">BPS Provinsi Jawa Timur</option><option value="3501">BPS Kab. Pacitan</option><option value="3502">BPS Kab. Ponorogo</option><option value="3503">BPS Kab. Trenggalek</option><option value="3504">BPS Kab. Tulungagung</option><option value="3505">BPS Kab. Blitar</option><option value="3506">BPS Kab. Kediri</option><option value="3507">BPS Kab. Malang</option><option value="3508">BPS Kab. Lumajang</option><option value="3509">BPS Kab. Jember</option><option value="3510">BPS Kab. Banyuwangi</option><option value="3511">BPS Kab. Bondowoso</option><option value="3512">BPS Kab. Situbondo</option><option value="3513">BPS Kab. Probolinggo</option><option value="3514">BPS Kab. Pasuruan</option><option value="3515">BPS Kab. Sidoarjo</option><option value="3516">BPS Kab. Mojokerto</option><option value="3517">BPS Kab. Jombang</option><option value="3518">BPS Kab. Nganjuk</option><option value="3519">BPS Kab. Madiun</option><option value="3520">BPS Kab. Magetan</option><option value="3521">BPS Kab. Ngawi</option><option value="3522">BPS Kab. Bojonegoro</option><option value="3523">BPS Kab. Tuban</option><option value="3524">BPS Kab. Lamongan</option><option value="3525">BPS Kab. Gresik</option><option value="3526">BPS Kab. Bangkalan</option><option value="3527">BPS Kab. Sampang</option><option value="3528">BPS Kab. Pamekasan</option><option value="3529">BPS Kab. Sumenep</option><option value="3571">BPS Kota Kediri</option><option value="3572">BPS Kota Blitar</option><option value="3573">BPS Kota Malang</option><option value="3574">BPS Kota Probolinggo</option><option value="3575">BPS Kota Pasuruan</option><option value="3576">BPS Kota Mojokerto</option><option value="3577">BPS Kota Madiun</option><option value="3578">BPS Kota Surabaya</option><option value="3579">BPS Kota Batu</option><option value="3600">BPS Provinsi Banten</option><option value="3601">BPS Kab. Pandeglang</option><option value="3602">BPS Kab. Lebak</option><option value="3603">BPS Kab. Tangerang</option><option value="3604">BPS Kab. Serang</option><option value="3671">BPS Kota Tangerang</option><option value="3672">BPS Kota Cilegon</option><option value="3673">BPS Kota Serang</option><option value="3674">BPS Kota Tangerang Selatan</option><option value="5100">BPS Provinsi Bali</option><option value="5101">BPS Kab. Jembrana</option><option value="5102">BPS Kab. Tabanan</option><option value="5103">BPS Kab. Badung</option><option value="5104">BPS Kab. Gianyar</option><option value="5105">BPS Kab. Klungkung</option><option value="5106">BPS Kab. Bangli</option><option value="5107">BPS Kab. Karang Asem</option><option value="5108">BPS Kab. Buleleng</option><option value="5171">BPS Kota Denpasar</option><option value="5200">BPS Provinsi Nusa Tenggara Barat</option><option value="5201">BPS Kab. Lombok Barat</option><option value="5202">BPS Kab. Lombok Tengah</option><option value="5203">BPS Kab. Lombok Timur</option><option value="5204">BPS Kab. Sumbawa</option><option value="5205">BPS Kab. Dompu</option><option value="5206">BPS Kab. Bima</option><option value="5207">BPS Kab. Sumbawa Barat</option><option value="5208">BPS Kab. Lombok Utara</option><option value="5271">BPS Kota Mataram</option><option value="5272">BPS Kota Bima</option><option value="5300">BPS Provinsi Nusa Tenggara Timur</option><option value="5301">BPS Kab. Sumba Barat</option><option value="5302">BPS Kab. Sumba Timur</option><option value="5303">BPS Kab. Kupang</option><option value="5304">BPS Kab. Timor Tengah Selatan</option><option value="5305">BPS Kab. Timor Tengah Utara</option><option value="5306">BPS Kab. Belu</option><option value="5307">BPS Kab. Alor</option><option value="5308">BPS Kab. Lembata</option><option value="5309">BPS Kab. Flores Timur</option><option value="5310">BPS Kab. Sikka</option><option value="5311">BPS Kab. Ende</option><option value="5312">BPS Kab. Ngada</option><option value="5313">BPS Kab. Manggarai</option><option value="5314">BPS Kab. Rote Ndao</option><option value="5315">BPS Kab. Manggarai Barat</option><option value="5316">BPS Kab. Sumba Tengah</option><option value="5317">BPS Kab. Sumba Barat Daya</option><option value="5318">BPS Kab. Nagekeo</option><option value="5319">BPS Kab. Manggarai Timur</option><option value="5320">BPS Kab. Sabu Raijua</option><option value="5321">BPS Kab. Malaka</option><option value="5371">BPS Kota Kupang</option><option value="6100">BPS Provinsi Kalimantan Barat</option><option value="6101">BPS Kab. Sambas</option><option value="6102">BPS Kab. Bengkayang</option><option value="6103">BPS Kab. Landak</option><option value="6104">BPS Kab. Mempawah</option><option value="6105">BPS Kab. Sanggau</option><option value="6106">BPS Kab. Ketapang</option><option value="6107">BPS Kab. Sintang</option><option value="6108">BPS Kab. Kapuas Hulu</option><option value="6109">BPS Kab. Sekadau</option><option value="6110">BPS Kab. Melawi</option><option value="6111">BPS Kab. Kayong Utara</option><option value="6112">BPS Kab. Kubu Raya</option><option value="6171">BPS Kota Pontianak</option><option value="6172">BPS Kota Singkawang</option><option value="6200">BPS Provinsi Kalimantan Tengah</option><option value="6201">BPS Kab. Kotawaringin Barat</option><option value="6202">BPS Kab. Kotawaringin Timur</option><option value="6203">BPS Kab. Kapuas</option><option value="6204">BPS Kab. Barito Selatan</option><option value="6205">BPS Kab. Barito Utara</option><option value="6206">BPS Kab. Sukamara</option><option value="6207">BPS Kab. Lamandau</option><option value="6208">BPS Kab. Seruyan</option><option value="6209">BPS Kab. Katingan</option><option value="6210">BPS Kab. Pulang Pisau</option><option value="6211">BPS Kab. Gunung Mas</option><option value="6212">BPS Kab. Barito Timur</option><option value="6213">BPS Kab. Murung Raya</option><option value="6271">BPS Kota Palangka Raya</option><option value="6300">BPS Provinsi Kalimantan Selatan</option><option value="6301">BPS Kab. Tanah Laut</option><option value="6302">BPS Kab. Kota Baru</option><option value="6303">BPS Kab. Banjar</option><option value="6304">BPS Kab. Barito Kuala</option><option value="6305">BPS Kab. Tapin</option><option value="6306">BPS Kab. Hulu Sungai Selatan</option><option value="6307">BPS Kab. Hulu Sungai Tengah</option><option value="6308">BPS Kab. Hulu Sungai Utara</option><option value="6309">BPS Kab. Tabalong</option><option value="6310">BPS Kab. Tanah Bumbu</option><option value="6311">BPS Kab. Balangan</option><option value="6371">BPS Kota Banjarmasin</option><option value="6372">BPS Kota Banjar Baru</option><option value="6400">BPS Provinsi Kalimantan Timur</option><option value="6401">BPS Kab. Paser</option><option value="6402">BPS Kab. Kutai Barat</option><option value="6403">BPS Kab. Kutai Kartanegara</option><option value="6404">BPS Kab. Kutai Timur</option><option value="6405">BPS Kab. Berau</option><option value="6409">BPS Kab. Penajam Paser Utara</option><option value="6411">BPS Kab. Mahakam Ulu</option><option value="6471">BPS Kota Balikpapan</option><option value="6472">BPS Kota Samarinda</option><option value="6474">BPS Kota Bontang</option><option value="6500">BPS Provinsi Kalimantan Utara</option><option value="6501">BPS Kab. Malinau</option><option value="6502">BPS Kab. Bulungan</option><option value="6503">BPS Kab. Tana Tidung</option><option value="6504">BPS Kab. Nunukan</option><option value="6571">BPS Kota Tarakan</option><option value="7100">BPS Provinsi Sulawesi Utara</option><option value="7101">BPS Kab. Bolaang Mongondow</option><option value="7102">BPS Kab. Minahasa</option><option value="7103">BPS Kab. Kepulauan Sangihe</option><option value="7104">BPS Kab. Kepulauan Talaud</option><option value="7105">BPS Kab. Minahasa Selatan</option><option value="7106">BPS Kab. Minahasa Utara</option><option value="7107">BPS Kab. Bolaang Mongondow Utara</option><option value="7108">BPS Kab. Siau Tagulandang Biaro</option><option value="7109">BPS Kab. Minahasa Tenggara</option><option value="7110">BPS Kab. Bolaang Mongondow Selatan</option><option value="7111">BPS Kab. Bolaang Mongondow Timur</option><option value="7171">BPS Kota Manado</option><option value="7172">BPS Kota Bitung</option><option value="7173">BPS Kota Tomohon</option><option value="7174">BPS Kota Kotamobagu</option><option value="7200">BPS Provinsi Sulawesi Tengah</option><option value="7201">BPS Kab. Banggai Kepulauan</option><option value="7202">BPS Kab. Banggai</option><option value="7203">BPS Kab. Morowali</option><option value="7204">BPS Kab. Poso</option><option value="7205">BPS Kab. Donggala</option><option value="7206">BPS Kab. Toli-Toli</option><option value="7207">BPS Kab. Buol</option><option value="7208">BPS Kab. Parigi Moutong</option><option value="7209">BPS Kab. Tojo Una-Una</option><option value="7210">BPS Kab. Sigi</option><option value="7211">BPS Kab. Banggai Laut</option><option value="7212">BPS Kab. Morowali Utara</option><option value="7271">BPS Kota Palu</option><option value="7300">BPS Provinsi Sulawesi Selatan</option><option value="7301">BPS Kab. Kepulauan Selayar</option><option value="7302">BPS Kab. Bulukumba</option><option value="7303">BPS Kab. Bantaeng</option><option value="7304">BPS Kab. Jeneponto</option><option value="7305">BPS Kab. Takalar</option><option value="7306">BPS Kab. Gowa</option><option value="7307">BPS Kab. Sinjai</option><option value="7308">BPS Kab. Maros</option><option value="7309">BPS Kab. Pangkajene Dan Kepulauan</option><option value="7310">BPS Kab. Barru</option><option value="7311">BPS Kab. Bone</option><option value="7312">BPS Kab. Soppeng</option><option value="7313">BPS Kab. Wajo</option><option value="7314">BPS Kab. Sidenreng Rappang</option><option value="7315">BPS Kab. Pinrang</option><option value="7316">BPS Kab. Enrekang</option><option value="7317">BPS Kab. Luwu</option><option value="7318">BPS Kab. Tana Toraja</option><option value="7322">BPS Kab. Luwu Utara</option><option value="7325">BPS Kab. Luwu Timur</option><option value="7326">BPS Kab. Toraja Utara</option><option value="7371">BPS Kota Makassar</option><option value="7372">BPS Kota Parepare</option><option value="7373">BPS Kota Palopo</option><option value="7400">BPS Provinsi Sulawesi Tenggara</option><option value="7401">BPS Kab. Buton</option><option value="7402">BPS Kab. Muna</option><option value="7403">BPS Kab. Konawe</option><option value="7404">BPS Kab. Kolaka</option><option value="7405">BPS Kab. Konawe Selatan</option><option value="7406">BPS Kab. Bombana</option><option value="7407">BPS Kab. Wakatobi</option><option value="7408">BPS Kab. Kolaka Utara</option><option value="7409">BPS Kab. Buton Utara</option><option value="7410">BPS Kab. Konawe Utara</option><option value="7411">BPS Kab. Kolaka Timur</option><option value="7412">BPS Kab. Konawe Kepulauan</option><option value="7413">BPS Kab. Muna Barat</option><option value="7414">BPS Kab. Buton Tengah</option><option value="7415">BPS Kab. Buton Selatan</option><option value="7471">BPS Kota Kendari</option><option value="7472">BPS Kota Baubau</option><option value="7500">BPS Provinsi Gorontalo</option><option value="7501">BPS Kab. Boalemo</option><option value="7502">BPS Kab. Gorontalo</option><option value="7503">BPS Kab. Pohuwato</option><option value="7504">BPS Kab. Bone Bolango</option><option value="7505">BPS Kab. Gorontalo Utara</option><option value="7571">BPS Kota Gorontalo</option><option value="7600">BPS Provinsi Sulawesi Barat</option><option value="7601">BPS Kab. Majene</option><option value="7602">BPS Kab. Polewali Mandar</option><option value="7603">BPS Kab. Mamasa</option><option value="7604">BPS Kab. Mamuju</option><option value="7605">BPS Kab. Pasangkayu</option><option value="7606">BPS Kab. Mamuju Tengah</option><option value="8100">BPS Provinsi Maluku</option><option value="8101">BPS Kab. Maluku Tenggara Barat</option><option value="8102">BPS Kab. Maluku Tenggara</option><option value="8103">BPS Kab. Maluku Tengah</option><option value="8104">BPS Kab. Buru</option><option value="8105">BPS Kab. Kepulauan Aru</option><option value="8106">BPS Kab. Seram Bagian Barat</option><option value="8107">BPS Kab. Seram Bagian Timur</option><option value="8108">BPS Kab. Maluku Barat Daya</option><option value="8109">BPS Kab. Buru Selatan</option><option value="8171">BPS Kota Ambon</option><option value="8172">BPS Kota Tual</option><option value="8200">BPS Provinsi Maluku Utara</option><option value="8201">BPS Kab. Halmahera Barat</option><option value="8202">BPS Kab. Halmahera Tengah</option><option value="8203">BPS Kab. Kepulauan Sula</option><option value="8204">BPS Kab. Halmahera Selatan</option><option value="8205">BPS Kab. Halmahera Utara</option><option value="8206">BPS Kab. Halmahera Timur</option><option value="8207">BPS Kab. Pulau Morotai</option><option value="8208">BPS Kab. Pulau Taliabu</option><option value="8271">BPS Kota Ternate</option><option value="8272">BPS Kota Tidore Kepulauan</option><option value="9100">BPS Provinsi Papua Barat</option><option value="9101">BPS Kab. Fakfak</option><option value="9102">BPS Kab. Kaimana</option><option value="9103">BPS Kab. Teluk Wondama</option><option value="9104">BPS Kab. Teluk Bintuni</option><option value="9105">BPS Kab. Manokwari</option><option value="9106">BPS Kab. Sorong Selatan</option><option value="9107">BPS Kab. Sorong</option><option value="9108">BPS Kab. Raja Ampat</option><option value="9109">BPS Kab. Tambrauw</option><option value="9110">BPS Kab. Maybrat</option><option value="9111">BPS Kab. Manokwari Selatan</option><option value="9112">BPS Kab. Pegunungan Arfak</option><option value="9171">BPS Kota Sorong</option><option value="9400">BPS Provinsi Papua</option><option value="9401">BPS Kab. Merauke</option><option value="9402">BPS Kab. Jayawijaya</option><option value="9403">BPS Kab. Jayapura</option><option value="9404">BPS Kab. Nabire</option><option value="9408">BPS Kab. Kepulauan Yapen</option><option value="9409">BPS Kab. Biak Numfor</option><option value="9410">BPS Kab. Paniai</option><option value="9411">BPS Kab. Puncak Jaya</option><option value="9412">BPS Kab. Mimika</option><option value="9413">BPS Kab. Boven Digoel</option><option value="9414">BPS Kab. Mappi</option><option value="9415">BPS Kab. Asmat</option><option value="9416">BPS Kab. Yahukimo</option><option value="9417">BPS Kab. Pegunungan Bintang</option><option value="9418">BPS Kab. Tolikara</option><option value="9419">BPS Kab. Sarmi</option><option value="9420">BPS Kab. Keerom</option><option value="9426">BPS Kab. Waropen</option><option value="9427">BPS Kab. Supiori</option><option value="9428">BPS Kab. Mamberamo Raya</option><option value="9429">BPS Kab. Nduga</option><option value="9430">BPS Kab. Lanny Jaya</option><option value="9431">BPS Kab. Mamberamo Tengah</option><option value="9432">BPS Kab. Yalimo</option><option value="9433">BPS Kab. Puncak</option><option value="9434">BPS Kab. Dogiyai</option><option value="9435">BPS Kab. Intan Jaya</option><option value="9436">BPS Kab. Deiyai</option><option value="9471">BPS Kota Jayapura</option>                                    </select>
+                                  </div>
+                                  <div class="mb-3">
+                                    <div class="form-check form-check-reverse form-switch mb-2">
+                                      <label class="form-check-label w-100 text-start" for="title">Cari di judul saja</label>
+                                      <input onchange="changetitle()" class="form-check-input border-0" type="checkbox" role="switch" name="title" id="title">
+                                    </div>
+                                  </div>
+                                  <div class="mb-3">
+                                    <div class="form-check form-check-reverse form-switch mb-2">
+                                      <label class="form-check-label w-100 text-start" for="tahun">Filter Tahun</label>
+                                      <input onchange="changeTahun()" class="form-check-input border-0" type="checkbox" role="switch" name="tahun" id="tahun">
+                                    </div>
+                                    <div class="input-group mb-2">
+                                      <input onchange="changeFrom()" id="awal" name="awal" type="text" class="form-control border-0 from" data-provide="datepicker" aria-label="Tahun Awal" placeholder="Dari tahun" disabled>
+                                      <span class="input-group-text border-0 text-bg-teal"><i class="bi bi-calendar3"></i></span>
+                                    </div>
+                                    <div class="input-group">
+                                      <input onchange="changeTo()" id="akhir" name="akhir" type="text" class="form-control border-0 to" data-provide="datepicker" aria-label="Tahun Awal" placeholder="Sampai tahun" disabled>
+                                      <span class="input-group-text border-0 text-bg-orange"><i class="bi bi-calendar3"></i></span>
+                                    </div>
+                                  </div>
+                                  
+                                  <div class="mb-0">
+                                    <label class="form-check-label w-100 text-start mb-2" for="sort">Urut berdasarkan</label>
+                                    <div class="form-check">
+                                      <input onchange="changeSort()" class="form-check-input" type="radio" name="sort" id="relevansi" value="relevansi" checked>
+                                      <label class="form-check-label" for="relevansi">
+                                        Relevansi
+                                      </label>
+                                    </div>
+                                    <div class="form-check">
+                                      <input onchange="changeSort()" class="form-check-input" type="radio" name="sort" id="terbaru" value="terbaru">
+                                      <label class="form-check-label" for="terbaru">
+                                        Terbaru
+                                      </label>
+                                    </div>
+                                  </div>
+                                </div>
+                      </div>
+                    </div>
+                  </div>
+</div>
+
+              </div>
+              
+            </div>
+            <div class="col-lg-7 col-12">
+                <div class="d-flex p-3">
+                    <small class="text-body-tertiary me-auto mt-1">Menampilkan 207.780 hasil pencarian dalam 0.112 detik</small>
+                </div>
+                                <div class="card border-0 mb-4">
+                  <div class="card-body py-0">
+                    <h6 class="fw-medium text-dark mb-3">Infografis untuk nilai tukar petani</h6>
+                    <div class="row g-2">
+                        <div class="col-lg-2 col-3"><a href="" alt="Nilai Tukar Petani September" target="_blank"><div class="ratio ratio-1x1"><img src="https://web-api.bps.go.id/cover.php?f=NPFoXeyWWjFvuDCXgJsVOThrSXJTYzBZcEVHZlIyeWJOS3RpRVJidjd1SHhQa1pUbytTbzJSTGs0VmpTWVFEODh0L3hMMEZ6Z1hOVzhidnpkN0xud0lwUjJyalJLSnJFU0JGTm5xU3lsM3RYWDBLQjIxeWEzSmpaT0w3OUw1SVl0RzJUams5SEVHU0VpSVNG" class="object-fit-cover shadow-sm border rounded-3 infografis"></div></a></div><div class="col-lg-2 col-3"><a href="" alt="Nilai Tukar Petani Januari 2021" target="_blank"><div class="ratio ratio-1x1"><img src="https://web-api.bps.go.id/cover.php?f=hgI47VJ8/GzN+h63QwqeNEEzUnJmcVZrbS9ZOTBlRkdvWmswSUttenZib3lDWGkrWC85MkM4c1NVRzRQdHV5bzgrQjZBZXpEUWwvNzd1amZLTk9PT09DN0JTdHphQm4zRW5uVW95QXRYL3paYmdBNDZZY09HSWZudFBZUXJ0RzZsbWxHakJzb3Z4R1h5YktX" class="object-fit-cover shadow-sm border rounded-3 infografis"></div></a></div><div class="col-lg-2 col-3"><a href="" alt="Nilai Tukar Petani Januari 2024" target="_blank"><div class="ratio ratio-1x1"><img src="https://web-api.bps.go.id/cover.php?f=qtFrNvVF4WvUK29jj3BIi3Yvb0UvTDlDYUFoWTFQdEJUNHNVOVN4Y1RkalFvdWV0aDF3MHhkRXl1WGpodjVGWTJhVW5KR1g0MFpFU2tYaUI1WlVtcFlDRHBBVXhzYkRrSkpCOE1JUytSYUR5a0NZWGVEZFhaODhqZFExVHpMY3FRYTdDOVhCVGFSUTc2S1hj" class="object-fit-cover shadow-sm border rounded-3 infografis"></div></a></div><div class="col-lg-2 col-3 d-none d-lg-block"><a href="" alt="Nilai Tukar Petani Juli 2021" target="_blank"><div class="ratio ratio-1x1"><img src="https://web-api.bps.go.id/cover.php?f=uLCL9OkpMydgvDcctmQSKUF5a0IrRXluUXZ3YmhKWmxUNCs0Rysvd2RsekQ0U2FjNDhYNGlIdFBNQ2NQRVBhbkhjRktwL29QdW5TUk1qY0hvSW1RdWRCRmR4MEFqVG1kc09OREVGNS9yWnRFVVNTS1lBaVFURlFYYTNib20xKzZGWnBlb1FZZ2lzNkNiTDFq" class="object-fit-cover shadow-sm border rounded-3 infografis"></div></a></div><div class="col-lg-2 col-3 d-none d-lg-block"><a href="" alt="Nilai Tukar Petani Desember 2021" target="_blank"><div class="ratio ratio-1x1"><img src="https://web-api.bps.go.id/cover.php?f=Ai6epDzkvYZJfUF8o2/zRGF1bWU2eUxXaWNjeXZBeVRGc1FidFNJNTZnS0lFcTlDRnJFMVVTbXNJbHlVRXI1N3BWYThPOEM2SWNaRE92M2lYT2dhWmp4c2MzaVkwZ0x1VDE5anhFUEF0OUZORW5tdkFVeTBnam56RXY2Wk5RUXlRT1MzM0dQcHM2VzJHOXFn" class="object-fit-cover shadow-sm border rounded-3 infografis"></div></a></div>                      <div class="col-3 col-lg-2 d-flex align-items-center justify-content-center">
+                        <button onclick="changeContent('infographic')" class="btn btn-light btn-lg rounded-circle"><i class="bi bi-arrow-right"></i></button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="card-result card border-0 rounded-4 position-relative"><div class="card-body"><a href="https://jateng.bps.go.id/id/publication/2020/12/25/7da87a660da000b02b38d29a/diagram-timbang-nilai-tukar-petani-subsektor-tanaman-pangan-jawa-tengah-hasil-survei-penyempurnaan-diagram-timbang-nilai-tukar-petani-2017.html" class="text-body-tertiary text-decoration-none mb-1 stretched-link" target="_blank"><span class="d-inline-block text-truncate col-7">https://jateng.bps.go.id/id/publication/2020/12/25/7da87a660da000b02b38d29a/diagram-timbang-nilai-tukar-petani-subsektor-tanaman-pangan-jawa-tengah-hasil-survei-penyempurnaan-diagram-timbang-nilai-tukar-petani-2017.html</span></a><h5 class="fw-medium text-dark mb-1">  Diagram Timbang Nilai Tukar Petani Subsektor Tanaman Pangan Jawa Tengah  (Hasil Survei Penyempurnaan Diagram Timbang  Nilai Tukar Petani 2017) </h5><p class="col-12 text-body-secondary text-truncate mb-2">Publikasi Diagram Timbang Nilai Tukar Petani (NTP) Jawa Tengah disusun berdasarkan Hasil Survei Penyempurnaan Diagram Timbang Nilai Tukar Petani 2017 (SPDT-NTP 2017). Publikasi Diagram Timbang Nilai Tukar Petani terdiri dari enam buku menurut subsektor, yaitu: Buku 1 : Diagram Timbang Nilai Tukar Petani Subsektor Tanaman Pangan. Buku 2 : Diagram Timbang Nilai Tukar Petani Subsektor Tanaman Hortikultura. Buku 3 : Diagram Timbang Nilai Tukar Petani Subsektor Tanaman Perkebunan Rakyat. Buku 4 : Diagram Timbang Nilai Tukar Petani Subsektor Peternakan. Buku 5 : Diagram Timbang Nilai Tukar Petani Subsektor Perikanan Tangkap. Buku 6 : Diagram Timbang Nilai Tukar Petani Subsektor Perikanan Budidaya.</p><div class="row"><div class="col-auto my-auto h-100"><div class="badge rounded-pill fw-normal text-bg-indigo py-2 px-3 me-1"><i class="bi bi-book-fill"></i> Publikasi</div></div><div class="col-auto border-start"><a data-bs-toggle="tooltip" data-bs-html="true" data-bs-title="<small>Membantu pengguna mencari kata kunci dalam dokumen Publikasi</small>" href="https://searchengine.web.bps.go.id/deep?q=nilai tukar petani&id=&content=publication&mfd=&page=1" class="btn btn-sm btn-outline-dark rounded-3 z-2 position-relative"><i class="bi bi-search"></i> Deep Search</a></div></div></div></div><div class="card-result card border-0 rounded-4 position-relative"><div class="card-body"><a href="https://jateng.bps.go.id/id/publication/2020/12/25/d8869ff6d983f2ceeceec2bc/diagram-timbang-nilai-tukar-petani-subsektor-tanaman-hortikultura-jawa-tengah-hasil-survei-penyempurnaan-diagram-timbang-nilai-tukar-petani-2017.html" class="text-body-tertiary text-decoration-none mb-1 stretched-link" target="_blank"><span class="d-inline-block text-truncate col-7">https://jateng.bps.go.id/id/publication/2020/12/25/d8869ff6d983f2ceeceec2bc/diagram-timbang-nilai-tukar-petani-subsektor-tanaman-hortikultura-jawa-tengah-hasil-survei-penyempurnaan-diagram-timbang-nilai-tukar-petani-2017.html</span></a><h5 class="fw-medium text-dark mb-1">Diagram Timbang Nilai Tukar Petani  Subsektor Tanaman Hortikultura Jawa Tengah  (Hasil Survei Penyempurnaan Diagram Timbang  Nilai Tukar Petani 2017) </h5><p class="col-12 text-body-secondary text-truncate mb-2">Publikasi Diagram Timbang Nilai Tukar Petani (NTP) Jawa Tengah disusun berdasarkan Hasil Survei Penyempurnaan Diagram Timbang Nilai Tukar Petani 2017 (SPDT-NTP 2017). Publikasi Diagram Timbang Nilai Tukar Petani terdiri dari enam buku menurut subsektor, yaitu: Buku 1 : Diagram Timbang Nilai Tukar Petani Subsektor Tanaman Pangan. Buku 2 : Diagram Timbang Nilai Tukar Petani Subsektor Tanaman Hortikultura. Buku 3 : Diagram Timbang Nilai Tukar Petani Subsektor Tanaman Perkebunan Rakyat. Buku 4 : Diagram Timbang Nilai Tukar Petani Subsektor Peternakan. Buku 5 : Diagram Timbang Nilai Tukar Petani Subsektor Perikanan Tangkap. Buku 6 : Diagram Timbang Nilai Tukar Petani Subsektor Perikanan Budidaya.</p><div class="row"><div class="col-auto my-auto h-100"><div class="badge rounded-pill fw-normal text-bg-indigo py-2 px-3 me-1"><i class="bi bi-book-fill"></i> Publikasi</div></div><div class="col-auto border-start"><a data-bs-toggle="tooltip" data-bs-html="true" data-bs-title="<small>Membantu pengguna mencari kata kunci dalam dokumen Publikasi</small>" href="https://searchengine.web.bps.go.id/deep?q=nilai tukar petani&id=&content=publication&mfd=&page=1" class="btn btn-sm btn-outline-dark rounded-3 z-2 position-relative"><i class="bi bi-search"></i> Deep Search</a></div></div></div></div><div class="card-result card border-0 rounded-4 position-relative"><div class="card-body"><a href="https://halutkab.bps.go.id/id/pressrelease/2016/08/02/28/nilai-tukar-petani-juli.html" class="text-body-tertiary text-decoration-none mb-1 stretched-link" target="_blank"><span class="d-inline-block text-truncate col-7">https://halutkab.bps.go.id/id/pressrelease/2016/08/02/28/nilai-tukar-petani-juli.html</span></a><h5 class="fw-medium text-dark mb-1">Nilai Tukar Petani Juli</h5><p class="col-12 text-body-secondary text-truncate mb-2">Menurut subsektornya, Nilai Tukar Petani Pangan (NTPP) tercatat sebesar 108,22 (turun 0,06 persen); Nilai Tukar Petani Hortikultura (NTPH) 107,54 (turun 1,66 persen); Nilai Tukar Petani Tanaman Perkebunan Rakyat (NTPR) 96,72 (turun 1,55 persen); Nilai Tukar Petani Peternakan (NTPT) 109,04 (naik 0,48 persen); dan untuk Nilai Tukar Perikanan (Nelayan dan Pembudidaya Ikan/NTNP) sebesar 102,51 (naik 1,29 persen), dimana untuk Nilai Tukar Nelayan (NTN) sebesar 102,13 (naik 1,46 persen) dan Nilai Tukar Pembudidaya Ikan (NTPi) sebesar 106,47 (turun 0,36 persen).</p><div class="row"><div class="col-auto my-auto h-100"><div class="badge rounded-pill fw-normal text-bg- py-2 px-3 me-1"></div></div></div></div></div><div class="card-result card border-0 rounded-4 position-relative"><div class="card-body"><a href="https://sumbar.bps.go.id/id/publication/2018/01/26/7847e3b40735fa7b638f5a25/nilai-tukar-petani-sumatera-barat-2002-2011.html" class="text-body-tertiary text-decoration-none mb-1 stretched-link" target="_blank"><span class="d-inline-block text-truncate col-7">https://sumbar.bps.go.id/id/publication/2018/01/26/7847e3b40735fa7b638f5a25/nilai-tukar-petani-sumatera-barat-2002-2011.html</span></a><h5 class="fw-medium text-dark mb-1">Nilai Tukar Petani Sumatera Barat 2002 - 2011</h5><p class="col-12 text-body-secondary text-truncate mb-2">Publikasi Nilai Tukar Petani Sumatera Barat Tahun 2002-2011 ini merupakan publikasi lanjutan dari publikasi Nilai Tukar Petani sebelumnya yang disajikan setiap tahun. Data yang disajikan dalam publikasi ini adalah indeks harga yang diterima petani dan indeks harga yang dibayar petani serta nilai tukar petani. Disamping itu, publikasi ini juga menyajikan definisi konsep, metodologi, dan penjelasan mengenai diagram timbangan yang digunakan dalam penyusunan nilai tukar petani. Hal ini dimaksudkan agar pemakai data dapat memahami proses penghitungan nilai tukar petani.</p><div class="row"><div class="col-auto my-auto h-100"><div class="badge rounded-pill fw-normal text-bg-indigo py-2 px-3 me-1"><i class="bi bi-book-fill"></i> Publikasi</div></div><div class="col-auto border-start"><a data-bs-toggle="tooltip" data-bs-html="true" data-bs-title="<small>Membantu pengguna mencari kata kunci dalam dokumen Publikasi</small>" href="https://searchengine.web.bps.go.id/deep?q=nilai tukar petani&id=&content=publication&mfd=&page=1" class="btn btn-sm btn-outline-dark rounded-3 z-2 position-relative"><i class="bi bi-search"></i> Deep Search</a></div></div></div></div><div class="card-result card border-0 rounded-4 position-relative"><div class="card-body"><a href="https://halutkab.bps.go.id/id/pressrelease/2016/08/02/27/nilai-tukar-petani-juni-2016.html" class="text-body-tertiary text-decoration-none mb-1 stretched-link" target="_blank"><span class="d-inline-block text-truncate col-7">https://halutkab.bps.go.id/id/pressrelease/2016/08/02/27/nilai-tukar-petani-juni-2016.html</span></a><h5 class="fw-medium text-dark mb-1">Nilai Tukar Petani Juni 2016</h5><p class="col-12 text-body-secondary text-truncate mb-2">Menurut subsektornya, Nilai Tukar Petani Pangan (NTPP) tercatat sebesar 108,28 (naik 0,10 persen); Nilai Tukar Petani Hortikultura (NTPH) 109,35 (naik 1,31 persen); Nilai Tukar Petani Tanaman Perkebunan Rakyat (NTPR) 98,24 (turun 1,90 persen); Nilai Tukar Petani Peternakan (NTPT) 108,52 (turun 0,53 persen); dan untuk Nilai Tukar Perikanan (Nelayan dan Pembudidaya Ikan/NTNP) sebesar 101,20 (naik 0,41 persen), dimana untuk Nilai Tukar Nelayan (NTN) sebesar 100,66 (naik 0,59 persen) dan Nilai Tukar Pembudidaya Ikan (NTPi) sebesar 106,86 (turun 1,35 persen).</p><div class="row"><div class="col-auto my-auto h-100"><div class="badge rounded-pill fw-normal text-bg- py-2 px-3 me-1"></div></div></div></div></div><div class="card-result card border-0 rounded-4 position-relative"><div class="card-body"><a href="https://halutkab.bps.go.id/id/pressrelease/2016/08/02/25/nilai-tukar-petani-april-2016.html" class="text-body-tertiary text-decoration-none mb-1 stretched-link" target="_blank"><span class="d-inline-block text-truncate col-7">https://halutkab.bps.go.id/id/pressrelease/2016/08/02/25/nilai-tukar-petani-april-2016.html</span></a><h5 class="fw-medium text-dark mb-1">Nilai Tukar petani April 2016</h5><p class="col-12 text-body-secondary text-truncate mb-2">Menurut subsektornya, Nilai Tukar Petani Pangan (NTPP) tercatat sebesar 109,62 (naik 0,94 persen); Nilai Tukar Petani Hortikultura (NTPH) 109,55 (turun 1,36 persen); Nilai Tukar Petani Tanaman Perkebunan Rakyat (NTPR) 99,98 (naik 1,22 persen); Nilai Tukar Petani Peternakan (NTPT) 109,57 (stabil); dan untuk Nilai Tukar Perikanan (Nelayan dan Pembudidaya Ikan/NTNP) sebesar 101,94 (naik 0,39 persen) dimana untuk Nilai Tukar Nelayan (NTN) sebesar 101,27 (naik 0,42 persen) dan Nilai Tukar Pembudidaya Ikan (NTPi) sebesar 108,98 (naik 0,07 persen).</p><div class="row"><div class="col-auto my-auto h-100"><div class="badge rounded-pill fw-normal text-bg- py-2 px-3 me-1"></div></div></div></div></div><div class="card-result card border-0 rounded-4 position-relative"><div class="card-body"><a href="https://sulbar.bps.go.id/id/publication/2012/04/12/18dc0ab4eba955047f577ae8/nilai-tukar-petani-sulawesi-barat-2011.html" class="text-body-tertiary text-decoration-none mb-1 stretched-link" target="_blank"><span class="d-inline-block text-truncate col-7">https://sulbar.bps.go.id/id/publication/2012/04/12/18dc0ab4eba955047f577ae8/nilai-tukar-petani-sulawesi-barat-2011.html</span></a><h5 class="fw-medium text-dark mb-1">Nilai Tukar Petani Sulawesi Barat 2011</h5><p class="col-12 text-body-secondary text-truncate mb-2">Publikasi ini menyajikan data dan informasi yang menggambarkan tingkat kesejahteraan para petani selama setahun. Data-data yang disajikan meliputi perkembangan nilai tukar petani Sulawesi Barat, perkembangan nilai tukar petani menurut subsektor, dan perbandingan nilai tukar petani se-Sulawesi, serta perkembangan indeks harga konsumen perdesaan.</p><div class="row"><div class="col-auto my-auto h-100"><div class="badge rounded-pill fw-normal text-bg-indigo py-2 px-3 me-1"><i class="bi bi-book-fill"></i> Publikasi</div></div><div class="col-auto border-start"><a data-bs-toggle="tooltip" data-bs-html="true" data-bs-title="<small>Membantu pengguna mencari kata kunci dalam dokumen Publikasi</small>" href="https://searchengine.web.bps.go.id/deep?q=nilai tukar petani&id=&content=publication&mfd=&page=1" class="btn btn-sm btn-outline-dark rounded-3 z-2 position-relative"><i class="bi bi-search"></i> Deep Search</a></div></div></div></div><div class="card-result card border-0 rounded-4 position-relative"><div class="card-body"><a href="https://sumbar.bps.go.id/id/publication/2015/05/29/a0b24b59ca02e8937acb99cc/nilai-tukar-petani-provinsi-sumatera-barat-2010-2014.html" class="text-body-tertiary text-decoration-none mb-1 stretched-link" target="_blank"><span class="d-inline-block text-truncate col-7">https://sumbar.bps.go.id/id/publication/2015/05/29/a0b24b59ca02e8937acb99cc/nilai-tukar-petani-provinsi-sumatera-barat-2010-2014.html</span></a><h5 class="fw-medium text-dark mb-1">Nilai Tukar Petani Provinsi Sumatera Barat 2010-2014</h5><p class="col-12 text-body-secondary text-truncate mb-2">Publikasi Nilai Tukar Petani Provinsi Sumatera Barat 2010 Ã¢â‚¬â€œ 2014 ini merupakan publikasi lanjutan dari publikasi Nilai Tukar Petani sebelumnya yang disajikan setiap tahun berdasarkan hasil Survei Harga Perdesaan.Data yang disajikan dalam publikasi ini adalah indeks harga yang diterima petani dan indeks harga yang dibayar petani, serta nilai tukar petani di wilayah perdesaan. Di samping itu, publikasi ini juga menyajikan konsep definisi, metodologi, dan penjelasan mengenai diagram timbangan yang digunakan dalam penyusunan nilai tukar petani. Hal ini dimaksudkan agar pemakai data dapat memahami proses penghitungan Nilai Tukar Petani.</p><div class="row"><div class="col-auto my-auto h-100"><div class="badge rounded-pill fw-normal text-bg-indigo py-2 px-3 me-1"><i class="bi bi-book-fill"></i> Publikasi</div></div><div class="col-auto border-start"><a data-bs-toggle="tooltip" data-bs-html="true" data-bs-title="<small>Membantu pengguna mencari kata kunci dalam dokumen Publikasi</small>" href="https://searchengine.web.bps.go.id/deep?q=nilai tukar petani&id=&content=publication&mfd=&page=1" class="btn btn-sm btn-outline-dark rounded-3 z-2 position-relative"><i class="bi bi-search"></i> Deep Search</a></div></div></div></div><div class="card-result card border-0 rounded-4 position-relative"><div class="card-body"><a href="https://sulbar.bps.go.id/id/publication/2010/07/19/c0c38745e2f0d1c12b624384/nilai-tukar-petani-sulawesi-barat-2009.html" class="text-body-tertiary text-decoration-none mb-1 stretched-link" target="_blank"><span class="d-inline-block text-truncate col-7">https://sulbar.bps.go.id/id/publication/2010/07/19/c0c38745e2f0d1c12b624384/nilai-tukar-petani-sulawesi-barat-2009.html</span></a><h5 class="fw-medium text-dark mb-1">Nilai Tukar Petani Sulawesi Barat 2009</h5><p class="col-12 text-body-secondary text-truncate mb-2">Publikasi ini menyajikan data dan informasi yang menggambarkan tingkat kesejahteraan para petani selama setahun. Data-data yang disajikan meliputi perkembangan nilai tukar petani Sulawesi Barat, perkembangan nilai tukar petani menurut subsektor, dan perbandingan nilai tukar petani se-Sulawesi, serta perkembangan indeks harga konsumen perdesaan.</p><div class="row"><div class="col-auto my-auto h-100"><div class="badge rounded-pill fw-normal text-bg-indigo py-2 px-3 me-1"><i class="bi bi-book-fill"></i> Publikasi</div></div><div class="col-auto border-start"><a data-bs-toggle="tooltip" data-bs-html="true" data-bs-title="<small>Membantu pengguna mencari kata kunci dalam dokumen Publikasi</small>" href="https://searchengine.web.bps.go.id/deep?q=nilai tukar petani&id=&content=publication&mfd=&page=1" class="btn btn-sm btn-outline-dark rounded-3 z-2 position-relative"><i class="bi bi-search"></i> Deep Search</a></div></div></div></div><div class="card-result card border-0 rounded-4 position-relative"><div class="card-body"><a href="https://kukarkab.bps.go.id/id/pressrelease/2017/05/02/586/perkembangan-nilai-tukar-petani-ntp-provinsi-kalimantan-timur-menurut-sub-sektor-bulan-april-2017.html" class="text-body-tertiary text-decoration-none mb-1 stretched-link" target="_blank"><span class="d-inline-block text-truncate col-7">https://kukarkab.bps.go.id/id/pressrelease/2017/05/02/586/perkembangan-nilai-tukar-petani-ntp-provinsi-kalimantan-timur-menurut-sub-sektor-bulan-april-2017.html</span></a><h5 class="fw-medium text-dark mb-1">Perkembangan Nilai Tukar Petani (NTP) Provinsi Kalimantan Timur* Menurut Sub Sektor Bulan April 2017</h5><p class="col-12 text-body-secondary text-truncate mb-2">Nilai Tukar Petani Provinsi Kalimantan Timur Bulan April 2017 tercatat sebesar 97,21 menurun dibanding nilai NTP pada Bulan Maret 2017 yang tercatat sebesar 98,25 atau secara kuantitatif mengalami penurunan sebesar 1,06 persen. Untuk NTP per subsektor di Kalimantan Timur Bulan April 2017 diantaranya Nilai Tukar Petani Tanaman Pangan (NTPP) tercatat sebesar 95,76; Nilai Tukar Petani Hortikultura (NTPH) 92,76; Nilai Tukar Petani Tanaman Perkebunan Rakyat (NTPR) 96,42; Nilai Tukar Petani Peternakan (NTPT) 103,02 dan Nilai Tukar Petani Perikanan (NTPN) 101,02.</p><div class="row"><div class="col-auto my-auto h-100"><div class="badge rounded-pill fw-normal text-bg- py-2 px-3 me-1"></div></div></div></div></div>              <div class="py-lg-5 py-3 d-none d-lg-block">
+                <nav aria-label="Page navigation my-5">
+                  <ul class="pagination justify-content-center">
+                                              <li class="page-item mx-1 disabled">
+                            <a class="page-link border-0 bg-white"><i class="bi bi-chevron-left"></i></a>
+                          </li>
+                    <li class="page-item mx-1 active"><a class="page-link border-0 bg-dark rounded" onclick="changePage(1)">1</a></li><li class="page-item mx-1"><a class="page-link border-0" onclick="changePage(2)">2</a></li><li class="page-item mx-1"><a class="page-link border-0" onclick="changePage(3)">3</a></li><li class="page-item mx-1"><a class="page-link border-0" onclick="changePage(4)">4</a></li><li class="page-item mx-1"><a class="page-link border-0" onclick="changePage(5)">5</a></li>                    <li class="page-item mx-1">
+                      <a class="page-link border-0" onclick="changePage(2)"><i class="bi bi-chevron-right"></i></a>
+                    </li>
+                        
+                  </ul>
+                </nav>
+              </div>
+              <div class="py-lg-5 pt-3 pb-5 d-block d-lg-none">
+                <nav aria-label="Page navigation my-5">
+                  <ul class="pagination pagination justify-content-center">
+                                              <li class="page-item disabled">
+                            <a class="page-link border-0 bg-white"><i class="bi bi-chevron-left"></i></a>
+                          </li>
+                    <li class="page-item active"><a class="page-link border-0 bg-dark rounded" onclick="changePage(1)">1</a></li><li class="page-item"><a class="page-link border-0" onclick="changePage(2)">2</a></li><li class="page-item"><a class="page-link border-0" onclick="changePage(3)">3</a></li>                    <li class="page-item mx-1">
+                      <a class="page-link border-0" onclick="changePage(2)"><i class="bi bi-chevron-right"></i></a>
+                    </li>
+                        
+                  </ul>
+                </nav>
+              </div>
+            </div>
+            <div class="col-lg-3 col-12">
+            </div>
+        </div>
+    </div><script src="https://searchengine.web.bps.go.id/assets/js/bootstrap.bundle.min.js"></script>
+<script src="https://searchengine.web.bps.go.id/assets/js/jquery-3.7.0.min.js"></script>
+<script src="https://searchengine.web.bps.go.id/assets/js/select2.min.js"></script>
+<script src="https://searchengine.web.bps.go.id/assets/js/bootstrap-datepicker.min.js"></script>
+
+<script>
+
+$(document).ready(function() {
+    
+    const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+    const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+
+    $('#mfd').select2();
+    $('.from').datepicker({
+        format: "yyyy", // Display only the year
+        viewMode: "years", // Show only the year view
+        minViewMode: "years", // Show only the year view
+        endDate: new Date() //
+    });
+    $('.to').datepicker({
+        format: "yyyy", // Display only the year
+        viewMode: "years", // Show only the year view
+        minViewMode: "years", // Show only the year view
+        endDate: new Date() //
+    });
+    $('.from').datepicker()
+    .on('changeDate', function(e) {
+        const selectedDate = e.date;
+        const formattedDate = selectedDate.getFullYear().toString();
+        $('.to').datepicker('setStartDate', formattedDate);
+    });
+
+    $('.to').datepicker()
+    .on('changeDate', function(e) {
+        const selectedDate = e.date;
+        const formattedDate = selectedDate.getFullYear().toString();
+        $('.from').datepicker('setEndDate', formattedDate);
+    });
+
+        q = window.location.search;
+        urlParams = new URLSearchParams(q);
+        // console.log(urlParams);
+        $('#mfd').val(urlParams.get('mfd')).trigger('change');
+        from = urlParams.get('from');
+        to = urlParams.get('to');
+        sort = urlParams.get('sort');
+        function translateCategory(category) {
+            switch (category) {
+                case 'all':
+                    return 'hasil pencarian';
+                case 'table':
+                    return 'tabel';
+                case 'publication':
+                    return 'publikasi';
+                case 'pressrelease':
+                    return 'Berita Resmi Statistik';
+                case 'infographic':
+                    return 'infografis';
+                case 'news':
+                    return 'berita kegiatan';
+                case 'microdata':
+                    return 'data mikro';
+                case 'kbli2020':
+                case 'kbli2017':
+                case 'kbli2015':
+                case 'kbli2009':
+                case 'kbki2015':
+                    return 'klasifikasi';
+                case 'glosarium':
+                    return 'glosarium';
+                default:
+                    return 'Kategori tidak dikenali';
+            }
+        }
+        $('#konten').html(translateCategory(urlParams.get('content')));
+        if(sort == "relevansi"){
+            $('#relevansi').prop('checked', true);
+        } else {
+            $('#terbaru').prop('checked', true);
+        }
+        
+        if(from == 'all' && to == 'all'){
+            //do nothing
+        } else {
+            $('#tahun').prop('checked', true);
+            $('.from').prop('disabled', false);
+            $('.to').prop('disabled', false);
+            
+            from = urlParams.get('from');
+            if(from != 'all'){
+                from = new Date(urlParams.get('from'));
+                $('.from').datepicker('setDate', from);
+            }
+            
+            to = urlParams.get('to');
+            if(to != 'all'){
+                 to = new Date(urlParams.get('to'));
+                $('.to').datepicker('setDate', to);
+            }
+
+        }
+        title = urlParams.get('title');
+        if(title == 1){
+            $('#title').prop('checked', true);
+        } else {
+            $('#title').prop('checked', false);
+        }
+});
+        const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+        const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+
+
+
+        const tahun = document.getElementById("tahun");
+        const awal = document.getElementById("awal");
+        const akhir = document.getElementById("akhir");
+
+        tahun.addEventListener("change", function() {
+            if (tahun.checked) {
+            awal.disabled = false;
+            akhir.disabled = false;
+            } else {
+            awal.disabled = true;
+            akhir.disabled = true;
+            }
+        });
+
+        function changeWilayah(){
+            mfd = $('#mfd').val();
+            const queryString = window.location.search;
+            var urlParams = new URLSearchParams(queryString);
+            if(urlParams.get('mfd') != mfd){
+                urlParams.set('mfd',mfd);
+                const params = urlParams.toString();
+                var currentURL = window.location.href;
+                currentURL = currentURL.split('?')[0];
+                window.location.href = currentURL+'?'+params;
+            }
+
+        }
+        
+        
+        function changetitle(){
+            title = $("input[name='title']:checked").val();
+            if(title == "on"){
+                title = 1;
+            } else {
+                title = 0;
+            }
+            const queryString = window.location.search;
+            var urlParams = new URLSearchParams(queryString);
+            if(urlParams.get('title') != title){
+                urlParams.set('title',title);
+                const params = urlParams.toString();
+                var currentURL = window.location.href;
+                currentURL = currentURL.split('?')[0];
+                window.location.href = currentURL+'?'+params;
+            }
+        }
+
+        function changeSort(){
+            sort = $("input[name='sort']:checked").val();
+            const queryString = window.location.search;
+            var urlParams = new URLSearchParams(queryString);
+            if(urlParams.get('sort') != sort){
+                urlParams.set('sort',sort);
+                const params = urlParams.toString();
+                var currentURL = window.location.href;
+                currentURL = currentURL.split('?')[0];
+                window.location.href = currentURL+'?'+params;
+            }
+        }
+        
+        function changeFrom(){
+            range = $("input[name='tahun']:checked").val();
+            if(range == 'on'){
+                const queryString = window.location.search;
+                var urlParams = new URLSearchParams(queryString);
+                from = $('.from').datepicker('getDate');
+                from = from.getFullYear().toString();
+
+                if(urlParams.get('from') != from){
+                    if(from != null){
+                        urlParams.set('from',from);
+                    } else {
+                        urlParams.set('from','all');
+                    }
+                    urlParams.set('from',from);
+                    const params = urlParams.toString();
+                    var currentURL = window.location.href;
+                    currentURL = currentURL.split('?')[0];
+                    window.location.href = currentURL+'?'+params;
+                }
+            }
+        }
+        
+        function changeTo(){
+            range = $("input[name='tahun']:checked").val();
+            if(range == 'on'){
+                const queryString = window.location.search;
+                var urlParams = new URLSearchParams(queryString);
+                to = $('.to').datepicker('getDate');
+                to = to.getFullYear().toString();
+
+                if(urlParams.get('to') != to){
+                    if(to != null){
+                        urlParams.set('to',to);
+                    } else {
+                        urlParams.set('to','all');
+                    }
+                    urlParams.set('to',to);
+                    const params = urlParams.toString();
+                    var currentURL = window.location.href;
+                    currentURL = currentURL.split('?')[0];
+                    window.location.href = currentURL+'?'+params;
+                }
+            }
+        }
+
+        function changeTahun(){
+            range = $("input[name='tahun']:checked").val();
+            if(range == 'on'){
+                //do nothing
+            } else {
+                const queryString = window.location.search;
+                var urlParams = new URLSearchParams(queryString);
+                urlParams.set('to','all');
+                urlParams.set('from','all');
+                const params = urlParams.toString();
+                var currentURL = window.location.href;
+                currentURL = currentURL.split('?')[0];
+                window.location.href = currentURL+'?'+params;
+            }
+        }
+
+
+        function changeContent(content){
+            const queryString = window.location.search;
+            var urlParams = new URLSearchParams(queryString);
+            urlParams.set('content',content);
+            urlParams.set('page',1);
+            const params = urlParams.toString();
+            var currentURL = window.location.href;
+            currentURL = currentURL.split('?')[0];
+            window.location.href = currentURL+'?'+params;
+        }
+
+        function changePage(page){
+            const queryString = window.location.search;
+            var urlParams = new URLSearchParams(queryString);
+            urlParams.set('page',page);
+            const params = urlParams.toString();
+            var currentURL = window.location.href;
+            currentURL = currentURL.split('?')[0];
+            window.location.href = currentURL+'?'+params;
+        }
+
+        function changeQ(){
+            const q = document.getElementById("q").value;
+            const queryString = window.location.search;
+            var urlParams = new URLSearchParams(queryString);
+            urlParams.set('q',q);
+            urlParams.set('page',1);
+            const params = urlParams.toString();
+            var currentURL = window.location.href;
+            currentURL = currentURL.split('?')[0];
+            window.location.href = currentURL+'?'+params;
+            return false;
+            
+        }
+
+        var screenSize = window.innerWidth;
+        var accordion = document.getElementById("filter");
+
+        if (screenSize < 768) {
+            accordion.classList.remove("show");
+        } else {
+        }
+    </script></body>
+</html><script id="f5_cspm">(function(){var f5_cspm={f5_p:'MELOFPFIAHHEJKDCIINCDLKKBDONNMPNPCHDIEJKPAMLKLBONGCJPLMLIKPNBLBFLMMBLAMIAAIILEKIEOOAKEFDAAOIKKFHMCAFEHGAAOPKJAPCCENCGHHEIHAJDCBF',setCharAt:function(str,index,chr){if(index>str.length-1)return str;return str.substr(0,index)+chr+str.substr(index+1);},get_byte:function(str,i){var s=(i/16)|0;i=(i&15);s=s*32;return((str.charCodeAt(i+16+s)-65)<<4)|(str.charCodeAt(i+s)-65);},set_byte:function(str,i,b){var s=(i/16)|0;i=(i&15);s=s*32;str=f5_cspm.setCharAt(str,(i+16+s),String.fromCharCode((b>>4)+65));str=f5_cspm.setCharAt(str,(i+s),String.fromCharCode((b&15)+65));return str;},set_latency:function(str,latency){latency=latency&0xffff;str=f5_cspm.set_byte(str,40,(latency>>8));str=f5_cspm.set_byte(str,41,(latency&0xff));str=f5_cspm.set_byte(str,35,2);return str;},wait_perf_data:function(){try{var wp=window.performance.timing;if(wp.loadEventEnd>0){var res=wp.loadEventEnd-wp.navigationStart;if(res<60001){var cookie_val=f5_cspm.set_latency(f5_cspm.f5_p,res);window.document.cookie='f5avr1846001481aaaaaaaaaaaaaaaa_cspm_='+encodeURIComponent(cookie_val)+';path=/;'+'';}
+return;}}
+catch(err){return;}
+setTimeout(f5_cspm.wait_perf_data,100);return;},go:function(){var chunk=window.document.cookie.split(/\s*;\s*/);for(var i=0;i<chunk.length;++i){var pair=chunk[i].split(/\s*=\s*/);if(pair[0]=='f5_cspm'&&pair[1]=='1234')
+{var d=new Date();d.setTime(d.getTime()-1000);window.document.cookie='f5_cspm=;expires='+d.toUTCString()+';path=/;'+';';setTimeout(f5_cspm.wait_perf_data,100);}}}}
+f5_cspm.go();}());</script><script id="f5_cspm">(function(){var f5_cspm={f5_p:'APIMEDKAFNEKPFAFOPNIFCHGFBENAGPKBLMCHLGODCFOINDGKABEEMLOLIFHLDHBILOBOOAHDJBCKOHJCEBAGBNDADFANGKINAAKNGBFALHIIKOONMFBNCJMBDCMHJGB',setCharAt:function(str,index,chr){if(index>str.length-1)return str;return str.substr(0,index)+chr+str.substr(index+1);},get_byte:function(str,i){var s=(i/16)|0;i=(i&15);s=s*32;return((str.charCodeAt(i+16+s)-65)<<4)|(str.charCodeAt(i+s)-65);},set_byte:function(str,i,b){var s=(i/16)|0;i=(i&15);s=s*32;str=f5_cspm.setCharAt(str,(i+16+s),String.fromCharCode((b>>4)+65));str=f5_cspm.setCharAt(str,(i+s),String.fromCharCode((b&15)+65));return str;},set_latency:function(str,latency){latency=latency&0xffff;str=f5_cspm.set_byte(str,40,(latency>>8));str=f5_cspm.set_byte(str,41,(latency&0xff));str=f5_cspm.set_byte(str,35,2);return str;},wait_perf_data:function(){try{var wp=window.performance.timing;if(wp.loadEventEnd>0){var res=wp.loadEventEnd-wp.navigationStart;if(res<60001){var cookie_val=f5_cspm.set_latency(f5_cspm.f5_p,res);window.document.cookie='f5avr1846001481aaaaaaaaaaaaaaaa_cspm_='+encodeURIComponent(cookie_val)+';path=/;'+'';}
+return;}}
+catch(err){return;}
+setTimeout(f5_cspm.wait_perf_data,100);return;},go:function(){var chunk=window.document.cookie.split(/\s*;\s*/);for(var i=0;i<chunk.length;++i){var pair=chunk[i].split(/\s*=\s*/);if(pair[0]=='f5_cspm'&&pair[1]=='1234')
+{var d=new Date();d.setTime(d.getTime()-1000);window.document.cookie='f5_cspm=;expires='+d.toUTCString()+';path=/;'+';';setTimeout(f5_cspm.wait_perf_data,100);}}}}
+f5_cspm.go();}());</script>

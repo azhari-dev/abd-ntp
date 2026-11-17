@@ -1,0 +1,303 @@
+<br />
+<b>Notice</b>:  ob_end_clean(): Failed to delete buffer. No buffer to delete in <b>/var/www/11ap.pertanian.go.id/public_html/ntp/nasgab_excel.php</b> on line <b>10</b><br />
+	
+
+
+  <p class="lead" align="center"><strong>Laporan Perkembangan IT, IB, NTP dan NTUP Nasional Tahunan <br /> Tahun 2018 s.d 2025<br />
+        Tahun Dasar 2018 = 100
+  </strong></p>
+
+ <table border="1">
+<tr>
+  <th rowspan="2"><div align="center">Rincian</div></th>
+  <th colspan="8"><div align="center">Tahun</div></th>
+  </tr>
+  <th><div align="center">2018</div></th><th><div align="center">2019</div></th><th><div align="center">2020</div></th><th><div align="center">2021</div></th><th><div align="center">2022</div></th><th><div align="center">2023</div></th><th><div align="center">2024</div></th><th><div align="center">2025</div></th>  		SELECT tblrinci.nama_rinci, tblrinci.id, ket , (SELECT rata FROM nasgab_view WHERE tahun = '2018' AND kode_rinci = tblrinci.id) AS '2018' , (SELECT rata FROM nasgab_view WHERE tahun = '2019' AND kode_rinci = tblrinci.id) AS '2019' , (SELECT rata FROM nasgab_view WHERE tahun = '2020' AND kode_rinci = tblrinci.id) AS '2020' , (SELECT rata FROM nasgab_view WHERE tahun = '2021' AND kode_rinci = tblrinci.id) AS '2021' , (SELECT rata FROM nasgab_view WHERE tahun = '2022' AND kode_rinci = tblrinci.id) AS '2022' , (SELECT rata FROM nasgab_view WHERE tahun = '2023' AND kode_rinci = tblrinci.id) AS '2023' , (SELECT rata FROM nasgab_view WHERE tahun = '2024' AND kode_rinci = tblrinci.id) AS '2024' , (SELECT rata FROM nasgab_view WHERE tahun = '2025' AND kode_rinci = tblrinci.id) AS '2025' FROM tblrinci WHERE tahun_dasar = '2018' ORDER BY urutan, id   <tr class="warning">
+
+    <td><strong>1. Indeks Harga Diterima Petani</strong>
+</td>
+        			<td><div align="right">0.00</div></td>
+    				<td><div align="right">0.00</div></td>
+    				<td><div align="right">107.46</div></td>
+    				<td><div align="right">112.94</div></td>
+    				<td><div align="right">123.38</div></td>
+    				<td><div align="right">131.59</div></td>
+    				<td><div align="right">144.49</div></td>
+    				<td><div align="right">152.78</div></td>
+    	   </tr>
+     <tr class="warning">
+
+    <td><strong>2. Indeks Harga Dibayar Petani</strong>
+</td>
+        			<td><div align="right">0.00</div></td>
+    				<td><div align="right">0.00</div></td>
+    				<td><div align="right">105.72</div></td>
+    				<td><div align="right">107.94</div></td>
+    				<td><div align="right">112.43</div></td>
+    				<td><div align="right">117.01</div></td>
+    				<td><div align="right">120.79</div></td>
+    				<td><div align="right">123.95</div></td>
+    	   </tr>
+     <tr class="warning">
+
+    <td>&nbsp;&nbsp;<strong>a. Konsumsi Rumah Tangga</strong>
+</td>
+        			<td><div align="right">0.00</div></td>
+    				<td><div align="right">0.00</div></td>
+    				<td><div align="right">105.83</div></td>
+    				<td><div align="right">107.92</div></td>
+    				<td><div align="right">112.56</div></td>
+    				<td><div align="right">117.56</div></td>
+    				<td><div align="right">122.19</div></td>
+    				<td><div align="right">125.85</div></td>
+    	   </tr>
+     <tr class="warning">
+
+    <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- Makanan, Minuman Dan Tembakau</td>
+        			<td><div align="right">0.00</div></td>
+    				<td><div align="right">0.00</div></td>
+    				<td><div align="right">106.25</div></td>
+    				<td><div align="right">108.80</div></td>
+    				<td><div align="right">114.24</div></td>
+    				<td><div align="right">120.09</div></td>
+    				<td><div align="right">126.52</div></td>
+    				<td><div align="right">131.69</div></td>
+    	   </tr>
+     <tr class="warning">
+
+    <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- Pakaian Dan Alas Kaki</td>
+        			<td><div align="right">0.00</div></td>
+    				<td><div align="right">0.00</div></td>
+    				<td><div align="right">108.00</div></td>
+    				<td><div align="right">110.82</div></td>
+    				<td><div align="right">114.75</div></td>
+    				<td><div align="right">118.77</div></td>
+    				<td><div align="right">122.78</div></td>
+    				<td><div align="right">126.70</div></td>
+    	   </tr>
+     <tr class="warning">
+
+    <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- Perumahan, Air, Listrik Dan Bahan Bakar Lainnya
+</td>
+        			<td><div align="right">0.00</div></td>
+    				<td><div align="right">0.00</div></td>
+    				<td><div align="right">102.68</div></td>
+    				<td><div align="right">103.90</div></td>
+    				<td><div align="right">106.47</div></td>
+    				<td><div align="right">108.36</div></td>
+    				<td><div align="right">109.59</div></td>
+    				<td><div align="right">107.33</div></td>
+    	   </tr>
+     <tr class="warning">
+
+    <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- Perlengkapan, Peralatan Dan Pemeliharaan Rutin Rumah Tangga
+</td>
+        			<td><div align="right">0.00</div></td>
+    				<td><div align="right">0.00</div></td>
+    				<td><div align="right">107.18</div></td>
+    				<td><div align="right">109.32</div></td>
+    				<td><div align="right">112.69</div></td>
+    				<td><div align="right">115.87</div></td>
+    				<td><div align="right">118.32</div></td>
+    				<td><div align="right">120.86</div></td>
+    	   </tr>
+     <tr class="warning">
+
+    <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- Kesehatan
+</td>
+        			<td><div align="right">0.00</div></td>
+    				<td><div align="right">0.00</div></td>
+    				<td><div align="right">107.51</div></td>
+    				<td><div align="right">109.27</div></td>
+    				<td><div align="right">111.66</div></td>
+    				<td><div align="right">114.44</div></td>
+    				<td><div align="right">116.80</div></td>
+    				<td><div align="right">119.05</div></td>
+    	   </tr>
+     <tr class="warning">
+
+    <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- Transportasi</td>
+        			<td><div align="right">0.00</div></td>
+    				<td><div align="right">0.00</div></td>
+    				<td><div align="right">104.14</div></td>
+    				<td><div align="right">105.00</div></td>
+    				<td><div align="right">111.61</div></td>
+    				<td><div align="right">119.41</div></td>
+    				<td><div align="right">120.78</div></td>
+    				<td><div align="right">121.78</div></td>
+    	   </tr>
+     <tr class="warning">
+
+    <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- Informasi, Komunikasi, Dan Jasa Keuangan</td>
+        			<td><div align="right">0.00</div></td>
+    				<td><div align="right">0.00</div></td>
+    				<td><div align="right">103.64</div></td>
+    				<td><div align="right">104.05</div></td>
+    				<td><div align="right">104.25</div></td>
+    				<td><div align="right">104.30</div></td>
+    				<td><div align="right">104.45</div></td>
+    				<td><div align="right">104.01</div></td>
+    	   </tr>
+     <tr class="warning">
+
+    <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- Rekreasi, Olahraga, Dan Budaya</td>
+        			<td><div align="right">0.00</div></td>
+    				<td><div align="right">0.00</div></td>
+    				<td><div align="right">107.35</div></td>
+    				<td><div align="right">108.82</div></td>
+    				<td><div align="right">110.87</div></td>
+    				<td><div align="right">113.46</div></td>
+    				<td><div align="right">116.13</div></td>
+    				<td><div align="right">118.61</div></td>
+    	   </tr>
+     <tr class="warning">
+
+    <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- Pendidikan</td>
+        			<td><div align="right">0.00</div></td>
+    				<td><div align="right">0.00</div></td>
+    				<td><div align="right">103.14</div></td>
+    				<td><div align="right">103.31</div></td>
+    				<td><div align="right">103.88</div></td>
+    				<td><div align="right">104.45</div></td>
+    				<td><div align="right">105.43</div></td>
+    				<td><div align="right">106.45</div></td>
+    	   </tr>
+     <tr class="warning">
+
+    <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- Penyediaan Makanan Dan Minuman/Restoran</td>
+        			<td><div align="right">0.00</div></td>
+    				<td><div align="right">0.00</div></td>
+    				<td><div align="right">105.77</div></td>
+    				<td><div align="right">107.29</div></td>
+    				<td><div align="right">109.66</div></td>
+    				<td><div align="right">112.51</div></td>
+    				<td><div align="right">115.23</div></td>
+    				<td><div align="right">117.86</div></td>
+    	   </tr>
+     <tr class="warning">
+
+    <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- Perawatan Pribadi Dan Jasa Lainnya</td>
+        			<td><div align="right">0.00</div></td>
+    				<td><div align="right">0.00</div></td>
+    				<td><div align="right">108.42</div></td>
+    				<td><div align="right">110.61</div></td>
+    				<td><div align="right">113.76</div></td>
+    				<td><div align="right">117.51</div></td>
+    				<td><div align="right">121.96</div></td>
+    				<td><div align="right">129.23</div></td>
+    	   </tr>
+     <tr class="warning">
+
+    <td>&nbsp;&nbsp;<strong>b. Biaya Produksi Penambahan Barang Modal(BPPBM)</strong>
+</td>
+        			<td><div align="right">0.00</div></td>
+    				<td><div align="right">0.00</div></td>
+    				<td><div align="right">105.18</div></td>
+    				<td><div align="right">107.62</div></td>
+    				<td><div align="right">112.29</div></td>
+    				<td><div align="right">116.24</div></td>
+    				<td><div align="right">118.17</div></td>
+    				<td><div align="right">120.26</div></td>
+    	   </tr>
+     <tr class="warning">
+
+    <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- Bibit
+</td>
+        			<td><div align="right">0.00</div></td>
+    				<td><div align="right">0.00</div></td>
+    				<td><div align="right">104.06</div></td>
+    				<td><div align="right">106.08</div></td>
+    				<td><div align="right">109.31</div></td>
+    				<td><div align="right">112.84</div></td>
+    				<td><div align="right">115.91</div></td>
+    				<td><div align="right">119.16</div></td>
+    	   </tr>
+     <tr class="warning">
+
+    <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- Pupuk, Pestisida, Obat, dan Pakan</td>
+        			<td><div align="right">0.00</div></td>
+    				<td><div align="right">0.00</div></td>
+    				<td><div align="right">103.80</div></td>
+    				<td><div align="right">107.38</div></td>
+    				<td><div align="right">115.15</div></td>
+    				<td><div align="right">119.02</div></td>
+    				<td><div align="right">119.71</div></td>
+    				<td><div align="right">120.19</div></td>
+    	   </tr>
+     <tr class="warning">
+
+    <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- Sewa dan Pengeluaran Lainnya</td>
+        			<td><div align="right">0.00</div></td>
+    				<td><div align="right">0.00</div></td>
+    				<td><div align="right">104.00</div></td>
+    				<td><div align="right">105.36</div></td>
+    				<td><div align="right">107.17</div></td>
+    				<td><div align="right">108.87</div></td>
+    				<td><div align="right">110.13</div></td>
+    				<td><div align="right">111.68</div></td>
+    	   </tr>
+     <tr class="warning">
+
+    <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- Transportasi Dan Komunikasi</td>
+        			<td><div align="right">0.00</div></td>
+    				<td><div align="right">0.00</div></td>
+    				<td><div align="right">104.41</div></td>
+    				<td><div align="right">105.53</div></td>
+    				<td><div align="right">113.08</div></td>
+    				<td><div align="right">122.67</div></td>
+    				<td><div align="right">123.78</div></td>
+    				<td><div align="right">125.28</div></td>
+    	   </tr>
+     <tr class="warning">
+
+    <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- Barang Modal</td>
+        			<td><div align="right">0.00</div></td>
+    				<td><div align="right">0.00</div></td>
+    				<td><div align="right">104.74</div></td>
+    				<td><div align="right">106.53</div></td>
+    				<td><div align="right">108.99</div></td>
+    				<td><div align="right">111.50</div></td>
+    				<td><div align="right">113.19</div></td>
+    				<td><div align="right">115.14</div></td>
+    	   </tr>
+     <tr class="warning">
+
+    <td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- Upah Buruh</td>
+        			<td><div align="right">0.00</div></td>
+    				<td><div align="right">0.00</div></td>
+    				<td><div align="right">106.58</div></td>
+    				<td><div align="right">108.96</div></td>
+    				<td><div align="right">112.14</div></td>
+    				<td><div align="right">115.59</div></td>
+    				<td><div align="right">118.50</div></td>
+    				<td><div align="right">121.83</div></td>
+    	   </tr>
+     <tr class="warning">
+
+    <td><strong>3. Nilai Tukar Petani</strong>
+</td>
+        					<td><div align="right">0.00</div></td>
+								<td><div align="right">0.00</div></td>
+								<td><div align="right">101.65</div></td>
+								<td><div align="right">104.64</div></td>
+								<td><div align="right">109.73</div></td>
+								<td><div align="right">112.46</div></td>
+								<td><div align="right">119.62</div></td>
+								<td><div align="right">123.26</div></td>
+			   </tr>
+     <tr class="warning">
+
+    <td><strong>4. Nilai Tukar Usaha Pertanian</strong></td>
+        					<td><div align="right">0.00</div></td>
+									<td><div align="right">0.00</div></td>
+									<td><div align="right">102.17</div></td>
+									<td><div align="right">104.95</div></td>
+									<td><div align="right">109.87</div></td>
+									<td><div align="right">113.21</div></td>
+									<td><div align="right">122.27</div></td>
+									<td><div align="right">127.04</div></td>
+				   </tr>
+  
+  
+</table>
+<p class="text-info">Sumber BPS diolah Pusdatin</p>
