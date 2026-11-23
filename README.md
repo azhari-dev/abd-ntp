@@ -9,10 +9,10 @@ Repositori projek mata kuliah **Analisis Big Data (Semester 7)** yang berfokus p
 - **Mata Kuliah:** Analisis Big Data
 - **Semester:** 7
 - **Anggota Kelompok:**
-  1. **Muhammad Azhari** — NIM: `23-098`
-  2. *[Nama Anggota 2]* — NIM: `[NIM]`
-  3. *[Nama Anggota 3]* — NIM: `[NIM]`
-  *(Silakan lengkapi daftar nama anggota kelompok)*
+  1. **M. Thoriqul Huda** — NIM: `230411100148`
+  2. **Muhammad Azhari** — NIM: `230411100098`
+  3. **Firmansyah Fairuz Shihab** — NIM: `230411100012`
+  4. **Fajar Ali Hamzah** — NIM: `230411100106`
 
 ---
 
@@ -80,9 +80,9 @@ $$\text{NTUP} = \left(\frac{I_t}{I_b\text{-BPPBM}}\right) \times 100$$
 │   └── figures/                    # 10 figur grafik visualisasi hasil analisis (PNG)
 │
 ├── presentasi/
-│   ├── 23-098_Muhammad Azhari_NTP.pptx   # Slide presentasi (PowerPoint)
-│   ├── 23-098_Muhammad Azhari_NTP.pdf    # Versi dokumen PDF slide presentasi
-│   ├── 23-098_Muhammad Azhari_Ringkasan_NTP.pdf # Dokumen ringkasan eksekutif
+│   ├── 230411100098_Muhammad Azhari_NTP.pptx   # Slide presentasi (PowerPoint)
+│   ├── 230411100098_Muhammad Azhari_NTP.pdf    # Versi dokumen PDF slide presentasi
+│   ├── 230411100098_Muhammad Azhari_Ringkasan_NTP.pdf # Dokumen ringkasan eksekutif
 │   └── _preview/                         # Preview gambar per slide
 │
 ├── docs/
@@ -193,12 +193,14 @@ React (Vite + TS + Tailwind)  →  FastAPI  →  model joblib + CSV resmi
 
 ### Menjalankan website
 
+Jalankan semua perintah di bawah dari dalam folder `PROJEK/` (root repositori).
+
 ```powershell
 # 1. Latih ulang model (opsional jika artefak sudah ada)
-python "PROJEK\backend\train_models.py"
+python backend\train_models.py
 
 # 2. Bangun frontend
-cd "PROJEK\frontend"
+cd frontend
 npm install
 npm run build
 cd ..
@@ -207,7 +209,9 @@ cd ..
 python -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000
 ```
 
-Buka `http://127.0.0.1:8000` untuk website dan `http://127.0.0.1:8000/docs` untuk dokumentasi API.
+Buka `http://127.0.0.1:8000` untuk website dan `http://127.0.0.1:8000/docs` untuk dokumentasi API interaktif.
+
+Setelah aplikasi di-deploy ke Render memakai `render.yaml`, ganti alamat `http://127.0.0.1:8000` di atas dengan URL produksi yang tercantum di dashboard Render.
 
 > Catatan jujur: model klasifikasi arah Naik/Turun belum konsisten mengalahkan baseline kelas
 > mayoritas. Metrik tetap ditampilkan apa adanya di website dan laporan. Detail metode, metrik,

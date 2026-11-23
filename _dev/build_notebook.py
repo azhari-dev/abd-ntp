@@ -21,7 +21,7 @@ def code(t):
 md("""# EDA — Nilai Tukar Petani (NTP) Indonesia 2018–2025
 
 **Mata kuliah:** Analisis Big Data (Semester 7)
-**Mahasiswa:** Muhammad Azhari — NIM 23-098
+**Mahasiswa:** Muhammad Azhari — NIM 230411100098
 **Sumber data:** Basis Data NTP Kementerian Pertanian (`11ap.pertanian.go.id/ntp`) dan Badan Pusat Statistik (`bps.go.id`)
 
 Tahun dasar NTP: **2018 = 100**. NTP = (It / Ib) x 100; NTUP = (It / Ib-BPPBM) x 100.

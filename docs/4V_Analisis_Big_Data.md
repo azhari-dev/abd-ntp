@@ -1,7 +1,7 @@
 # Analisis 4V — Nilai Tukar Petani (NTP)
 
 **Mata kuliah:** Analisis Big Data (Semester 7)
-**Mahasiswa:** Muhammad Azhari — NIM 23-098
+**Mahasiswa:** Muhammad Azhari — NIM 230411100098
 **Topik:** Nilai Tukar Petani (NTP) Indonesia
 **Periode data:** 2018–2026 (bulanan & tahunan), 38 provinsi + nasional
 

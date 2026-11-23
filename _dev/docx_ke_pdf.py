@@ -32,8 +32,8 @@ from reportlab.platypus import (
 )
 
 BASE = Path(__file__).resolve().parents[1]
-DOCX = BASE / "docs" / "23-098_Muhammad Azhari_NTP_UAS.docx"
-PDF = BASE / "presentasi" / "SUBMIT" / "23-098_Muhammad Azhari_NTP_UAS.pdf"
+DOCX = BASE / "docs" / "230411100098_Muhammad Azhari_NTP_UAS.docx"
+PDF = BASE / "presentasi" / "SUBMIT" / "230411100098_Muhammad Azhari_NTP_UAS.pdf"
 
 pdfmetrics.registerFont(TTFont("Arial", r"C:\Windows\Fonts\arial.ttf"))
 pdfmetrics.registerFont(TTFont("Arial-Bold", r"C:\Windows\Fonts\arialbd.ttf"))
@@ -111,9 +111,14 @@ def tabel_flowable(t: DocxTable):
     return tabel
 
 
-def main() -> None:
-    doc = Document(DOCX)
-    PDF.parent.mkdir(parents=True, exist_ok=True)
+def konversi(
+    docx_path: Path,
+    pdf_path: Path,
+    judul: str = "Laporan Akhir UAS NTP",
+    penulis: str = "Muhammad Azhari - 230411100098",
+) -> None:
+    doc = Document(docx_path)
+    pdf_path.parent.mkdir(parents=True, exist_ok=True)
     cerita = []
 
     for anak in doc.element.body.iterchildren():
@@ -140,13 +145,17 @@ def main() -> None:
             cerita.append(Spacer(1, 6))
 
     kerangka = SimpleDocTemplate(
-        str(PDF), pagesize=A4,
+        str(pdf_path), pagesize=A4,
         leftMargin=2.2 * cm, rightMargin=2.2 * cm,
         topMargin=2.0 * cm, bottomMargin=2.0 * cm,
-        title="Laporan Akhir UAS NTP", author="Muhammad Azhari - 23-098",
+        title=judul, author=penulis,
     )
     kerangka.build(cerita)
-    print("PDF tersimpan:", PDF)
+    print("PDF tersimpan:", pdf_path)
+
+
+def main() -> None:
+    konversi(DOCX, PDF)
 
 
 if __name__ == "__main__":

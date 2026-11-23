@@ -2,8 +2,8 @@
 """Rakit dokumen ringkasan projek NTP (DOCX) lalu konversi ke PDF via Word COM.
 
 Output:
-- PROJEK/presentasi/23-098_Muhammad Azhari_Ringkasan_NTP.docx
-- PROJEK/presentasi/23-098_Muhammad Azhari_Ringkasan_NTP.pdf
+- PROJEK/presentasi/230411100098_Muhammad Azhari_Ringkasan_NTP.docx
+- PROJEK/presentasi/230411100098_Muhammad Azhari_Ringkasan_NTP.pdf
 """
 import os
 import glob
@@ -16,8 +16,8 @@ from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 
 OUTDIR = os.path.join("PROJEK", "presentasi")
-DOCX = os.path.join(OUTDIR, "23-098_Muhammad Azhari_Ringkasan_NTP.docx")
-PDF = os.path.join(OUTDIR, "23-098_Muhammad Azhari_Ringkasan_NTP.pdf")
+DOCX = os.path.join(OUTDIR, "230411100098_Muhammad Azhari_Ringkasan_NTP.docx")
+PDF = os.path.join(OUTDIR, "230411100098_Muhammad Azhari_Ringkasan_NTP.pdf")
 FIG = os.path.join("PROJEK", "output", "figures")
 
 NAVY = RGBColor(0x0E, 0x2A, 0x47)
@@ -152,7 +152,7 @@ def footer_teks(teks):
     _set_font(r, 8, color=GREY)
 
 
-footer_teks("Ringkasan Projek — Nilai Tukar Petani (NTP)  |  Muhammad Azhari (23-098)")
+footer_teks("Ringkasan Projek — Nilai Tukar Petani (NTP)  |  Muhammad Azhari (230411100098)")
 
 # ================================================================ COVER
 for _ in range(3):
@@ -163,7 +163,7 @@ P("Analisis 4V dan Eksplorasi Data 2018\u20132026", 14, BLUE, WD_ALIGN_PARAGRAPH
 P("Menyingkap kesejahteraan petani melalui data resmi BPS & Kementerian Pertanian",
   11, GREY, WD_ALIGN_PARAGRAPH.CENTER, italic=True, after=18)
 P("Disusun oleh:", 11, GREY, WD_ALIGN_PARAGRAPH.CENTER, after=2)
-P("Muhammad Azhari \u2014 NIM 23-098", 15, NAVY, WD_ALIGN_PARAGRAPH.CENTER, bold=True, after=2)
+P("Muhammad Azhari \u2014 NIM 230411100098", 15, NAVY, WD_ALIGN_PARAGRAPH.CENTER, bold=True, after=2)
 P("Mata Kuliah Analisis Big Data \u00b7 Semester 7", 11, GREY, WD_ALIGN_PARAGRAPH.CENTER, after=2)
 P("12 Oktober 2026", 11, GREY, WD_ALIGN_PARAGRAPH.CENTER, after=0)
 doc.add_page_break()
@@ -334,7 +334,7 @@ H("Rencana Lanjutan", 3)
 BUL(["Menambah variabel: produksi pangan, harga beras eceran, inflasi perdesaan historis.",
      "Analisis lanjutan: clustering provinsi dan peramalan NTP (time-series).",
      "Menyusun dashboard interaktif (Streamlit/Tableau).",
-     "Menyusun laporan akhir format .docx sesuai template 23-098_<TOPIK>."])
+     "Menyusun laporan akhir format .docx sesuai template 230411100098_<TOPIK>."])
 
 # ================================================================ 9. REFERENSI
 H("10. Referensi")
@@ -347,12 +347,9 @@ doc.save(DOCX)
 print("DOCX tersimpan:", DOCX, os.path.getsize(DOCX), "byte")
 
 # ---------------------------------------------------------------- DOCX -> PDF
-import win32com.client
+# Konversi memakai ReportLab karena Word COM sering macet di lingkungan ini.
+from pathlib import Path
+from docx_ke_pdf import konversi
 
-app = win32com.client.Dispatch("Word.Application")
-app.Visible = False
-d = app.Documents.Open(os.path.abspath(DOCX), ReadOnly=True)
-d.SaveAs(os.path.abspath(PDF), 17)  # 17 = wdFormatPDF
-d.Close(False)
-app.Quit()
+konversi(Path(DOCX), Path(PDF), "Ringkasan Projek NTP", "Muhammad Azhari - 230411100098")
 print("PDF tersimpan:", PDF, os.path.getsize(PDF), "byte")

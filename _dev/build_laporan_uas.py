@@ -19,7 +19,7 @@ from docx.shared import Cm, Pt, RGBColor
 BASE = Path(__file__).resolve().parents[1]
 META = json.loads((BASE / "backend" / "models" / "metadata.json").read_text(encoding="utf-8"))
 SHOT = BASE / "output" / "screenshots"
-OUT = BASE / "docs" / "23-098_Muhammad Azhari_NTP_UAS.docx"
+OUT = BASE / "docs" / "230411100098_Muhammad Azhari_NTP_UAS.docx"
 API = "http://127.0.0.1:8000"
 
 
@@ -107,7 +107,7 @@ def main() -> None:
     tambah_tabel(doc, ["Keterangan", "Nilai"], [
         ["Mata kuliah", "Analisis Big Data (Semester 7)"],
         ["Mahasiswa", "Muhammad Azhari"],
-        ["NIM", "23-098"],
+        ["NIM", "230411100098"],
         ["Topik", "Nilai Tukar Petani (NTP) — BPS & Kementan"],
         ["Tanggal", "23 November 2026"],
     ])

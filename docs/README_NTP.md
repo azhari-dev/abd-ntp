@@ -1,9 +1,15 @@
 # README — Analisis Nilai Tukar Petani (NTP) Indonesia
 
 **Mata kuliah:** Analisis Big Data (Semester 7)
-**Mahasiswa:** Muhammad Azhari — NIM 23-098
+**Mahasiswa:** Muhammad Azhari — NIM 230411100098
 **Topik:** Nilai Tukar Petani (NTP) sebagai indikator kesejahteraan petani Indonesia
 **Sumber data:** Badan Pusat Statistik (BPS) & Kementerian Pertanian (Kementan)
+
+**Anggota kelompok:**
+1. M. Thoriqul Huda — NIM `230411100148`
+2. Muhammad Azhari — NIM `230411100098`
+3. Firmansyah Fairuz Shihab — NIM `230411100012`
+4. Fajar Ali Hamzah — NIM `230411100106`
 
 ---
 
@@ -165,8 +171,8 @@ Format **long**, siap analisis lintas sumber.
 
 | Berkas | Keterangan |
 |---|---|
-| `presentasi/23-098_Muhammad Azhari_NTP.pptx` | Deck presentasi UTS, 20 slide |
-| `presentasi/23-098_Muhammad Azhari_NTP.pdf` | Versi PDF deck |
+| `presentasi/230411100098_Muhammad Azhari_NTP.pptx` | Deck presentasi UTS, 20 slide |
+| `presentasi/230411100098_Muhammad Azhari_NTP.pdf` | Versi PDF deck |
 | `presentasi/_preview/slide01..20.png` | Pratinjau per slide |
 | `notebooks/EDA_NTP.ipynb` | Notebook EDA (sudah tereksekusi) |
 | `output/figures/fig01…fig10.png` | 10 figur EDA |
@@ -232,12 +238,14 @@ React (`frontend/dist`), sehingga cukup satu proses untuk demo maupun deploy.
 
 ### 11.5 Cara menjalankan
 
+Jalankan semua perintah di bawah dari dalam folder `PROJEK/` (root repositori).
+
 ```powershell
 # Latih ulang model + simpan artefak
-python "PROJEK\backend\train_models.py"
+python backend\train_models.py
 
 # Bangun frontend
-cd "PROJEK\frontend"
+cd frontend
 npm install
 npm run build
 cd ..
@@ -246,4 +254,4 @@ cd ..
 python -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000
 ```
 
-Buka `http://127.0.0.1:8000`. Dokumentasi interaktif API ada di `/docs`.
+Buka `http://127.0.0.1:8000` untuk website dan `http://127.0.0.1:8000/docs` untuk dokumentasi API interaktif. Setelah deploy ke Render, gunakan URL produksi dari dashboard Render.

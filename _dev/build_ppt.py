@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Rakit deck presentasi UTS: PROJEK/presentasi/23-098_Muhammad Azhari_NTP.pptx"""
+"""Rakit deck presentasi UTS: PROJEK/presentasi/230411100098_Muhammad Azhari_NTP.pptx"""
 import os
 from pptx import Presentation
 from pptx.util import Inches, Pt
@@ -7,7 +7,7 @@ from pptx.dml.color import RGBColor
 from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 from PIL import Image
 
-OUT = os.path.join("PROJEK", "presentasi", "23-098_Muhammad Azhari_NTP.pptx")
+OUT = os.path.join("PROJEK", "presentasi", "230411100098_Muhammad Azhari_NTP.pptx")
 FIG = os.path.join("PROJEK", "output", "figures")
 os.makedirs(os.path.join("PROJEK", "presentasi"), exist_ok=True)
 
@@ -96,7 +96,7 @@ def judul_bar(s, judul, sub=None):
 
 def nomor(s, i):
     txt(s, str(i), 12.35, 7.06, 0.7, 0.32, size=10, color=GREY, align=PP_ALIGN.RIGHT)
-    txt(s, "Analisis Big Data  |  NTP \u2014 Muhammad Azhari (23-098)", 0.5, 7.06, 8.0, 0.35,
+    txt(s, "Analisis Big Data  |  NTP \u2014 Muhammad Azhari (230411100098)", 0.5, 7.06, 8.0, 0.35,
         size=9, color=RGBColor(0x9A, 0xA5, 0xB1))
 
 
@@ -118,7 +118,7 @@ def baru(judul=None, sub=None, i=None):
         judul_bar(s, judul, sub)
     if i:
         txt(s, str(i), 12.55, 7.03, 0.6, 0.35, size=10, color=GREY, align=PP_ALIGN.RIGHT)
-        txt(s, "Analisis Big Data  |  NTP \u2014 Muhammad Azhari (23-098)", 0.55, 7.03, 8.0, 0.35,
+        txt(s, "Analisis Big Data  |  NTP \u2014 Muhammad Azhari (230411100098)", 0.55, 7.03, 8.0, 0.35,
             size=9, color=RGBColor(0x9A, 0xA5, 0xB1))
     return s
 
@@ -155,7 +155,7 @@ for i, (k, v) in enumerate([("Topik", "Nilai Tukar Petani"),
     rect(s, l, 4.2, 2.7, 1.2, NAVY2)
     txt(s, k.upper(), l + 0.18, 4.35, 2.4, 0.3, size=10, bold=True, color=CYAN)
     txt(s, v, l + 0.18, 4.65, 2.4, 0.6, size=13, bold=True, color=WHITE)
-txt(s, "Disusun oleh:  Muhammad Azhari  \u2014  NIM 23-098", 0.9, 6.05, 8.0, 0.4, size=16,
+txt(s, "Disusun oleh:  Muhammad Azhari  \u2014  NIM 230411100098", 0.9, 6.05, 8.0, 0.4, size=16,
     bold=True, color=WHITE)
 txt(s, "Mata Kuliah Analisis Big Data \u00b7 Semester 7", 0.9, 6.55, 8.0, 0.4, size=12, color=RGBColor(0xB9, 0xC9, 0xD6))
 note(s, "Perkenalkan topik NTP dan alasan memilihnya: indikator resmi kesejahteraan petani, data tersedia dan dapat diintegrasikan.")
@@ -480,7 +480,7 @@ for i, t in enumerate([
         "Menambah variabel: produksi pangan, harga beras eceran, dan inflasi perdesaan historis.",
         "Analisis lanjutan: clustering provinsi dan peramalan NTP (time-series).",
         "Menyusun dashboard interaktif (Streamlit/Tableau) untuk eksplorasi mandiri.",
-        "Merapikan laporan akhir dalam format .docx sesuai template 23-098_<TOPIK>."]):
+        "Merapikan laporan akhir dalam format .docx sesuai template 230411100098_<TOPIK>."]):
     y = 1.9 + i * 0.8
     rect(s, 0.65, y, 6.0, 0.68, BG)
     txt(s, str(i + 1), 0.82, y, 0.5, 0.68, size=15, bold=True, color=TEAL, anchor=MSO_ANCHOR.MIDDLE)
@@ -495,7 +495,7 @@ for i, t in enumerate([
     txt(s, t, 7.15, y, 5.5, 0.9, size=11.5, color=SOFT, anchor=MSO_ANCHOR.MIDDLE, spasi=1.15)
 rect(s, 0.65, 5.3, 12.15, 1.35, NAVY)
 txt(s, "Terima kasih", 0.9, 5.45, 11.6, 0.5, size=22, bold=True, color=WHITE)
-txt(s, "Muhammad Azhari \u2014 NIM 23-098  |  Analisis Big Data  |  Topik: Nilai Tukar Petani (NTP)",
+txt(s, "Muhammad Azhari \u2014 NIM 230411100098  |  Analisis Big Data  |  Topik: Nilai Tukar Petani (NTP)",
     0.9, 6.0, 11.6, 0.45, size=13, color=PALE)
 note(s, "Tutup dengan rencana lanjutan dan ucapan terima kasih.")
 
