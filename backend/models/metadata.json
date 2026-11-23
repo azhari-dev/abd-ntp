@@ -1,0 +1,733 @@
+{
+  "versi": "1.0",
+  "sumber": "BPS & Kementerian Pertanian (data resmi, tanpa data sintetis)",
+  "provinsi": [
+    "ACEH",
+    "BALI",
+    "BANTEN",
+    "BENGKULU",
+    "DI YOGYAKARTA",
+    "DKI JAKARTA",
+    "GORONTALO",
+    "JAMBI",
+    "JAWA BARAT",
+    "JAWA TENGAH",
+    "JAWA TIMUR",
+    "KALIMANTAN BARAT",
+    "KALIMANTAN SELATAN",
+    "KALIMANTAN TENGAH",
+    "KALIMANTAN TIMUR",
+    "KALIMANTAN UTARA",
+    "KEPULAUAN BANGKA BELITUNG",
+    "KEPULAUAN RIAU",
+    "LAMPUNG",
+    "MALUKU",
+    "MALUKU UTARA",
+    "NUSA TENGGARA BARAT",
+    "NUSA TENGGARA TIMUR",
+    "PAPUA",
+    "PAPUA BARAT",
+    "PAPUA BARAT DAYA",
+    "PAPUA PEGUNUNGAN",
+    "PAPUA SELATAN",
+    "PAPUA TENGAH",
+    "RIAU",
+    "SULAWESI BARAT",
+    "SULAWESI SELATAN",
+    "SULAWESI TENGAH",
+    "SULAWESI TENGGARA",
+    "SULAWESI UTARA",
+    "SUMATERA BARAT",
+    "SUMATERA SELATAN",
+    "SUMATERA UTARA"
+  ],
+  "subsektor": [
+    "Nelayan",
+    "Nelayan dan Pembudidayaan Ikan",
+    "Pembudidayaan Ikan",
+    "Petani",
+    "Petani Hortikultura",
+    "Petani Peternakan",
+    "Petani Tanaman Pangan",
+    "Petani Tanaman Perkebunan"
+  ],
+  "tahun_min": 2018,
+  "tahun_max": 2026,
+  "tanggal_terakhir_nasional": "2026-09",
+  "tanggal_terakhir_provinsi": "2025-12",
+  "fitur": {
+    "regresi_nasional": [
+      "ntp_lag_1",
+      "ntp_lag_2",
+      "ntp_lag_3",
+      "ntp_lag_6",
+      "ntp_lag_12",
+      "rolling3",
+      "rolling6",
+      "selisih_1",
+      "selisih_12",
+      "bulan_sin",
+      "bulan_cos"
+    ],
+    "regresi_provinsi": [
+      "ntp_lag_1",
+      "ntp_lag_2",
+      "ntp_lag_3",
+      "ntp_lag_6",
+      "ntp_lag_12",
+      "rolling3",
+      "rolling6",
+      "selisih_1",
+      "selisih_12",
+      "bulan_sin",
+      "bulan_cos",
+      "prov_ACEH",
+      "prov_BALI",
+      "prov_BANTEN",
+      "prov_BENGKULU",
+      "prov_DI YOGYAKARTA",
+      "prov_DKI JAKARTA",
+      "prov_GORONTALO",
+      "prov_JAMBI",
+      "prov_JAWA BARAT",
+      "prov_JAWA TENGAH",
+      "prov_JAWA TIMUR",
+      "prov_KALIMANTAN BARAT",
+      "prov_KALIMANTAN SELATAN",
+      "prov_KALIMANTAN TENGAH",
+      "prov_KALIMANTAN TIMUR",
+      "prov_KALIMANTAN UTARA",
+      "prov_KEPULAUAN BANGKA BELITUNG",
+      "prov_KEPULAUAN RIAU",
+      "prov_LAMPUNG",
+      "prov_MALUKU",
+      "prov_MALUKU UTARA",
+      "prov_NUSA TENGGARA BARAT",
+      "prov_NUSA TENGGARA TIMUR",
+      "prov_PAPUA",
+      "prov_PAPUA BARAT",
+      "prov_PAPUA BARAT DAYA",
+      "prov_PAPUA PEGUNUNGAN",
+      "prov_PAPUA SELATAN",
+      "prov_PAPUA TENGAH",
+      "prov_RIAU",
+      "prov_SULAWESI BARAT",
+      "prov_SULAWESI SELATAN",
+      "prov_SULAWESI TENGAH",
+      "prov_SULAWESI TENGGARA",
+      "prov_SULAWESI UTARA",
+      "prov_SUMATERA BARAT",
+      "prov_SUMATERA SELATAN",
+      "prov_SUMATERA UTARA"
+    ],
+    "klasifikasi_nasional": [
+      "ntp_lag_1",
+      "ntp_lag_2",
+      "ntp_lag_3",
+      "ntp_lag_6",
+      "ntp_lag_12",
+      "rolling3",
+      "rolling6",
+      "selisih_1",
+      "selisih_12",
+      "bulan_sin",
+      "bulan_cos",
+      "it_lag_0",
+      "ib_lag_0",
+      "ntup_lag_0"
+    ],
+    "klasifikasi_provinsi": [
+      "ntp_lag_1",
+      "ntp_lag_2",
+      "ntp_lag_3",
+      "ntp_lag_6",
+      "ntp_lag_12",
+      "rolling3",
+      "rolling6",
+      "selisih_1",
+      "selisih_12",
+      "bulan_sin",
+      "bulan_cos",
+      "it_lag_0",
+      "ib_lag_0",
+      "ntup_lag_0",
+      "prov_ACEH",
+      "prov_BALI",
+      "prov_BANTEN",
+      "prov_BENGKULU",
+      "prov_DI YOGYAKARTA",
+      "prov_DKI JAKARTA",
+      "prov_GORONTALO",
+      "prov_JAMBI",
+      "prov_JAWA BARAT",
+      "prov_JAWA TENGAH",
+      "prov_JAWA TIMUR",
+      "prov_KALIMANTAN BARAT",
+      "prov_KALIMANTAN SELATAN",
+      "prov_KALIMANTAN TENGAH",
+      "prov_KALIMANTAN TIMUR",
+      "prov_KALIMANTAN UTARA",
+      "prov_KEPULAUAN BANGKA BELITUNG",
+      "prov_KEPULAUAN RIAU",
+      "prov_LAMPUNG",
+      "prov_MALUKU",
+      "prov_MALUKU UTARA",
+      "prov_NUSA TENGGARA BARAT",
+      "prov_NUSA TENGGARA TIMUR",
+      "prov_PAPUA",
+      "prov_PAPUA BARAT",
+      "prov_PAPUA BARAT DAYA",
+      "prov_PAPUA PEGUNUNGAN",
+      "prov_PAPUA SELATAN",
+      "prov_PAPUA TENGAH",
+      "prov_RIAU",
+      "prov_SULAWESI BARAT",
+      "prov_SULAWESI SELATAN",
+      "prov_SULAWESI TENGAH",
+      "prov_SULAWESI TENGGARA",
+      "prov_SULAWESI UTARA",
+      "prov_SUMATERA BARAT",
+      "prov_SUMATERA SELATAN",
+      "prov_SUMATERA UTARA"
+    ],
+    "cluster": [
+      "rata_ntp",
+      "std_ntp",
+      "slope",
+      "persentase_di_bawah_nasional",
+      "rata_it",
+      "rata_ib",
+      "rata_ntup",
+      "inflasi_2026",
+      "Nelayan",
+      "Nelayan dan Pembudidayaan Ikan",
+      "Pembudidayaan Ikan",
+      "Petani",
+      "Petani Hortikultura",
+      "Petani Peternakan",
+      "Petani Tanaman Pangan",
+      "Petani Tanaman Perkebunan"
+    ]
+  },
+  "metrik": {
+    "regresi_nasional": {
+      "mae": 3.233,
+      "rmse": 4.088,
+      "mape": 2.549,
+      "baseline_mae": 4.107,
+      "residual_std": 2.735
+    },
+    "regresi_provinsi": {
+      "mae": 4.232,
+      "rmse": 10.559,
+      "mape": 3.552,
+      "baseline_mae": 8.431,
+      "residual_std": 10.277
+    },
+    "klasifikasi_nasional": {
+      "accuracy": 0.55,
+      "precision": 0.6,
+      "recall": 0.75,
+      "f1": 0.667,
+      "baseline_accuracy": 0.6,
+      "confusion_matrix": [
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          9
+        ]
+      ],
+      "labels": [
+        "Turun",
+        "Naik"
+      ]
+    },
+    "klasifikasi_provinsi": {
+      "accuracy": 0.49,
+      "precision": 0.483,
+      "recall": 0.836,
+      "f1": 0.612,
+      "baseline_accuracy": 0.481,
+      "confusion_matrix": [
+        [
+          40,
+          196
+        ],
+        [
+          36,
+          183
+        ]
+      ],
+      "labels": [
+        "Turun",
+        "Naik"
+      ]
+    }
+  },
+  "penting": {
+    "nasional": [
+      {
+        "fitur": "bulan_sin",
+        "nilai": 0.2557
+      },
+      {
+        "fitur": "selisih_1",
+        "nilai": 0.0889
+      },
+      {
+        "fitur": "ntp_lag_1",
+        "nilai": 0.071
+      },
+      {
+        "fitur": "ntp_lag_2",
+        "nilai": 0.0645
+      },
+      {
+        "fitur": "it_lag_0",
+        "nilai": 0.0582
+      },
+      {
+        "fitur": "ntp_lag_3",
+        "nilai": 0.0573
+      },
+      {
+        "fitur": "ntup_lag_0",
+        "nilai": 0.055
+      },
+      {
+        "fitur": "bulan_cos",
+        "nilai": 0.0549
+      },
+      {
+        "fitur": "selisih_12",
+        "nilai": 0.0539
+      },
+      {
+        "fitur": "ntp_lag_12",
+        "nilai": 0.0527
+      }
+    ],
+    "provinsi": [
+      {
+        "fitur": "selisih_1",
+        "nilai": 0.09
+      },
+      {
+        "fitur": "ib_lag_0",
+        "nilai": 0.086
+      },
+      {
+        "fitur": "selisih_12",
+        "nilai": 0.0753
+      },
+      {
+        "fitur": "ntp_lag_12",
+        "nilai": 0.068
+      },
+      {
+        "fitur": "it_lag_0",
+        "nilai": 0.0662
+      },
+      {
+        "fitur": "ntup_lag_0",
+        "nilai": 0.0656
+      },
+      {
+        "fitur": "bulan_sin",
+        "nilai": 0.0643
+      },
+      {
+        "fitur": "ntp_lag_2",
+        "nilai": 0.0635
+      },
+      {
+        "fitur": "ntp_lag_6",
+        "nilai": 0.063
+      },
+      {
+        "fitur": "ntp_lag_3",
+        "nilai": 0.0626
+      }
+    ]
+  },
+  "jumlah_latih": {
+    "regresi_nasional": 72,
+    "uji_nasional": 20,
+    "regresi_provinsi": 1632,
+    "uji_provinsi": 455
+  },
+  "cluster": {
+    "k": 4,
+    "silhouette": 0.214,
+    "fitur": [
+      "rata_ntp",
+      "std_ntp",
+      "slope",
+      "persentase_di_bawah_nasional",
+      "rata_it",
+      "rata_ib",
+      "rata_ntup",
+      "inflasi_2026",
+      "Nelayan",
+      "Nelayan dan Pembudidayaan Ikan",
+      "Pembudidayaan Ikan",
+      "Petani",
+      "Petani Hortikultura",
+      "Petani Peternakan",
+      "Petani Tanaman Pangan",
+      "Petani Tanaman Perkebunan"
+    ],
+    "clusters": [
+      {
+        "cluster": 0,
+        "label": "Daya Beli Tinggi",
+        "warna": "#f59e0b",
+        "jumlah": 8,
+        "rata_ntp": 120.25,
+        "rata_std": 12.25,
+        "provinsi": [
+          "KALIMANTAN TENGAH",
+          "KALIMANTAN TIMUR",
+          "KEPULAUAN BANGKA BELITUNG",
+          "LAMPUNG",
+          "SULAWESI BARAT",
+          "SUMATERA BARAT",
+          "SUMATERA SELATAN",
+          "SUMATERA UTARA"
+        ]
+      },
+      {
+        "cluster": 1,
+        "label": "Daya Beli Rendah",
+        "warna": "#10b981",
+        "jumlah": 20,
+        "rata_ntp": 103.23,
+        "rata_std": 3.91,
+        "provinsi": [
+          "BALI",
+          "BANTEN",
+          "DI YOGYAKARTA",
+          "DKI JAKARTA",
+          "JAWA TENGAH",
+          "JAWA TIMUR",
+          "KALIMANTAN SELATAN",
+          "KALIMANTAN UTARA",
+          "KEPULAUAN RIAU",
+          "MALUKU",
+          "MALUKU UTARA",
+          "NUSA TENGGARA TIMUR",
+          "PAPUA",
+          "PAPUA BARAT",
+          "PAPUA BARAT DAYA",
+          "PAPUA PEGUNUNGAN",
+          "PAPUA SELATAN",
+          "PAPUA TENGAH",
+          "SULAWESI TENGAH",
+          "SULAWESI TENGGARA"
+        ]
+      },
+      {
+        "cluster": 2,
+        "label": "Daya Beli Sangat Tinggi",
+        "warna": "#3b82f6",
+        "jumlah": 4,
+        "rata_ntp": 146.16,
+        "rata_std": 24.5,
+        "provinsi": [
+          "BENGKULU",
+          "JAMBI",
+          "KALIMANTAN BARAT",
+          "RIAU"
+        ]
+      },
+      {
+        "cluster": 3,
+        "label": "Daya Beli Menengah",
+        "warna": "#ef4444",
+        "jumlah": 6,
+        "rata_ntp": 109.08,
+        "rata_std": 8.18,
+        "provinsi": [
+          "ACEH",
+          "GORONTALO",
+          "JAWA BARAT",
+          "NUSA TENGGARA BARAT",
+          "SULAWESI SELATAN",
+          "SULAWESI UTARA"
+        ]
+      }
+    ],
+    "peta": [
+      {
+        "provinsi": "ACEH",
+        "nama_peta": "Aceh",
+        "cluster": 3,
+        "warna": "#ef4444",
+        "rata_ntp": 110.74
+      },
+      {
+        "provinsi": "BALI",
+        "nama_peta": "Bali",
+        "cluster": 1,
+        "warna": "#10b981",
+        "rata_ntp": 97.61
+      },
+      {
+        "provinsi": "BANTEN",
+        "nama_peta": "Banten",
+        "cluster": 1,
+        "warna": "#10b981",
+        "rata_ntp": 104.26
+      },
+      {
+        "provinsi": "BENGKULU",
+        "nama_peta": "Bengkulu",
+        "cluster": 2,
+        "warna": "#3b82f6",
+        "rata_ntp": 152.03
+      },
+      {
+        "provinsi": "DI YOGYAKARTA",
+        "nama_peta": "Daerah Istimewa Yogyakarta",
+        "cluster": 1,
+        "warna": "#10b981",
+        "rata_ntp": 102.13
+      },
+      {
+        "provinsi": "DKI JAKARTA",
+        "nama_peta": "Dki Jakarta",
+        "cluster": 1,
+        "warna": "#10b981",
+        "rata_ntp": 104.32
+      },
+      {
+        "provinsi": "GORONTALO",
+        "nama_peta": "Gorontalo",
+        "cluster": 3,
+        "warna": "#ef4444",
+        "rata_ntp": 106.03
+      },
+      {
+        "provinsi": "JAMBI",
+        "nama_peta": "Jambi",
+        "cluster": 2,
+        "warna": "#3b82f6",
+        "rata_ntp": 139.22
+      },
+      {
+        "provinsi": "JAWA BARAT",
+        "nama_peta": "Jawa Barat",
+        "cluster": 3,
+        "warna": "#ef4444",
+        "rata_ntp": 105.55
+      },
+      {
+        "provinsi": "JAWA TENGAH",
+        "nama_peta": "Jawa Tengah",
+        "cluster": 1,
+        "warna": "#10b981",
+        "rata_ntp": 107.72
+      },
+      {
+        "provinsi": "JAWA TIMUR",
+        "nama_peta": "Jawa Timur",
+        "cluster": 1,
+        "warna": "#10b981",
+        "rata_ntp": 106.37
+      },
+      {
+        "provinsi": "KALIMANTAN BARAT",
+        "nama_peta": "Kalimantan Barat",
+        "cluster": 2,
+        "warna": "#3b82f6",
+        "rata_ntp": 140.4
+      },
+      {
+        "provinsi": "KALIMANTAN SELATAN",
+        "nama_peta": "Kalimantan Selatan",
+        "cluster": 1,
+        "warna": "#10b981",
+        "rata_ntp": 109.47
+      },
+      {
+        "provinsi": "KALIMANTAN TENGAH",
+        "nama_peta": "Kalimantan Tengah",
+        "cluster": 0,
+        "warna": "#f59e0b",
+        "rata_ntp": 120.39
+      },
+      {
+        "provinsi": "KALIMANTAN TIMUR",
+        "nama_peta": "Kalimantan Timur",
+        "cluster": 0,
+        "warna": "#f59e0b",
+        "rata_ntp": 128.64
+      },
+      {
+        "provinsi": "KALIMANTAN UTARA",
+        "nama_peta": "Kalimantan Utara",
+        "cluster": 1,
+        "warna": "#10b981",
+        "rata_ntp": 109.72
+      },
+      {
+        "provinsi": "KEPULAUAN BANGKA BELITUNG",
+        "nama_peta": "Kepulauan Bangka Belitung",
+        "cluster": 0,
+        "warna": "#f59e0b",
+        "rata_ntp": 126.6
+      },
+      {
+        "provinsi": "KEPULAUAN RIAU",
+        "nama_peta": "Kepulauan Riau",
+        "cluster": 1,
+        "warna": "#10b981",
+        "rata_ntp": 104.05
+      },
+      {
+        "provinsi": "LAMPUNG",
+        "nama_peta": "Lampung",
+        "cluster": 0,
+        "warna": "#f59e0b",
+        "rata_ntp": 110.65
+      },
+      {
+        "provinsi": "MALUKU",
+        "nama_peta": "Maluku",
+        "cluster": 1,
+        "warna": "#10b981",
+        "rata_ntp": 101.39
+      },
+      {
+        "provinsi": "MALUKU UTARA",
+        "nama_peta": "Maluku Utara",
+        "cluster": 1,
+        "warna": "#10b981",
+        "rata_ntp": 103.04
+      },
+      {
+        "provinsi": "NUSA TENGGARA BARAT",
+        "nama_peta": "Nusa Tenggara Barat",
+        "cluster": 3,
+        "warna": "#ef4444",
+        "rata_ntp": 113.78
+      },
+      {
+        "provinsi": "NUSA TENGGARA TIMUR",
+        "nama_peta": "Nusa Tenggara Timur",
+        "cluster": 1,
+        "warna": "#10b981",
+        "rata_ntp": 97.29
+      },
+      {
+        "provinsi": "PAPUA",
+        "nama_peta": "Papua",
+        "cluster": 1,
+        "warna": "#10b981",
+        "rata_ntp": 101.71
+      },
+      {
+        "provinsi": "PAPUA BARAT",
+        "nama_peta": "Papua Barat",
+        "cluster": 1,
+        "warna": "#10b981",
+        "rata_ntp": 100.49
+      },
+      {
+        "provinsi": "PAPUA BARAT DAYA",
+        "nama_peta": "Papua Barat Daya",
+        "cluster": 1,
+        "warna": "#10b981",
+        "rata_ntp": 100.61
+      },
+      {
+        "provinsi": "PAPUA PEGUNUNGAN",
+        "nama_peta": "Papua Pegunungan",
+        "cluster": 1,
+        "warna": "#10b981",
+        "rata_ntp": 99.53
+      },
+      {
+        "provinsi": "PAPUA SELATAN",
+        "nama_peta": "Papua Selatan",
+        "cluster": 1,
+        "warna": "#10b981",
+        "rata_ntp": 105.91
+      },
+      {
+        "provinsi": "PAPUA TENGAH",
+        "nama_peta": "Papua Tengah",
+        "cluster": 1,
+        "warna": "#10b981",
+        "rata_ntp": 99.79
+      },
+      {
+        "provinsi": "RIAU",
+        "nama_peta": "Riau",
+        "cluster": 2,
+        "warna": "#3b82f6",
+        "rata_ntp": 153.0
+      },
+      {
+        "provinsi": "SULAWESI BARAT",
+        "nama_peta": "Sulawesi Barat",
+        "cluster": 0,
+        "warna": "#f59e0b",
+        "rata_ntp": 125.6
+      },
+      {
+        "provinsi": "SULAWESI SELATAN",
+        "nama_peta": "Sulawesi Selatan",
+        "cluster": 3,
+        "warna": "#ef4444",
+        "rata_ntp": 107.23
+      },
+      {
+        "provinsi": "SULAWESI TENGAH",
+        "nama_peta": "Sulawesi Tengah",
+        "cluster": 1,
+        "warna": "#10b981",
+        "rata_ntp": 105.5
+      },
+      {
+        "provinsi": "SULAWESI TENGGARA",
+        "nama_peta": "Sulawesi Tenggara",
+        "cluster": 1,
+        "warna": "#10b981",
+        "rata_ntp": 103.63
+      },
+      {
+        "provinsi": "SULAWESI UTARA",
+        "nama_peta": "Sulawesi Utara",
+        "cluster": 3,
+        "warna": "#ef4444",
+        "rata_ntp": 111.14
+      },
+      {
+        "provinsi": "SUMATERA BARAT",
+        "nama_peta": "Sumatera Barat",
+        "cluster": 0,
+        "warna": "#f59e0b",
+        "rata_ntp": 113.42
+      },
+      {
+        "provinsi": "SUMATERA SELATAN",
+        "nama_peta": "Sumatera Selatan",
+        "cluster": 0,
+        "warna": "#f59e0b",
+        "rata_ntp": 110.67
+      },
+      {
+        "provinsi": "SUMATERA UTARA",
+        "nama_peta": "Sumatera Utara",
+        "cluster": 0,
+        "warna": "#f59e0b",
+        "rata_ntp": 126.06
+      }
+    ]
+  },
+  "keterangan": "Split latih/uji memakai waktu, bukan acak. Baseline regresi adalah seasonal naive; baseline klasifikasi adalah kelas mayoritas."
+}

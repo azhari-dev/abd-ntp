@@ -48,6 +48,11 @@ desktop.ini
 *.zip
 data/source/*.pdf
 
+# Frontend (React + Vite)
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
 # IDE / Editor configuration
 .vscode/
 .idea/

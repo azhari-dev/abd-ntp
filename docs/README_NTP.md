@@ -180,3 +180,70 @@ Format **long**, siap analisis lintas sumber.
 - Badan Pusat Statistik. *Statistik Nilai Tukar Petani 2025* (No. 06200.26007). Jakarta: BPS.
 - BPS. Tabel Statistik NTP & Inflasi. https://www.bps.go.id/id/statistics-table
 - Kementerian Pertanian. Basis Data Nilai Tukar Petani. https://11ap.pertanian.go.id/ntp
+
+---
+
+## 11. Website & Machine Learning (tahap UAS)
+
+Website dibangun sebagai **satu layanan**: React (Vite + TypeScript + Tailwind) di `frontend/`,
+FastAPI di `backend/`, dan model disimpan di `backend/models/`. FastAPI menyajikan hasil build
+React (`frontend/dist`), sehingga cukup satu proses untuk demo maupun deploy.
+
+### 11.1 Tiga model yang dipakai
+
+| Fitur | Model | Target | Evaluasi |
+|---|---|---|---|
+| Clustering | K-Means (k terbaik dipilih dari 3–5) | profil NTP provinsi 2020–2025 + subsektor/inflasi 2026 | Silhouette |
+| Prediksi | Random Forest Regressor | NTP bulan berikutnya, forecast recursive 3/6/12 bulan | MAE, RMSE, MAPE vs *seasonal naive* |
+| Klasifikasi | Random Forest Classifier | arah NTP bulan berikutnya: `Naik` / `Turun` | Accuracy, precision, recall, F1 vs kelas mayoritas |
+
+### 11.2 Feature engineering
+
+- Fitur utama: `ntp_lag_1/2/3/6/12`, `rolling3`, `rolling6`, `selisih_1`, `selisih_12`,
+  `bulan_sin`, `bulan_cos`.
+- Klasifikasi menambah konteks bulan berjalan: `IT`, `IB`, `NTUP`.
+- Model provinsi memakai one-hot provinsi; model nasional tidak.
+- **Split latih/uji berbasis waktu** (bukan acak). Setelah metrik dihitung, model final
+  dilatih ulang pada seluruh data agar mengenal periode terbaru.
+
+### 11.3 Metrik yang dihasilkan
+
+| Model | Metrik utama | Baseline | Catatan |
+|---|---|---|---|
+| Regresi nasional | MAE 3,233 · RMSE 4,088 · MAPE 2,549% | MAE 4,107 | Mengungguli baseline |
+| Regresi provinsi | MAE 4,232 · RMSE 10,559 · MAPE 3,552% | MAE 8,431 | Mengungguli baseline |
+| Klasifikasi nasional | Accuracy 0,55 · F1 0,667 | 0,60 | **Belum** mengungguli baseline |
+| Klasifikasi provinsi | Accuracy 0,49 · F1 0,612 | 0,481 | Sedikit di atas baseline |
+| Clustering | k = 4 · Silhouette 0,214 | — | 38 provinsi terpetakan |
+
+> Klasifikasi arah Naik/Turun sengaja ditampilkan apa adanya. Sinyal pergerakan bulanan NTP
+> lemah, sehingga model belum konsisten mengalahkan baseline. Ini menjadi **temuan ilmiah**,
+> bukan angka yang disembunyikan atau direkayasa.
+
+### 11.4 Endpoint API
+
+| Endpoint | Fungsi |
+|---|---|
+| `GET /api/meta` | daftar provinsi, subsektor, tahun, sumber data |
+| `GET /api/tren` | deret NTP/IT/IB/NTUP nasional atau provinsi |
+| `GET /api/clusters` | hasil K-Means + data peta |
+| `GET /api/forecast` | prediksi NTP dengan horizon 3/6/12 bulan |
+| `POST /api/classify` | probabilitas arah Naik/Turun |
+
+### 11.5 Cara menjalankan
+
+```powershell
+# Latih ulang model + simpan artefak
+python "PROJEK\backend\train_models.py"
+
+# Bangun frontend
+cd "PROJEK\frontend"
+npm install
+npm run build
+cd ..
+
+# Jalankan satu layanan (API + website)
+python -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000
+```
+
+Buka `http://127.0.0.1:8000`. Dokumentasi interaktif API ada di `/docs`.

@@ -63,8 +63,18 @@ $$\text{NTUP} = \left(\frac{I_t}{I_b\text{-BPPBM}}\right) \times 100$$
 │   ├── processed/                  # Master dataset hasil ETL (master_long.csv, dll.)
 │   └── exports/                    # Hasil ekspor Excel (XLSX, ZIP)
 │
+├── backend/
+│   ├── app/                        # FastAPI: routers, skema, state
+│   ├── models/                     # model .pkl + metadata.json + data referensi
+│   └── train_models.py             # pipeline latih K-Means + Random Forest
+│
+├── frontend/
+│   ├── src/                        # React + TypeScript + Tailwind + Recharts + Leaflet
+│   └── dist/                       # hasil build (disajikan FastAPI)
+│
 ├── notebooks/
-│   └── EDA_NTP.ipynb               # Jupyter Notebook utama analisis eksploratif data
+│   ├── EDA_NTP.ipynb               # Jupyter Notebook utama analisis eksploratif data
+│   └── ML_NTP.ipynb                # notebook reproduksi pelatihan model
 │
 ├── output/
 │   └── figures/                    # 10 figur grafik visualisasi hasil analisis (PNG)
@@ -161,3 +171,44 @@ Agar pengerjaan tugas bersama tidak menimbulkan *merge conflict*:
   - Tabel Statistik Bulanan NTP & Inflasi: [https://www.bps.go.id](https://www.bps.go.id)
 - **Kementerian Pertanian Republik Indonesia:**
   - Basis Data Nilai Tukar Petani: [https://11ap.pertanian.go.id/ntp](https://11ap.pertanian.go.id/ntp)
+
+---
+
+## 🤖 8. Website & Machine Learning (tahap UAS)
+
+Selain EDA dan presentasi UTS, projek ini juga memiliki website modern dengan tiga fitur machine learning:
+
+| Fitur | Model | Ringkasan |
+|---|---|---|
+| **Clustering** | K-Means | 38 provinsi dikelompokkan berdasarkan profil NTP 2020–2025 + profil subsektor & inflasi 2026; ditampilkan sebagai peta interaktif. |
+| **Prediksi** | Random Forest Regressor | Forecast NTP nasional (2018–2026) dan provinsi (2020–2025) untuk 3/6/12 bulan ke depan, dengan metrik MAE/RMSE/MAPE vs baseline. |
+| **Klasifikasi** | Random Forest Classifier | Probabilitas arah NTP bulan berikutnya (`Naik`/`Turun`) + confusion matrix + feature importance. |
+
+### Arsitektur
+
+```text
+React (Vite + TS + Tailwind)  →  FastAPI  →  model joblib + CSV resmi
+        frontend/dist/        ←  satu layanan  ←  backend/models/
+```
+
+### Menjalankan website
+
+```powershell
+# 1. Latih ulang model (opsional jika artefak sudah ada)
+python "PROJEK\backend\train_models.py"
+
+# 2. Bangun frontend
+cd "PROJEK\frontend"
+npm install
+npm run build
+cd ..
+
+# 3. Jalankan API + website sekaligus
+python -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000
+```
+
+Buka `http://127.0.0.1:8000` untuk website dan `http://127.0.0.1:8000/docs` untuk dokumentasi API.
+
+> Catatan jujur: model klasifikasi arah Naik/Turun belum konsisten mengalahkan baseline kelas
+> mayoritas. Metrik tetap ditampilkan apa adanya di website dan laporan. Detail metode, metrik,
+> dan keterbatasan ada di [docs/README_NTP.md](docs/README_NTP.md) bagian 11.
