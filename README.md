@@ -217,7 +217,7 @@ cd ..
 python -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000
 ```
 
-Buka `b` untuk website dan `http://127.0.0.1:8000/docs` untuk dokumentasi API interaktif.
+Buka `http://127.0.0.1:8000` untuk website dan `http://127.0.0.1:8000/docs` untuk dokumentasi API interaktif.
 
 Setelah aplikasi di-deploy ke Render memakai `render.yaml`, ganti alamat `http://127.0.0.1:8000` di atas dengan URL produksi yang tercantum di dashboard Render.
 
