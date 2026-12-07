@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: ntp-insight
+    name: agrivista
     runtime: python
     plan: free
     buildCommand: |

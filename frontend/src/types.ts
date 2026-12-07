@@ -80,6 +80,36 @@ export interface Klasifikasi {
   keterangan: string
 }
 
+export interface BenchmarkHasil {
+  detik_per_run: number[]
+  rata_rata_detik: number
+  median_detik: number
+  min_detik: number
+  maks_detik: number
+  startup_session_detik?: number
+  hasil: Record<string, unknown>
+}
+
+export interface Benchmark {
+  nama: string
+  mode: string
+  ulang: number
+  lingkungan: { python: string; platform: string; mesin: string }
+  dataset: { nasional_csv: string; provinsi_csv: string; baris_nasional: number; baris_provinsi: number }
+  operasi: string[]
+  pandas: BenchmarkHasil
+  spark: BenchmarkHasil | null
+  spark_info: { tersedia: boolean; versi?: string; java_home?: string | null; error?: string; catatan?: string }
+  perbandingan: {
+    pandas_median_detik?: number
+    spark_median_detik?: number
+    spark_startup_detik?: number
+    rasio_spark_vs_pandas?: number | null
+    pemenang_median?: string
+  }
+  interpretasi: string[]
+}
+
 // Properti GeoJSON provinsi hasil salinan dari aset dashboard lama.
 export interface PropsProvinsi {
   id?: string | number

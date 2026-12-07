@@ -1,8 +1,8 @@
-# README — Analisis Nilai Tukar Petani (NTP) Indonesia
+# AGRIVISTA — Dokumentasi Teknis Projek NTP
 
-**Mata kuliah:** Analisis Big Data (Semester 7)
-**Mahasiswa:** Muhammad Azhari — NIM 230411100098
-**Topik:** Nilai Tukar Petani (NTP) sebagai indikator kesejahteraan petani Indonesia
+**Nama projek:** AGRIVISTA (Agricultural Value Insight & Analytics)  
+**Mata kuliah:** Analisis Big Data (Semester 7)  
+**Topik:** Nilai Tukar Petani (NTP) sebagai indikator kesejahteraan petani Indonesia  
 **Sumber data:** Badan Pusat Statistik (BPS) & Kementerian Pertanian (Kementan)
 
 **Anggota kelompok:**
@@ -191,7 +191,7 @@ Format **long**, siap analisis lintas sumber.
 
 ## 11. Website & Machine Learning (tahap UAS)
 
-Website dibangun sebagai **satu layanan**: React (Vite + TypeScript + Tailwind) di `frontend/`,
+Website AGRIVISTA dibangun sebagai **satu layanan**: React (Vite + TypeScript + Tailwind) di `frontend/`,
 FastAPI di `backend/`, dan model disimpan di `backend/models/`. FastAPI menyajikan hasil build
 React (`frontend/dist`), sehingga cukup satu proses untuk demo maupun deploy.
 
@@ -235,6 +235,33 @@ React (`frontend/dist`), sehingga cukup satu proses untuk demo maupun deploy.
 | `GET /api/clusters` | hasil K-Means + data peta |
 | `GET /api/forecast` | prediksi NTP dengan horizon 3/6/12 bulan |
 | `POST /api/classify` | probabilitas arah Naik/Turun |
+| `GET /api/benchmark` | benchmark waktu komputasi pandas vs PySpark (ETL/agregasi) |
+
+
+### 11.6 Benchmark pandas vs Apache Spark
+
+Sesuai revisi projek, AGRIVISTA menyertakan perbandingan waktu komputasi **apple-to-apple** untuk operasi ETL/agregasi pada dataset yang sama (`ntp_nasional_bulanan.csv` dan `ntp_prov_bulanan.csv`).
+
+- **Pandas**: baca CSV, parsing tanggal, filter NTP valid, agregasi tahun/provinsi, join ringkasan nasional, fitur lag/rolling/yoy.
+- **PySpark**: operasi DataFrame yang setara dalam mode lokal (`local[*]`).
+- **Metrik**: median/rata-rata/min/max dari beberapa run; startup session Spark dicatat terpisah.
+- **Output**: `output/benchmark_spark.json`, endpoint `GET /api/benchmark?ulang=3`, dan halaman **Benchmark Spark** di website.
+
+Hasil pengukuran aktual (lokal, 468 baris nasional + 2.964 baris provinsi, 3 run):
+
+| Engine | Median | Rata-rata | Min | Max | Startup |
+|---|---:|---:|---:|---:|---:|
+| pandas | 0,044 dtk | 0,081 dtk | 0,044 dtk | 0,154 dtk | - |
+| PySpark (local[*]) | 5,106 dtk | 10,942 dtk | 4,671 dtk | 23,050 dtk | 9,953 dtk |
+
+Menjalankan benchmark:
+
+```powershell
+$env:JAVA_HOME = "C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot"
+python backend\benchmark_spark.py
+```
+
+Catatan: pada data kecil (ribuan baris) pandas biasanya lebih cepat karena Spark memiliki overhead JVM/session. Spark lebih relevan untuk data besar/terdistribusi.
 
 ### 11.5 Cara menjalankan
 

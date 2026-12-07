@@ -1,6 +1,7 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { Layout } from './components/Layout'
 import { MetaProvider } from './context/MetaContext'
+import { Benchmark } from './pages/Benchmark'
 import { Clustering } from './pages/Clustering'
 import { Eksplorasi } from './pages/Eksplorasi'
 import { Klasifikasi } from './pages/Klasifikasi'
@@ -18,6 +19,7 @@ export default function App() {
             <Route path="/clustering" element={<Clustering />} />
             <Route path="/prediksi" element={<Prediksi />} />
             <Route path="/klasifikasi" element={<Klasifikasi />} />
+            <Route path="/benchmark" element={<Benchmark />} />
             <Route path="*" element={<Ringkasan />} />
           </Routes>
         </Layout>

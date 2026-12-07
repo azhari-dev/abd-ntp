@@ -9,6 +9,7 @@ const navigasi = [
   { ke: '/clustering', label: 'Clustering', ikon: 'peta' as const },
   { ke: '/prediksi', label: 'Prediksi', ikon: 'prediksi' as const },
   { ke: '/klasifikasi', label: 'Klasifikasi', ikon: 'klasifikasi' as const },
+  { ke: '/benchmark', label: 'Benchmark Spark', ikon: 'info' as const },
 ]
 
 function DaftarNavigasi({ padaKlik }: { padaKlik?: () => void }) {
@@ -42,11 +43,11 @@ function Sidebar({ padaKlik }: { padaKlik?: () => void }) {
     <div className="flex h-full flex-col">
       <div className="flex items-center gap-3 px-2 pb-6">
         <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-amber-400 to-orange-600 text-lg font-black text-slate-950">
-          N
+          A
         </span>
         <div>
-          <p className="text-sm font-bold leading-tight text-slate-50">NTP Insight</p>
-          <p className="text-[11px] text-slate-500">Analisis Nilai Tukar Petani</p>
+          <p className="text-sm font-bold leading-tight text-slate-50">AGRIVISTA</p>
+          <p className="text-[11px] text-slate-500">Agricultural Value Insight & Analytics</p>
         </div>
       </div>
 
@@ -73,7 +74,7 @@ export function Layout({ children }: { children: ReactNode }) {
     setDrawer(false)
   }, [lokasi.pathname])
 
-  const judul = navigasi.find((item) => item.ke === lokasi.pathname)?.label ?? 'NTP Insight'
+  const judul = navigasi.find((item) => item.ke === lokasi.pathname)?.label ?? 'AGRIVISTA'
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100">
@@ -117,7 +118,7 @@ export function Layout({ children }: { children: ReactNode }) {
           </button>
           <div className="min-w-0">
             <h1 className="truncate text-sm font-semibold text-slate-200 md:text-base">{judul}</h1>
-            <p className="hidden text-xs text-slate-500 sm:block">NTP Insight — Analisis Nilai Tukar Petani</p>
+            <p className="hidden text-xs text-slate-500 sm:block">AGRIVISTA — Agricultural Value Insight & Analytics</p>
           </div>
           <span className="ml-auto hidden rounded-full border border-emerald-800/60 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300 sm:inline-flex">
             {meta?.sumber ?? 'BPS/Kementan'}

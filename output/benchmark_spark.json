@@ -1,0 +1,111 @@
+{
+  "nama": "Benchmark ETL/agregasi NTP: pandas vs Apache Spark",
+  "mode": "apple-to-apple (operasi setara pada dataset yang sama)",
+  "ulang": 3,
+  "lingkungan": {
+    "python": "3.10.11",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "mesin": "Intel64 Family 6 Model 78 Stepping 3, GenuineIntel"
+  },
+  "dataset": {
+    "nasional_csv": "data/processed/ntp_nasional_bulanan.csv",
+    "provinsi_csv": "data/processed/ntp_prov_bulanan.csv",
+    "baris_nasional": 468,
+    "baris_provinsi": 2964
+  },
+  "operasi": [
+    "Baca CSV",
+    "Parsing tanggal",
+    "Filter nilai NTP valid",
+    "Agregasi per tahun/provinsi (mean, min, max, std, count)",
+    "Join ringkasan provinsi dengan rata-rata nasional",
+    "Hitung fitur lag/rolling/yoy (nasional)",
+    "Hitung peringkat provinsi"
+  ],
+  "pandas": {
+    "detik_per_run": [
+      0.071816,
+      0.044183,
+      0.042442
+    ],
+    "rata_rata_detik": 0.052814,
+    "median_detik": 0.044183,
+    "min_detik": 0.042442,
+    "maks_detik": 0.071816,
+    "hasil": {
+      "baris_nasional": 105,
+      "baris_provinsi": 2544,
+      "grup_provinsi_tahun": 212,
+      "provinsi_unik": 38,
+      "contoh_teratas": [
+        {
+          "provinsi": "RIAU",
+          "rata": 153.001
+        },
+        {
+          "provinsi": "BENGKULU",
+          "rata": 152.026
+        },
+        {
+          "provinsi": "KALIMANTAN BARAT",
+          "rata": 140.398
+        }
+      ]
+    }
+  },
+  "spark": {
+    "detik_per_run": [
+      21.721211,
+      5.105957,
+      4.595662
+    ],
+    "rata_rata_detik": 10.474277,
+    "median_detik": 5.105957,
+    "min_detik": 4.595662,
+    "maks_detik": 21.721211,
+    "hasil": {
+      "baris_nasional": 114,
+      "baris_provinsi": 2756,
+      "grup_provinsi_tahun": 212,
+      "provinsi_unik": 38,
+      "contoh_teratas": [
+        {
+          "provinsi": "RIAU",
+          "rata": 153.0,
+          "persen_di_bawah": 0.0,
+          "periode": 78
+        },
+        {
+          "provinsi": "BENGKULU",
+          "rata": 152.027,
+          "persen_di_bawah": 0.0,
+          "periode": 78
+        },
+        {
+          "provinsi": "KALIMANTAN BARAT",
+          "rata": 140.398,
+          "persen_di_bawah": 0.0,
+          "periode": 78
+        }
+      ]
+    },
+    "startup_session_detik": 9.952549
+  },
+  "spark_info": {
+    "tersedia": true,
+    "versi": "3.5.1",
+    "java_home": "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.21.10002-hotspot"
+  },
+  "perbandingan": {
+    "pandas_median_detik": 0.044183,
+    "spark_median_detik": 5.105957,
+    "spark_startup_detik": 9.952549,
+    "rasio_spark_vs_pandas": 115.5638,
+    "pemenang_median": "pandas"
+  },
+  "interpretasi": [
+    "Pada data kecil (ribuan baris), pandas biasanya lebih cepat karena Spark punya overhead startup session/JVM dan perencanaan query.",
+    "Spark menjadi lebih relevan saat data jauh lebih besar (jutaan baris), banyak file/partisi, atau diproses di cluster terdistribusi.",
+    "Benchmark ini membandingkan operasi ETL/agregasi yang setara, bukan training model scikit-learn."
+  ]
+}

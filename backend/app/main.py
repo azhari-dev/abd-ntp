@@ -1,4 +1,4 @@
-"""Entry point FastAPI untuk website NTP.
+"""Entry point FastAPI untuk website AGRIVISTA.
 
 API tersedia di /api, sedangkan build React disajikan dari frontend/dist
 sebagai satu layanan agar mudah di-deploy.
@@ -13,15 +13,18 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from .routers import classification, clustering, data, forecast
+from .routers import benchmark, classification, clustering, data, forecast
 
 BASE = Path(__file__).resolve().parents[2]
 DIST = BASE / "frontend" / "dist"
 
 app = FastAPI(
-    title="NTP Insight API",
-    description="API analisis Nilai Tukar Petani: EDA, clustering, prediksi, klasifikasi.",
-    version="1.0.0",
+    title="AGRIVISTA API",
+    description=(
+        "API AGRIVISTA (Agricultural Value Insight & Analytics): EDA NTP, "
+        "clustering, prediksi, klasifikasi, dan benchmark pandas vs Spark."
+    ),
+    version="1.1.0",
 )
 
 app.add_middleware(
@@ -36,6 +39,7 @@ app.include_router(data.router, prefix="/api")
 app.include_router(clustering.router, prefix="/api")
 app.include_router(forecast.router, prefix="/api")
 app.include_router(classification.router, prefix="/api")
+app.include_router(benchmark.router, prefix="/api")
 
 
 @app.get("/health")

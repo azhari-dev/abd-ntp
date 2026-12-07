@@ -1,6 +1,6 @@
-# Analisis Nilai Tukar Petani (NTP) Indonesia — Big Data 4V & Exploratory Data Analysis
+# AGRIVISTA — Agricultural Value Insight & Analytics
 
-Repositori projek mata kuliah **Analisis Big Data (Semester 7)** yang berfokus pada pembuktian karakteristik **4V (Volume, Velocity, Variety, Veracity)**, pipeline ETL data resmi, analisis eksploratif (EDA), serta pengujian disparitas kesejahteraan petani antarprovinsi dan subsektor di Indonesia.
+**AGRIVISTA** adalah projek mata kuliah **Analisis Big Data (Semester 7)** untuk analisis **Nilai Tukar Petani (NTP) Indonesia**. Repositori ini mencakup pembuktian karakteristik **4V (Volume, Velocity, Variety, Veracity)**, pipeline ETL data resmi BPS/Kementan, analisis eksploratif (EDA), website interaktif, model machine learning, serta benchmark waktu komputasi **pandas vs Apache Spark**.
 
 ---
 
@@ -184,19 +184,23 @@ Agar pengerjaan tugas bersama tidak menimbulkan *merge conflict*:
 
 ## 🤖 8. Website & Machine Learning (tahap UAS)
 
-Selain EDA dan presentasi UTS, projek ini juga memiliki website modern dengan tiga fitur machine learning:
+Selain EDA dan presentasi UTS, AGRIVISTA memiliki website modern dengan tiga fitur machine learning dan satu halaman benchmark komputasi:
 
 | Fitur                 | Model                    | Ringkasan                                                                                                                           |
 | --------------------- | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
 | **Clustering**  | K-Means                  | 38 provinsi dikelompokkan berdasarkan profil NTP 2020–2025 + profil subsektor & inflasi 2026; ditampilkan sebagai peta interaktif. |
 | **Prediksi**    | Random Forest Regressor  | Forecast NTP nasional (2018–2026) dan provinsi (2020–2025) untuk 3/6/12 bulan ke depan, dengan metrik MAE/RMSE/MAPE vs baseline.  |
 | **Klasifikasi** | Random Forest Classifier | Probabilitas arah NTP bulan berikutnya (`Naik`/`Turun`) + confusion matrix + feature importance.                                |
+| **Benchmark Spark**   | pandas vs PySpark        | Perbandingan waktu komputasi apple-to-apple (ETL/agregasi) pada dataset NTP yang sama.                                              |
+
+Hasil aktual (lokal, 3 run, 468+2.964 baris): pandas median **0,044 dtk** vs Spark median **5,106 dtk** (startup Spark 9,953 dtk). Pandas lebih cepat pada data kecil; Spark relevan untuk data jauh lebih besar/terdistribusi. Detail: output/benchmark_spark.json.
 
 ### Arsitektur
 
 ```text
 React (Vite + TS + Tailwind)  →  FastAPI  →  model joblib + CSV resmi
         frontend/dist/        ←  satu layanan  ←  backend/models/
+        /api/benchmark        →  benchmark pandas vs PySpark (ETL/agregasi)
 ```
 
 ### Menjalankan website
@@ -217,7 +221,17 @@ cd ..
 python -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000
 ```
 
-Buka `http://127.0.0.1:8000` untuk website dan `http://127.0.0.1:8000/docs` untuk dokumentasi API interaktif.
+Buka `http://127.0.0.1:8000` untuk website AGRIVISTA dan `http://127.0.0.1:8000/docs` untuk dokumentasi API interaktif.
+
+Untuk benchmark Spark:
+
+```powershell
+# butuh Java/JDK 17+ dan pyspark (lihat requirements.txt)
+$env:JAVA_HOME = "C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot"
+python backend\benchmark_spark.py
+```
+
+Hasil benchmark disimpan ke `output/benchmark_spark.json` dan juga bisa dijalankan dari halaman **Benchmark Spark** di website (`/api/benchmark`).
 
 Setelah aplikasi di-deploy ke Render memakai `render.yaml`, ganti alamat `http://127.0.0.1:8000` di atas dengan URL produksi yang tercantum di dashboard Render.
 
