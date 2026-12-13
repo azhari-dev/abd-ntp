@@ -60,3 +60,6 @@ frontend/.vite/
 .idea/
 *.sublime-project
 *.sublime-workspace
+
+# Cadangan lokal saat revisi dokumen
+laporan/*backup*.docx
