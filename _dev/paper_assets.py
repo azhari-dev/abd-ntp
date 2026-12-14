@@ -1,7 +1,8 @@
-"""Buat aset gambar untuk revisi PAPER.docx.
+"""Buat aset gambar untuk PAPER.docx pada lebar satu kolom jurnal (8,5 cm).
 
-Menghasilkan flowchart, diagram arsitektur, alur Colab, dan confusion matrix
-ke folder output/paper_figures. Semua angka confusion matrix berasal dari
+Paper memakai tata letak dua kolom dengan lebar kolom 8,9 cm. Semua diagram
+karena itu digambar pada kanvas 3,35 inci (8,5 cm) agar teks tetap terbaca
+ketika gambar ditampilkan 8,4 cm. Angka confusion matrix diambil dari
 backend/models/metadata.json sehingga tidak ada data sintetis.
 """
 
@@ -21,6 +22,9 @@ BASE = Path(__file__).resolve().parents[1]
 OUT = BASE / "output" / "paper_figures"
 OUT.mkdir(parents=True, exist_ok=True)
 
+# Lebar kanvas = lebar kolom paper (3,35 inci = 8,5 cm).
+W = 3.35
+
 BIRU = "#2F5597"
 BIRU_MUDA = "#EAF2FB"
 HIJAU = "#1E7B4F"
@@ -30,332 +34,302 @@ ORANGE_MUDA = "#FDF1E3"
 MERAH = "#B91C1C"
 MERAH_MUDA = "#FDE8E8"
 ABU = "#44546A"
+ABU_MUDA = "#F4F6FA"
 
 
-def canvas(w: float, h: float):
-    fig, ax = plt.subplots(figsize=(w, h), dpi=200)
+def canvas(h: float):
+    fig, ax = plt.subplots(figsize=(W, h), dpi=320)
     ax.set_xlim(0, 100)
     ax.set_ylim(0, 100)
     ax.axis("off")
     return fig, ax
 
 
-def box(ax, x, y, w, h, text, fc=BIRU_MUDA, ec=BIRU, fs=10, bold=False, tc="#10233F"):
-    patch = FancyBboxPatch(
-        (x, y), w, h,
-        boxstyle="round,pad=0.4,rounding_size=1.6",
-        linewidth=1.4, edgecolor=ec, facecolor=fc,
+def box(ax, x, y, w, h, text, fc=BIRU_MUDA, ec=BIRU, fs=6.8, bold=False, tc="#10233F"):
+    ax.add_patch(
+        FancyBboxPatch(
+            (x, y), w, h,
+            boxstyle="round,pad=0.3,rounding_size=1.4",
+            linewidth=0.9, edgecolor=ec, facecolor=fc,
+        )
     )
-    ax.add_patch(patch)
     ax.text(
         x + w / 2, y + h / 2, text,
-        ha="center", va="center", fontsize=fs,
+        ha="center", va="center", fontsize=fs, linespacing=1.35,
         fontweight="bold" if bold else "normal", color=tc,
     )
 
 
-def diamond(ax, cx, cy, w, h, text, fc=ORANGE_MUDA, ec=ORANGE, fs=9.5):
+def diamond(ax, cx, cy, w, h, text, fs=6.8):
     pts = [(cx, cy + h / 2), (cx + w / 2, cy), (cx, cy - h / 2), (cx - w / 2, cy)]
-    ax.add_patch(Polygon(pts, closed=True, linewidth=1.4, edgecolor=ec, facecolor=fc))
+    ax.add_patch(Polygon(pts, closed=True, linewidth=0.9, edgecolor=ORANGE, facecolor=ORANGE_MUDA))
     ax.text(cx, cy, text, ha="center", va="center", fontsize=fs, color="#10233F")
 
 
-def arrow(ax, p1, p2, color=ABU, lw=1.6, dashed=False, style="-|>"):
-    a = FancyArrowPatch(
-        p1, p2, arrowstyle=style, mutation_scale=15, linewidth=lw,
-        color=color, linestyle="--" if dashed else "-", shrinkA=2, shrinkB=2,
+def arrow(ax, p1, p2, color=ABU, lw=0.9, dashed=False, style="-|>"):
+    ax.add_patch(
+        FancyArrowPatch(
+            p1, p2, arrowstyle=style, mutation_scale=8, linewidth=lw,
+            color=color, linestyle="--" if dashed else "-", shrinkA=1, shrinkB=1,
+        )
     )
-    ax.add_patch(a)
 
 
-def judul(ax, teks):
-    ax.text(50, 97, teks, ha="center", va="top", fontsize=11.5,
-            fontweight="bold", color="#10233F")
+def judul(ax, teks, fs=8.2):
+    ax.text(50, 97.5, teks, ha="center", va="top", fontsize=fs, fontweight="bold", color="#10233F")
+
+
+def simpan(fig, nama):
+    fig.savefig(OUT / nama, bbox_inches="tight", pad_inches=0.04, facecolor="white")
+    plt.close(fig)
 
 
 # ---------------------------------------------------------------------------
 # 1. Alur NTP dan NTUP
 # ---------------------------------------------------------------------------
 def fig_ntp():
-    fig, ax = canvas(9, 5.4)
-    judul(ax, "Alur Hubungan Indeks Harga Penyusun NTP dan NTUP")
-    box(ax, 4, 64, 30, 17,
-        "It\nIndeks Harga Diterima Petani\n(harga hasil pertanian)", fs=9.5, bold=False)
-    box(ax, 4, 36, 30, 17,
-        "Ib\nIndeks Harga Dibayar Petani\n(konsumsi + biaya produksi)", fs=9.5)
-    box(ax, 4, 8, 30, 17,
-        "Ib-BPPBM\nBiaya Produksi & Penambahan\nBarang Modal", fs=9.5)
-    box(ax, 58, 58, 38, 18,
-        "NTP = (It / Ib) x 100\nDaya beli petani secara umum", fc=HIJAU_MUDA, ec=HIJAU, fs=10)
-    box(ax, 58, 10, 38, 18,
-        "NTUP = (It / Ib-BPPBM) x 100\nDaya beli terhadap biaya produksi",
-        fc=ORANGE_MUDA, ec=ORANGE, fs=10)
-    arrow(ax, (34, 72), (58, 70))
-    arrow(ax, (34, 44), (58, 64))
-    arrow(ax, (34, 20), (58, 19))
-    arrow(ax, (34, 64), (34, 47), dashed=True, style="-|>")
-    ax.text(35.5, 55, "komponen", fontsize=8.5, color=ABU, rotation=90, va="center")
-    fig.savefig(OUT / "fig_ntp_alur.png", bbox_inches="tight", pad_inches=0.15)
-    plt.close(fig)
+    fig, ax = canvas(3.9)
+    judul(ax, "Alur Penyusun NTP dan NTUP")
+    box(ax, 2, 70, 44, 13, "It\nHarga diterima petani", fs=6.6)
+    box(ax, 2, 51, 44, 13, "Ib\nHarga dibayar petani\n(Ib-KRT + Ib-BPPBM)", fs=6.6)
+    box(ax, 2, 32, 44, 13, "Ib-BPPBM\nBiaya produksi &\nbarang modal", fs=6.6)
+    box(ax, 52, 61, 46, 22, "NTP = (It / Ib) x 100\nDaya beli umum", fc=HIJAU_MUDA, ec=HIJAU, fs=6.6)
+    box(ax, 52, 27, 46, 22, "NTUP = (It / Ib-BPPBM)\nx 100\nDaya beli thd produksi",
+        fc=ORANGE_MUDA, ec=ORANGE, fs=6.6)
+    arrow(ax, (46, 77.5), (52, 73))
+    arrow(ax, (46, 57.5), (52, 67))
+    arrow(ax, (46, 38.5), (52, 38))
+    arrow(ax, (24, 51), (24, 45), dashed=True)
+    simpan(fig, "fig_ntp_alur.png")
 
 
 # ---------------------------------------------------------------------------
 # 2. Kerangka 4V
 # ---------------------------------------------------------------------------
 def fig_4v():
-    fig, ax = canvas(9.4, 4.6)
-    judul(ax, "Kerangka Karakteristik 4V pada Data NTP")
+    fig, ax = canvas(3.1)
+    judul(ax, "Kerangka 4V pada Data NTP")
     data = [
-        ("Volume", "Jumlah baris, tabel,\ndan periode data", BIRU_MUDA, BIRU),
-        ("Velocity", "Frekuensi pembaruan\nbulanan", HIJAU_MUDA, HIJAU),
-        ("Variety", "Wilayah, waktu,\nsubsektor, indikator", ORANGE_MUDA, ORANGE),
-        ("Veracity", "Sumber resmi dan\nuji konsistensi", MERAH_MUDA, MERAH),
+        ("Volume", "Jumlah baris,\ntabel, periode", BIRU_MUDA, BIRU, 2, 54),
+        ("Velocity", "Pembaruan\nbulanan", HIJAU_MUDA, HIJAU, 51, 54),
+        ("Variety", "Wilayah, waktu,\nindikator", ORANGE_MUDA, ORANGE, 2, 26),
+        ("Veracity", "Sumber resmi,\nuji konsistensi", MERAH_MUDA, MERAH, 51, 26),
     ]
-    x = 2.5
-    for nama, ket, fc, ec in data:
-        box(ax, x, 28, 22, 34, f"{nama}\n\n{ket}", fc=fc, ec=ec, fs=10)
-        x += 24
-    arrow(ax, (13.5, 28), (13.5, 18), dashed=True)
-    arrow(ax, (37.5, 28), (37.5, 18), dashed=True)
-    arrow(ax, (61.5, 28), (61.5, 18), dashed=True)
-    arrow(ax, (85.5, 28), (85.5, 18), dashed=True)
-    box(ax, 10, 6, 80, 11,
-        "Digunakan untuk menjelaskan karakteristik dan tantangan pengolahan data proyek",
-        fc="#F4F6FA", ec=ABU, fs=10)
-    fig.savefig(OUT / "fig_4v.png", bbox_inches="tight", pad_inches=0.15)
-    plt.close(fig)
+    for nama, ket, fc, ec, x, y in data:
+        box(ax, x, y, 47, 24, f"{nama}\n{ket}", fc=fc, ec=ec, fs=6.6)
+    box(ax, 6, 4, 88, 12, "Menjelaskan karakteristik dan tantangan\npengolahan data proyek",
+        fc=ABU_MUDA, ec=ABU, fs=6.3)
+    for x in (25.5, 74.5):
+        arrow(ax, (x, 26), (x, 16.5), dashed=True)
+    simpan(fig, "fig_4v.png")
 
 
 # ---------------------------------------------------------------------------
 # 3. Alur EDA
 # ---------------------------------------------------------------------------
 def fig_eda():
-    fig, ax = canvas(6.6, 8.2)
-    judul(ax, "Alur Exploratory Data Analysis (EDA)")
+    fig, ax = canvas(4.3)
+    judul(ax, "Alur Exploratory Data Analysis")
     langkah = [
-        "Identifikasi sumber, struktur,\ndan tipe data",
-        "Pemeriksaan nilai kosong,\nduplikat, dan outlier",
-        "Statistik deskriptif dan\ndistribusi variabel",
-        "Visualisasi tren waktu,\nwilayah, dan subsektor",
-        "Analisis hubungan\nantarvariabel",
+        "Identifikasi sumber, struktur, tipe data",
+        "Pemeriksaan nilai kosong, duplikat, outlier",
+        "Statistik deskriptif dan distribusi",
+        "Visualisasi tren, wilayah, subsektor",
+        "Analisis hubungan antarvariabel",
         "Perumusan temuan awal",
     ]
-    y = 82
+    y = 80
     for i, teks in enumerate(langkah):
-        box(ax, 12, y, 76, 10, teks, fs=9.5,
-            fc=BIRU_MUDA if i % 2 == 0 else "#F4F6FA")
+        box(ax, 4, y, 92, 9, teks, fs=6.3,
+            fc=BIRU_MUDA if i % 2 == 0 else ABU_MUDA)
         if i < len(langkah) - 1:
             arrow(ax, (50, y), (50, y - 3.2))
-        y -= 13.2
-    fig.savefig(OUT / "fig_eda_alur.png", bbox_inches="tight", pad_inches=0.15)
-    plt.close(fig)
+        y -= 12.2
+    simpan(fig, "fig_eda_alur.png")
 
 
 # ---------------------------------------------------------------------------
 # 4. Alur K-Means
 # ---------------------------------------------------------------------------
 def fig_kmeans():
-    fig, ax = canvas(7.4, 8.0)
+    fig, ax = canvas(4.3)
     judul(ax, "Alur Algoritma K-Means")
-    box(ax, 16, 82, 68, 10, "Tentukan K dan standardisasi fitur (z-score)", fs=9.5)
-    box(ax, 16, 67, 68, 10, "Inisialisasi centroid awal", fs=9.5)
-    box(ax, 16, 52, 68, 10, "Hitung jarak dan alokasikan ke centroid terdekat", fs=9.5)
-    box(ax, 16, 37, 68, 10, "Perbarui posisi centroid", fs=9.5)
-    diamond(ax, 50, 21, 42, 16, "Konvergen?")
-    box(ax, 12, 2, 44, 10, "Hasil cluster + evaluasi\nSilhouette Score", fc=HIJAU_MUDA, ec=HIJAU, fs=9)
-    arrow(ax, (50, 82), (50, 77.4))
-    arrow(ax, (50, 67), (50, 62.4))
-    arrow(ax, (50, 52), (50, 47.4))
-    arrow(ax, (50, 37), (50, 29.2))
-    arrow(ax, (29, 21), (29, 12.2), color=HIJAU)
-    ax.text(30.5, 16.5, "Ya", fontsize=9, color=HIJAU, fontweight="bold")
-    arrow(ax, (71, 21), (86, 21), color=ORANGE)
-    arrow(ax, (86, 21), (86, 57), color=ORANGE)
-    arrow(ax, (86, 57), (84, 57), color=ORANGE)
-    ax.text(87.5, 38, "Tidak", fontsize=9, color=ORANGE, rotation=90,
-            va="center", fontweight="bold")
-    fig.savefig(OUT / "fig_kmeans_alur.png", bbox_inches="tight", pad_inches=0.15)
-    plt.close(fig)
+    box(ax, 4, 79, 84, 9, "Tentukan K dan standardisasi (z-score)", fs=6.4)
+    box(ax, 4, 65, 84, 9, "Inisialisasi centroid awal", fs=6.4)
+    box(ax, 4, 51, 84, 9, "Hitung jarak, alokasikan ke centroid terdekat", fs=6.4)
+    box(ax, 4, 37, 84, 9, "Perbarui posisi centroid", fs=6.4)
+    diamond(ax, 46, 23, 52, 13, "Konvergen?")
+    box(ax, 8, 4, 58, 9, "Cluster + evaluasi Silhouette", fc=HIJAU_MUDA, ec=HIJAU, fs=6.4)
+    arrow(ax, (46, 79), (46, 74.4))
+    arrow(ax, (46, 65), (46, 60.4))
+    arrow(ax, (46, 51), (46, 46.4))
+    arrow(ax, (46, 37), (46, 29.9))
+    arrow(ax, (20, 23), (20, 13.3), color=HIJAU)
+    ax.text(21.5, 18, "Ya", fontsize=6, color=HIJAU, fontweight="bold")
+    arrow(ax, (72, 23), (92, 23), color=ORANGE)
+    arrow(ax, (92, 23), (92, 69), color=ORANGE)
+    arrow(ax, (92, 69), (88, 69), color=ORANGE)
+    ax.text(93.5, 46, "Tidak", fontsize=6, color=ORANGE, rotation=90, va="center",
+            fontweight="bold")
+    simpan(fig, "fig_kmeans_alur.png")
 
 
 # ---------------------------------------------------------------------------
 # 5. Alur Random Forest
 # ---------------------------------------------------------------------------
 def fig_rf():
-    fig, ax = canvas(9.4, 5.8)
+    fig, ax = canvas(4.3)
     judul(ax, "Alur Ensemble Random Forest")
-    box(ax, 3, 40, 20, 20, "Data latih", fs=10.5, bold=True)
-    for i, y in enumerate([70, 43, 16]):
-        box(ax, 31, y, 22, 13, f"Bootstrap sample {i + 1}", fs=9, fc="#F4F6FA")
-        arrow(ax, (23, 50), (31, y + 6.5))
-    for i, y in enumerate([70, 43, 16]):
-        box(ax, 60, y, 16, 13, f"Pohon {i + 1}", fs=9, fc=HIJAU_MUDA, ec=HIJAU)
-        arrow(ax, (53, y + 6.5), (60, y + 6.5))
-    box(ax, 82, 36, 15, 28,
-        "Agregasi\n\nRegresi:\nrata-rata\n\nKlasifikasi:\nvoting", fs=8.5,
-        fc=ORANGE_MUDA, ec=ORANGE)
-    arrow(ax, (76, 76.5), (82, 58))
-    arrow(ax, (76, 49.5), (82, 50))
-    arrow(ax, (76, 22.5), (82, 42))
-    box(ax, 26, 2, 48, 9,
-        "Keluaran: prediksi nilai atau kelas arah NTP",
-        fc="#F4F6FA", ec=ABU, fs=9.5)
-    arrow(ax, (89, 36), (60, 11))
-    fig.savefig(OUT / "fig_rf_alur.png", bbox_inches="tight", pad_inches=0.15)
-    plt.close(fig)
+    box(ax, 22, 80, 56, 9, "Data latih", fs=6.8, bold=True)
+    for y in (62, 50, 38):
+        box(ax, 2, y, 44, 8, "Bootstrap sample", fs=6.2, fc=ABU_MUDA)
+        box(ax, 54, y, 44, 8, "Pohon keputusan", fs=6.2, fc=HIJAU_MUDA, ec=HIJAU)
+        arrow(ax, (46, y + 4), (54, y + 4))
+    arrow(ax, (50, 80), (24, 70.4))
+    arrow(ax, (50, 80), (24, 58.4))
+    arrow(ax, (50, 80), (24, 46.4))
+    box(ax, 4, 20, 92, 11,
+        "Agregasi: rata-rata (regresi)\natau voting (klasifikasi)",
+        fc=ORANGE_MUDA, ec=ORANGE, fs=6.4)
+    box(ax, 4, 4, 92, 10, "Prediksi nilai atau kelas arah NTP", fc=ABU_MUDA, ec=ABU, fs=6.4)
+    for x in (24, 50, 76):
+        arrow(ax, (x, 38), (x, 31.4))
+    arrow(ax, (50, 20), (50, 14.4))
+    simpan(fig, "fig_rf_alur.png")
 
 
 # ---------------------------------------------------------------------------
-# 6. Pipeline penelitian
+# 6. Pipeline penelitian (snake 2 kolom)
 # ---------------------------------------------------------------------------
 def fig_pipeline_penelitian():
-    fig, ax = canvas(9.6, 6.3)
-    judul(ax, "Arsitektur Desain dan Tahapan Penelitian AGRIVISTA")
+    fig, ax = canvas(4.3)
+    judul(ax, "Tahapan Penelitian AGRIVISTA")
     tahap = [
-        ("1. Pengumpulan\nData", BIRU_MUDA, BIRU),
-        ("2. Preprocessing\n& Pembersihan", BIRU_MUDA, BIRU),
-        ("3. Integrasi Data\n(wide & long)", BIRU_MUDA, BIRU),
-        ("4. EDA &\nAnalisis 4V", HIJAU_MUDA, HIJAU),
-        ("5. Rekayasa\nFitur", HIJAU_MUDA, HIJAU),
-        ("6. Pemodelan\nK-Means & RF", ORANGE_MUDA, ORANGE),
-        ("7. Evaluasi &\nBenchmark", ORANGE_MUDA, ORANGE),
-        ("8. Implementasi\nWeb AGRIVISTA", MERAH_MUDA, MERAH),
+        ("1. Pengumpulan data", BIRU_MUDA, BIRU, 2, 76),
+        ("2. Preprocessing", BIRU_MUDA, BIRU, 2, 60),
+        ("3. Integrasi (wide/long)", BIRU_MUDA, BIRU, 2, 44),
+        ("4. EDA dan analisis 4V", HIJAU_MUDA, HIJAU, 2, 28),
+        ("5. Rekayasa fitur", HIJAU_MUDA, HIJAU, 52, 28),
+        ("6. K-Means dan RF", ORANGE_MUDA, ORANGE, 52, 44),
+        ("7. Evaluasi dan benchmark", ORANGE_MUDA, ORANGE, 52, 60),
+        ("8. Web AGRIVISTA", MERAH_MUDA, MERAH, 52, 76),
     ]
-    pos = [
-        (2, 64), (26.5, 64), (51, 64), (75.5, 64),
-        (75.5, 30), (51, 30), (26.5, 30), (2, 30),
-    ]
-    for (teks, fc, ec), (x, y) in zip(tahap, pos):
-        box(ax, x, y, 22.5, 17, teks, fc=fc, ec=ec, fs=9.5)
-    arrow(ax, (24.5, 72.5), (26.5, 72.5))
-    arrow(ax, (49, 72.5), (51, 72.5))
-    arrow(ax, (73.5, 72.5), (75.5, 72.5))
-    arrow(ax, (86.7, 64), (86.7, 47))
-    arrow(ax, (75.5, 38.5), (73.5, 38.5))
-    arrow(ax, (51, 38.5), (49, 38.5))
-    arrow(ax, (26.5, 38.5), (24.5, 38.5))
-    box(ax, 18, 6, 64, 12,
-        "Semua tahap memakai data resmi BPS/Kementan tanpa data sintetis",
-        fc="#F4F6FA", ec=ABU, fs=9.5)
-    fig.savefig(OUT / "fig_pipeline_penelitian.png", bbox_inches="tight", pad_inches=0.15)
-    plt.close(fig)
+    for teks, fc, ec, x, y in tahap:
+        box(ax, x, y, 46, 11, teks, fc=fc, ec=ec, fs=6.2)
+    for y in (76, 60, 44):
+        arrow(ax, (25, y), (25, y - 5.4))
+    arrow(ax, (48, 33.5), (52, 33.5))
+    for y in (28, 44, 60):
+        arrow(ax, (75, y + 11), (75, y + 16.4))
+    box(ax, 4, 8, 92, 12, "Seluruh tahap memakai data resmi\nBPS dan Kementan (tanpa data sintetis)",
+        fc=ABU_MUDA, ec=ABU, fs=6.1)
+    arrow(ax, (50, 28), (50, 20.6))
+    simpan(fig, "fig_pipeline_penelitian.png")
 
 
 # ---------------------------------------------------------------------------
 # 7. Fitur deret waktu
 # ---------------------------------------------------------------------------
 def fig_feature():
-    fig, ax = canvas(9.6, 4.8)
-    judul(ax, "Pembentukan Fitur Deret Waktu dari Nilai NTP")
-    bulan = ["t-12", "t-6", "t-3", "t-2", "t-1", "t", "t+1"]
-    x0, w, gap = 4, 12, 1.6
-    for i, b in enumerate(bulan):
-        fc = MERAH_MUDA if b == "t+1" else (HIJAU_MUDA if b == "t" else BIRU_MUDA)
-        ec = MERAH if b == "t+1" else (HIJAU if b == "t" else BIRU)
-        box(ax, x0 + i * (w + gap), 55, w, 12, b, fc=fc, ec=ec, fs=10, bold=True)
-    ax.text(4, 72, "Periode historis", fontsize=9.5, color=BIRU, fontweight="bold")
-    ax.text(78, 72, "Target", fontsize=9.5, color=MERAH, fontweight="bold")
+    fig, ax = canvas(4.0)
+    judul(ax, "Fitur Deret Waktu dari Nilai NTP")
+    baris1 = [("t-12", 2), ("t-6", 35), ("t-3", 68)]
+    baris2 = [("t-2", 2), ("t-1", 26), ("t", 50), ("t+1", 74)]
+    for teks, x in baris1:
+        box(ax, x, 82, 30, 8, teks, fc=BIRU_MUDA, ec=BIRU, fs=6.6, bold=True)
+    for teks, x in baris2:
+        fc, ec = (MERAH_MUDA, MERAH) if teks == "t+1" else ((HIJAU_MUDA, HIJAU) if teks == "t" else (BIRU_MUDA, BIRU))
+        box(ax, x, 70, 22, 8, teks, fc=fc, ec=ec, fs=6.6, bold=True)
+    ax.text(50, 91, "periode historis dan target", ha="center", fontsize=5.8, color=ABU)
     ket = [
-        ("ntp_lag_12", "nilai t-12", MERAH_MUDA, MERAH),
-        ("ntp_lag_6", "nilai t-6", BIRU_MUDA, BIRU),
-        ("rolling3 / rolling6", "rata-rata 3 dan 6 periode", HIJAU_MUDA, HIJAU),
-        ("selisih_1 / selisih_12", "perubahan NTP", ORANGE_MUDA, ORANGE),
-        ("bulan_sin / bulan_cos", "siklus musiman", "#F4F6FA", ABU),
+        ("ntp_lag_12, ntp_lag_6 = nilai t-12 dan t-6"),
+        ("rolling3, rolling6 = rata-rata 3 dan 6 periode"),
+        ("selisih_1, selisih_12 = perubahan NTP"),
+        ("bulan_sin, bulan_cos = siklus musiman"),
     ]
-    y = 38
-    for i, (nama, arti, fc, ec) in enumerate(ket):
-        box(ax, 4 + (i % 2) * 47, y, 44, 10, f"{nama} = {arti}", fc=fc, ec=ec, fs=9)
-        if i % 2 == 1:
-            y -= 14
-    arrow(ax, (52, 55), (52, 42), dashed=True)
-    fig.savefig(OUT / "fig_feature_deret.png", bbox_inches="tight", pad_inches=0.15)
-    plt.close(fig)
+    y = 54
+    for teks in ket:
+        box(ax, 2, y, 96, 9, teks, fc=ABU_MUDA, ec=ABU, fs=5.9)
+        y -= 12
+    arrow(ax, (50, 70), (50, 63.6), dashed=True)
+    simpan(fig, "fig_feature_deret.png")
 
 
 # ---------------------------------------------------------------------------
 # 8. Pipeline ML
 # ---------------------------------------------------------------------------
 def fig_ml_pipeline():
-    fig, ax = canvas(9.6, 6.2)
-    judul(ax, "Pipeline EDA, Pemodelan, dan Evaluasi")
-    box(ax, 34, 82, 32, 10, "Data terintegrasi\n(master_long.csv)", fs=9.5)
-    box(ax, 34, 66, 32, 10, "EDA dan analisis 4V", fs=9.5, fc=HIJAU_MUDA, ec=HIJAU)
-    box(ax, 34, 50, 32, 10, "Feature table\n(lag, rolling, musiman)", fs=9.5, fc=HIJAU_MUDA, ec=HIJAU)
-    box(ax, 2, 27, 28, 14, "K-Means\n(clustering provinsi)", fs=9, fc=ORANGE_MUDA, ec=ORANGE)
-    box(ax, 36, 27, 28, 14, "RF Regression\n(prediksi nilai NTP)", fs=9, fc=ORANGE_MUDA, ec=ORANGE)
-    box(ax, 70, 27, 28, 14, "RF Classification\n(arah Naik/Turun)", fs=9, fc=ORANGE_MUDA, ec=ORANGE)
-    box(ax, 18, 7, 64, 11,
-        "Evaluasi metrik dan baseline + benchmark pandas vs Spark",
-        fc=MERAH_MUDA, ec=MERAH, fs=9.5)
-    arrow(ax, (50, 82), (50, 76))
-    arrow(ax, (50, 66), (50, 60))
-    arrow(ax, (44, 50), (16, 41))
-    arrow(ax, (50, 50), (50, 41))
-    arrow(ax, (56, 50), (84, 41))
-    arrow(ax, (16, 27), (34, 18))
-    arrow(ax, (50, 27), (50, 18))
-    arrow(ax, (84, 27), (66, 18))
-    fig.savefig(OUT / "fig_ml_pipeline.png", bbox_inches="tight", pad_inches=0.15)
-    plt.close(fig)
+    fig, ax = canvas(4.3)
+    judul(ax, "Pipeline EDA, Pemodelan, Evaluasi")
+    langkah = [
+        ("Data terintegrasi master_long.csv", BIRU_MUDA, BIRU),
+        ("EDA dan analisis 4V", HIJAU_MUDA, HIJAU),
+        ("Feature table (lag, rolling, musiman)", HIJAU_MUDA, HIJAU),
+        ("K-Means: clustering provinsi", ORANGE_MUDA, ORANGE),
+        ("RF Regression: prediksi nilai NTP", ORANGE_MUDA, ORANGE),
+        ("RF Classification: arah Naik/Turun", ORANGE_MUDA, ORANGE),
+        ("Evaluasi, baseline, benchmark Spark", MERAH_MUDA, MERAH),
+    ]
+    y = 80
+    for i, (teks, fc, ec) in enumerate(langkah):
+        box(ax, 2, y, 96, 9, teks, fc=fc, ec=ec, fs=6.1)
+        if i < len(langkah) - 1:
+            arrow(ax, (50, y), (50, y - 3.1))
+        y -= 12.1
+    simpan(fig, "fig_ml_pipeline.png")
 
 
 # ---------------------------------------------------------------------------
 # 9. Arsitektur sistem
 # ---------------------------------------------------------------------------
 def fig_arsitektur():
-    fig, ax = canvas(9.8, 6.4)
+    fig, ax = canvas(4.2)
     judul(ax, "Arsitektur Sistem AGRIVISTA")
-    box(ax, 4, 74, 92, 16,
-        "Frontend (React + Vite + TypeScript + Tailwind CSS)\n"
-        "Recharts untuk grafik, Leaflet untuk peta, 6 halaman analisis",
-        fc=BIRU_MUDA, ec=BIRU, fs=9.5, bold=False)
-    box(ax, 4, 47, 92, 16,
-        "Backend FastAPI\n"
-        "Router: meta, tren, clusters, forecast, classify, benchmark",
-        fc=HIJAU_MUDA, ec=HIJAU, fs=9.5)
-    box(ax, 4, 6, 43, 28,
-        "Lapisan Data\n\ndata/processed/*.csv\nmaster_long, ntp_nasional_bulanan,\n"
-        "ntp_prov_bulanan, integrasi_*, feature_table_ml",
-        fc=ORANGE_MUDA, ec=ORANGE, fs=8.8)
-    box(ax, 53, 6, 43, 28,
-        "Lapisan Model\n\nbackend/models/*.pkl\nkmeans, rf_regresi_*, rf_klasifikasi_*\n"
-        "metadata.json + reference_bulanan.csv",
-        fc=MERAH_MUDA, ec=MERAH, fs=8.8)
-    arrow(ax, (50, 74), (50, 63), style="<|-|>")
-    ax.text(51, 68, "HTTP / JSON", fontsize=8.5, color=ABU)
-    arrow(ax, (30, 47), (25, 34.5), style="<|-|>")
-    arrow(ax, (70, 47), (75, 34.5), style="<|-|>")
-    ax.text(8, 2.5, "FastAPI juga menyajikan hasil build frontend (dist) sehingga deploy cukup satu layanan.",
-            fontsize=8.3, color=ABU)
-    fig.savefig(OUT / "fig_arsitektur.png", bbox_inches="tight", pad_inches=0.15)
-    plt.close(fig)
+    box(ax, 2, 74, 96, 14,
+        "Frontend: React + Vite + TypeScript\nTailwind, Recharts, Leaflet (6 halaman)",
+        fc=BIRU_MUDA, ec=BIRU, fs=6.2)
+    box(ax, 2, 55, 96, 14,
+        "Backend FastAPI\nmeta, tren, clusters, forecast, classify, benchmark",
+        fc=HIJAU_MUDA, ec=HIJAU, fs=6.2)
+    box(ax, 2, 26, 47, 23,
+        "Lapisan data\n\ndata/processed/*.csv\nmaster_long, ntp_*, feature_table",
+        fc=ORANGE_MUDA, ec=ORANGE, fs=5.8)
+    box(ax, 51, 26, 47, 23,
+        "Lapisan model\n\nbackend/models/*.pkl\nmetadata.json, reference_bulanan",
+        fc=MERAH_MUDA, ec=MERAH, fs=5.8)
+    arrow(ax, (50, 74), (50, 69.4), style="<|-|>")
+    ax.text(51, 71.6, "HTTP/JSON", fontsize=5.4, color=ABU)
+    arrow(ax, (25, 55), (25, 49.4), style="<|-|>")
+    arrow(ax, (75, 55), (75, 49.4), style="<|-|>")
+    ax.text(50, 19, "FastAPI juga menyajikan build frontend (dist)\nsehingga deploy cukup satu layanan.",
+            ha="center", fontsize=5.4, color=ABU)
+    simpan(fig, "fig_arsitektur.png")
 
 
 # ---------------------------------------------------------------------------
 # 10. Alur Google Colab
 # ---------------------------------------------------------------------------
 def fig_colab():
-    fig, ax = canvas(9.6, 4.4)
+    fig, ax = canvas(4.2)
     judul(ax, "Alur Reproduksi Kode di Google Colab")
     langkah = [
-        ("Buka\nGoogle Colab", BIRU_MUDA, BIRU),
-        ("Clone repo /\nunggah data", BIRU_MUDA, BIRU),
-        ("Install\ndependensi", HIJAU_MUDA, HIJAU),
-        ("Jalankan\nnotebook", ORANGE_MUDA, ORANGE),
-        ("Ekspor hasil\ndan gambar", MERAH_MUDA, MERAH),
+        ("Buka Google Colab", BIRU_MUDA, BIRU),
+        ("Clone repo / unggah data", BIRU_MUDA, BIRU),
+        ("Pasang dependensi", HIJAU_MUDA, HIJAU),
+        ("Jalankan notebook berurutan", ORANGE_MUDA, ORANGE),
+        ("Ekspor gambar dan metrik", MERAH_MUDA, MERAH),
     ]
-    x = 1.5
+    y = 80
     for i, (teks, fc, ec) in enumerate(langkah):
-        box(ax, x, 42, 17, 22, teks, fc=fc, ec=ec, fs=9.5)
+        box(ax, 2, y, 96, 9, f"{i + 1}. {teks}", fc=fc, ec=ec, fs=6.3)
         if i < len(langkah) - 1:
-            arrow(ax, (x + 17, 53), (x + 19.3, 53))
-        x += 19.3
-    box(ax, 6, 8, 88, 20,
-        "Notebook: EDA_NTP.ipynb, ML_NTP.ipynb, Benchmark_Spark.ipynb\n"
-        "Data dan model disimpan di repositori agar hasil dapat direproduksi.",
-        fc="#F4F6FA", ec=ABU, fs=9)
-    fig.savefig(OUT / "fig_colab_alur.png", bbox_inches="tight", pad_inches=0.15)
-    plt.close(fig)
+            arrow(ax, (50, y), (50, y - 3.1))
+        y -= 12.2
+    box(ax, 4, 4, 92, 12,
+        "Notebook: EDA_NTP, ML_NTP,\nBenchmark_Spark (di repositori)",
+        fc=ABU_MUDA, ec=ABU, fs=6.1)
+    arrow(ax, (50, 20), (50, 16.4))
+    simpan(fig, "fig_colab_alur.png")
 
 
 # ---------------------------------------------------------------------------
@@ -364,27 +338,28 @@ def fig_colab():
 def fig_confusion():
     meta = json.loads((BASE / "backend" / "models" / "metadata.json").read_text(encoding="utf-8"))
     for nama, kunci, judul_cm in [
-        ("fig_cm_nasional.png", "klasifikasi_nasional", "Confusion Matrix Klasifikasi Nasional"),
-        ("fig_cm_provinsi.png", "klasifikasi_provinsi", "Confusion Matrix Klasifikasi Provinsi"),
+        ("fig_cm_nasional.png", "klasifikasi_nasional", "Confusion Matrix Nasional"),
+        ("fig_cm_provinsi.png", "klasifikasi_provinsi", "Confusion Matrix Provinsi"),
     ]:
         info = meta["metrik"][kunci]
         cm = np.array(info["confusion_matrix"])
         labels = info["labels"]
-        fig, ax = plt.subplots(figsize=(5.2, 4.4), dpi=200)
+        fig, ax = plt.subplots(figsize=(3.2, 2.9), dpi=320)
         im = ax.imshow(cm, cmap="Blues")
         ax.set_xticks(range(len(labels)))
         ax.set_yticks(range(len(labels)))
-        ax.set_xticklabels([f"Prediksi {x}" for x in labels], fontsize=9)
-        ax.set_yticklabels([f"Aktual {x}" for x in labels], fontsize=9)
+        ax.set_xticklabels([f"Pred. {x}" for x in labels], fontsize=6)
+        ax.set_yticklabels([f"Aktual {x}" for x in labels], fontsize=6)
         for i in range(cm.shape[0]):
             for j in range(cm.shape[1]):
                 ax.text(j, i, str(cm[i, j]), ha="center", va="center",
-                        fontsize=13, fontweight="bold",
+                        fontsize=8, fontweight="bold",
                         color="white" if cm[i, j] > cm.max() / 2 else "#10233F")
-        ax.set_title(judul_cm, fontsize=11, fontweight="bold", pad=10)
-        fig.colorbar(im, ax=ax, fraction=0.046, pad=0.04)
+        ax.set_title(judul_cm, fontsize=7, fontweight="bold", pad=6)
+        cb = fig.colorbar(im, ax=ax, fraction=0.046, pad=0.03)
+        cb.ax.tick_params(labelsize=5)
         fig.tight_layout()
-        fig.savefig(OUT / nama, bbox_inches="tight", pad_inches=0.15)
+        fig.savefig(OUT / nama, bbox_inches="tight", pad_inches=0.04)
         plt.close(fig)
         print("confusion matrix", kunci, cm.tolist())
 

@@ -63,3 +63,6 @@ frontend/.vite/
 
 # Cadangan lokal saat revisi dokumen
 laporan/*backup*.docx
+
+# Arsip screenshot lama (sebelum rebranding AGRIVISTA)
+output/screenshots/_lama/

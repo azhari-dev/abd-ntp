@@ -22,7 +22,17 @@ BASE = Path(__file__).resolve().parents[1]
 PAPER = BASE / "laporan" / "PAPER.docx"
 FIG = BASE / "output" / "paper_figures"
 SHOT = BASE / "output" / "screenshots"
-EDA = BASE / "output" / "figures"
+# Figur EDA digambar ulang pada lebar kolom (output/paper_figures/eda).
+EDA = BASE / "output" / "paper_figures" / "eda"
+
+# Batas ukuran gambar: kolom paper 8,9 cm, area teks 18,4 cm, tinggi area
+# teks 23,5 cm. Supaya aman dipakai 8,4 cm x 11 cm.
+MAX_LEBAR_CM = 8.4
+MAX_TINGGI_CM = 11.0
+
+# Lebar tabel maksimum (kolom = 8,92 cm) dan margin sel.
+LEBAR_TABEL_TWIPS = 4877  # 8,6 cm
+MARGIN_SEL_TWIPS = 57     # 0,1 cm kiri/kanan
 
 doc = Document(str(PAPER))
 
@@ -116,12 +126,31 @@ def add_paragraph_before(anchor, text: str, style=None, bold=False, size=None,
     return p
 
 
-def add_figure_before(anchor, path: Path, caption: str, width_cm: float = 15.5):
+def add_figure_before(anchor, path: Path, caption: str, width_cm: float = 8.4):
+    """Sisipkan gambar agar selalu muat dalam satu kolom dan satu halaman.
+
+    Kolom teks paper selebar 8,9 cm, jadi gambar dibatasi 8,4 cm x 11 cm
+    (rasio dipertahankan). Dengan begitu tidak ada gambar yang melewati
+    batas kolom, margin, atau tinggi halaman.
+    """
+    from PIL import Image
+
+    with Image.open(path) as im:
+        rasio = im.width / im.height
+    lebar = min(width_cm, MAX_LEBAR_CM)
+    tinggi = lebar / rasio
+    if tinggi > MAX_TINGGI_CM:
+        tinggi = MAX_TINGGI_CM
+        lebar = tinggi * rasio
+
     p = anchor.insert_paragraph_before()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p.paragraph_format.space_before = Pt(6)
-    p.paragraph_format.space_after = Pt(2)
-    p.add_run().add_picture(str(path), width=Cm(width_cm))
+    p.paragraph_format.left_indent = Cm(0)
+    p.paragraph_format.right_indent = Cm(0)
+    p.paragraph_format.space_before = Pt(5)
+    p.paragraph_format.space_after = Pt(1)
+    p.paragraph_format.keep_with_next = True  # caption tetap satu halaman dengan gambar
+    p.add_run().add_picture(str(path), width=Cm(lebar))
     cap = anchor.insert_paragraph_before()
     try:
         cap.style = doc.styles["16_Figure Caption"]
@@ -141,9 +170,10 @@ def add_figure_before(anchor, path: Path, caption: str, width_cm: float = 15.5):
     posisi = 0 if p_style is None else list(p_pr).index(p_style) + 1
     p_pr.insert(posisi, num_pr)
     cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    cap.paragraph_format.space_after = Pt(8)
+    cap.paragraph_format.space_before = Pt(1)
+    cap.paragraph_format.space_after = Pt(7)
     run = cap.add_run(caption)
-    run.font.size = Pt(9)
+    run.font.size = Pt(8)
     return p
 
 
@@ -474,7 +504,7 @@ def sisip_equation_bab2():
     # 2.2 4V: gambar diletakkan di akhir subbab 4V (sebelum heading EDA).
     a = find_para(exact="Exploratory Data Analysis")
     add_figure_before(a, FIG / "fig_4v.png",
-                      "Gambar 2. Kerangka karakteristik 4V pada data NTP", 15.5)
+                      "Gambar 2. Kerangka karakteristik 4V pada data NTP")
 
     # 2.3 EDA: flowchart diletakkan tepat sebelum heading K-Means.
     a = find_para(exact="K-Means Clustering")
@@ -493,7 +523,7 @@ def sisip_equation_bab2():
     add_equation_before(a, EQ["jarak"])
     add_equation_before(a, EQ["silhouette"])
     add_figure_before(a, FIG / "fig_kmeans_alur.png",
-                      "Gambar 4. Alur algoritma K-Means", 10.5)
+                      "Gambar 4. Alur algoritma K-Means")
 
     # 2.5 Random Forest: agregasi + Gini + flowchart sebelum heading Evaluasi.
     a = find_para(exact="Evaluasi Model")
@@ -506,7 +536,7 @@ def sisip_equation_bab2():
     add_equation_before(a, EQ["voting"])
     add_equation_before(a, EQ["gini"])
     add_figure_before(a, FIG / "fig_rf_alur.png",
-                      "Gambar 5. Alur ensemble Random Forest", 15.5)
+                      "Gambar 5. Alur ensemble Random Forest")
 
     # 2.6 Evaluasi: MAPE masuk kelompok regresi, metrik lain untuk klasifikasi.
     a = find_para(prefix="Evaluasi perlu dibandingkan dengan baseline sederhana")
@@ -544,7 +574,7 @@ def sisip_equation_bab3():
     # 3.1 arsitektur desain penelitian
     a = find_para(prefix="Sumber dan Cakupan Data")
     add_figure_before(a, FIG / "fig_pipeline_penelitian.png",
-                      "Gambar 6. Arsitektur desain dan tahapan penelitian AGRIVISTA", 15.5)
+                      "Gambar 6. Arsitektur desain dan tahapan penelitian AGRIVISTA")
 
     # EDA: statistik deskriptif
     a = find_para(prefix="Dokumentasi proyek mencatat beberapa temuan awal")
@@ -570,7 +600,7 @@ def sisip_equation_bab3():
     add_equation_before(a, EQ["rolling"])
     add_equation_before(a, EQ["musiman"])
     add_figure_before(a, FIG / "fig_feature_deret.png",
-                      "Gambar 7. Pembentukan fitur deret waktu dari nilai NTP", 15.5)
+                      "Gambar 7. Pembentukan fitur deret waktu dari nilai NTP")
 
     # K-Means metodologi
     a = find_para(prefix="Pemodelan Random Forest Regression")
@@ -605,7 +635,7 @@ def sisip_equation_bab3():
     add_equation_before(a, EQ["voting"])
     add_equation_before(a, EQ["gini"])
     add_figure_before(a, FIG / "fig_ml_pipeline.png",
-                      "Gambar 8. Pipeline EDA, pemodelan, dan evaluasi", 15.5)
+                      "Gambar 8. Pipeline EDA, pemodelan, dan evaluasi")
 
     # Benchmark
     a = find_para(prefix="IMPLEMENTASI SISTEM")
@@ -620,43 +650,43 @@ def sisip_equation_bab3():
 def sisip_bab4():
     a = find_para(prefix="Modul Analisis Data")
     add_figure_before(a, FIG / "fig_arsitektur.png",
-                      "Gambar 9. Arsitektur sistem AGRIVISTA", 15.5)
+                      "Gambar 9. Arsitektur sistem AGRIVISTA")
 
     a = find_para(prefix="Modul Clustering")
     add_figure_before(a, SHOT / "01_ringkasan.png",
-                      "Gambar 10. Halaman Ringkasan pada antarmuka AGRIVISTA", 14.5)
+                      "Gambar 10. Halaman Ringkasan pada antarmuka AGRIVISTA")
 
     a = find_para(prefix="Modul Prediksi dan Klasifikasi")
     add_figure_before(a, SHOT / "03_clustering.png",
-                      "Gambar 11. Halaman Clustering dengan peta kelompok provinsi", 12.5)
+                      "Gambar 11. Halaman Clustering dengan peta kelompok provinsi")
 
     a = find_para(prefix="Modul Benchmark")
     add_figure_before(a, SHOT / "04_prediksi.png",
-                      "Gambar 12. Halaman Prediksi nilai NTP", 14.5)
+                      "Gambar 12. Halaman Prediksi nilai NTP")
 
 
 def sisip_bab5():
     a = find_para(prefix="Hasil K-Means Clustering")
     add_figure_before(a, EDA / "fig01_tren_nasional.png",
-                      "Gambar 13. Tren NTP nasional", 15.5)
+                      "Gambar 13. Tren NTP nasional")
     add_figure_before(a, EDA / "fig02_ntp_antarprovinsi.png",
-                      "Gambar 14. Perbandingan NTP antarprovinsi", 15.5)
+                      "Gambar 14. Perbandingan NTP antarprovinsi")
     add_figure_before(a, EDA / "fig04_heatmap_prov_bulan_2025.png",
-                      "Gambar 15. Heatmap NTP provinsi per bulan tahun 2025", 12.5)
+                      "Gambar 15. Heatmap NTP provinsi per bulan tahun 2025")
     add_figure_before(a, EDA / "fig07_subsektor_2026.png",
-                      "Gambar 16. NTP menurut subsektor tahun 2026", 14.5)
+                      "Gambar 16. NTP menurut subsektor tahun 2026")
     add_figure_before(a, EDA / "fig09_uji_veracity.png",
-                      "Gambar 17. Hasil uji veracity terhadap identitas NTP", 14.5)
+                      "Gambar 17. Hasil uji veracity terhadap identitas NTP")
     add_figure_before(a, EDA / "fig10_volume.png",
-                      "Gambar 18. Volume data pada setiap tabel", 14.5)
+                      "Gambar 18. Volume data pada setiap tabel")
 
     a = find_para(prefix="Analisis Fitur Penting")
     add_figure_before(a, SHOT / "05_klasifikasi.png",
-                      "Gambar 19. Halaman Klasifikasi arah perubahan NTP", 14.5)
+                      "Gambar 19. Halaman Klasifikasi arah perubahan NTP")
     add_figure_before(a, FIG / "fig_cm_nasional.png",
-                      "Gambar 20. Confusion matrix klasifikasi nasional", 10.0)
+                      "Gambar 20. Confusion matrix klasifikasi nasional")
     add_figure_before(a, FIG / "fig_cm_provinsi.png",
-                      "Gambar 21. Confusion matrix klasifikasi provinsi", 10.5)
+                      "Gambar 21. Confusion matrix klasifikasi provinsi")
 
 
 # ---------------------------------------------------------------------------
@@ -680,7 +710,7 @@ def sisip_colab():
         style="Normal", space_before=4,
     )
     add_figure_before(a, FIG / "fig_colab_alur.png",
-                      "Gambar 22. Alur reproduksi kode di Google Colab", 15.5)
+                      "Gambar 22. Alur reproduksi kode di Google Colab")
 
     add_code_before(
         a,
@@ -919,16 +949,125 @@ def tambah_caption_tabel():
             break
         cap = doc.add_paragraph()
         cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        cap.paragraph_format.space_before = Pt(8)
-        cap.paragraph_format.space_after = Pt(3)
+        cap.paragraph_format.left_indent = Cm(0)
+        cap.paragraph_format.right_indent = Cm(0)
+        cap.paragraph_format.space_before = Pt(7)
+        cap.paragraph_format.space_after = Pt(2)
+        cap.paragraph_format.keep_with_next = True  # caption menempel ke tabel
         run = cap.add_run(f"Tabel {i + 1}. {judul_tabel[i]}")
         run.bold = True
-        run.font.size = Pt(9)
+        run.font.size = Pt(8)
         tabel._tbl.addprevious(cap._p)
 
 
 # ---------------------------------------------------------------------------
-# main
+# 7. Tata letak tabel
+# ---------------------------------------------------------------------------
+def _lebar_teks_cm(teks: str, pt: float = 8.0) -> float:
+    """Perkiraan lebar teks (cm) memakai metrik font Arial."""
+    try:
+        from PIL import ImageFont
+
+        if getattr(_lebar_teks_cm, "_font", None) is None:
+            _lebar_teks_cm._font = ImageFont.truetype("C:/Windows/Fonts/arial.ttf", 80)
+        return _lebar_teks_cm._font.getlength(teks) * pt / 80 / 72 * 2.54
+    except Exception:
+        return len(teks) * pt * 0.5 / 72 * 2.54
+
+
+def _set_tbl_pr(tbl, tag: str) -> OxmlElement:
+    pr = tbl.tblPr
+    el = pr.find(qn(tag))
+    if el is None:
+        el = OxmlElement(tag)
+        pr.append(el)
+    return el
+
+
+def rapikan_tabel():
+    """Paksa semua tabel muat dalam satu kolom (8,6 cm) tanpa kata terpotong.
+
+    Lebar kolom dihitung dari kata terpanjang pada kolom tersebut, lalu sisa
+    ruang dibagikan proporsional terhadap lebar awal. Layout dibuat fixed agar
+    Word tidak melebarkan tabel melewati kolom.
+    """
+    from docx.shared import Twips
+
+    total_cm = 8.6
+    for tabel in doc.tables:
+        tbl = tabel._tbl
+        tabel.autofit = False
+        grid = tbl.find(qn("w:tblGrid"))
+        cols = grid.findall(qn("w:gridCol"))
+        n = len(cols)
+        if n == 0:
+            continue
+
+        # Lebar minimum setiap kolom = kata terpanjang + margin sel.
+        lebar_awal = [max(int(c.get(qn("w:w")) or 0), 1) for c in cols]
+        minimum = [0.0] * n
+        for j, kol in enumerate(tabel.columns):
+            for cell in kol.cells:
+                for kata in cell.text.split():
+                    minimum[j] = max(minimum[j], _lebar_teks_cm(kata))
+            minimum[j] = minimum[j] + 0.3  # margin sel + ruang aman
+
+        jumlah_min = sum(minimum)
+        if jumlah_min >= total_cm:
+            bobot = [m / jumlah_min for m in minimum]
+        else:
+            sisa = total_cm - jumlah_min
+            jumlah_awal = sum(lebar_awal)
+            bobot = [m / total_cm + sisa * (lw / jumlah_awal) / total_cm
+                     for m, lw in zip(minimum, lebar_awal)]
+
+        twips = [int(round(b * total_cm * 567)) for b in bobot]
+        twips[-1] += LEBAR_TABEL_TWIPS - sum(twips)
+
+        for col, w in zip(cols, twips):
+            col.set(qn("w:w"), str(w))
+        for baris in tabel.rows:
+            for cell, w in zip(baris.cells, twips):
+                cell.width = Twips(w)
+
+        # tblW tetap + layout fixed
+        tbl_w = _set_tbl_pr(tbl, "w:tblW")
+        tbl_w.set(qn("w:w"), str(LEBAR_TABEL_TWIPS))
+        tbl_w.set(qn("w:type"), "dxa")
+        layout = _set_tbl_pr(tbl, "w:tblLayout")
+        layout.set(qn("w:type"), "fixed")
+
+        # Margin sel rapat
+        cell_mar = _set_tbl_pr(tbl, "w:tblCellMar")
+        for tag, nilai in (("top", 20), ("left", MARGIN_SEL_TWIPS),
+                           ("bottom", 20), ("right", MARGIN_SEL_TWIPS)):
+            el = cell_mar.find(qn(f"w:{tag}"))
+            if el is None:
+                el = OxmlElement(f"w:{tag}")
+                cell_mar.append(el)
+            el.set(qn("w:w"), str(nilai))
+            el.set(qn("w:type"), "dxa")
+
+        # Font 8 pt, spasi rapat, baris tidak dipaksa tinggi tetap
+        for baris in tabel.rows:
+            tr_pr = baris._tr.find(qn("w:trPr"))
+            if tr_pr is None:
+                tr_pr = OxmlElement("w:trPr")
+                baris._tr.insert(0, tr_pr)
+            if tr_pr.find(qn("w:cantSplit")) is None:
+                tr_pr.append(OxmlElement("w:cantSplit"))  # baris tidak terbelah halaman
+            for tinggi in tr_pr.findall(qn("w:trHeight")):
+                tinggi.set(qn("w:hRule"), "atLeast")
+            for cell in baris.cells:
+                for p in cell.paragraphs:
+                    p.paragraph_format.space_before = Pt(0)
+                    p.paragraph_format.space_after = Pt(0)
+                    for run in p.runs:
+                        run.font.size = Pt(8)
+
+
+# ---------------------------------------------------------------------------
+# 8. main
 # ---------------------------------------------------------------------------
 def main():
     siapkan_equations()
@@ -942,10 +1081,12 @@ def main():
     sisip_colab()
     perbaiki_referensi()
     tambah_caption_tabel()
+    rapikan_tabel()
     doc.save(str(PAPER))
     print("PAPER.docx berhasil diperbarui:", PAPER)
 
 
 if __name__ == "__main__":
     main()
-
+
+
