@@ -53,11 +53,57 @@ def box(ax, x, y, w, h, text, fc=BIRU_MUDA, ec=BIRU, fs=6.8, bold=False, tc="#10
             linewidth=0.9, edgecolor=ec, facecolor=fc,
         )
     )
-    ax.text(
+    artist = ax.text(
         x + w / 2, y + h / 2, text,
         ha="center", va="center", fontsize=fs, linespacing=1.35,
         fontweight="bold" if bold else "normal", color=tc,
     )
+    _KOTAK.append((ax, x, y, w, h, text, fs, artist))
+
+
+# Daftar kotak yang digambar, dipakai pemeriksa luapan teks di simpan().
+_KOTAK: list = []
+MASALAH: list[str] = []
+
+
+def _cek_luapan(nama: str, fig) -> None:
+    """Pastikan tidak ada teks yang keluar dari kotak pembungkus/kanvas."""
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    for ax, x, y, w, h, text, fs, _ in _KOTAK:
+        if ax.figure is not fig:
+            continue
+        inv = ax.transData.inverted()
+        for baris in text.split("\n"):
+            if not baris.strip():
+                continue
+            sementara = ax.text(0, 0, baris, fontsize=fs)
+            bb = sementara.get_window_extent(renderer)
+            lebar = abs(inv.transform((bb.x1, 0))[0] - inv.transform((bb.x0, 0))[0])
+            sementara.remove()
+            if lebar > w - 1.0:
+                MASALAH.append(f"{nama}: teks {baris!r} lebar {lebar:.1f} > kotak {w}")
+        n_baris = max(len(text.split("\n")), 1)
+        tinggi = n_baris * fs * 1.35 / (fig.get_size_inches()[1] * 72) * 100
+        if tinggi > h - 1.0:
+            MASALAH.append(f"{nama}: tinggi teks {tinggi:.1f} > kotak {h} (fs={fs})")
+
+    # Teks bebas (judul/ catatan) tidak boleh melewati kanvas 0-100.
+    for ax in fig.axes:
+        inv = ax.transData.inverted()
+        for t in ax.texts:
+            bb = t.get_window_extent(renderer)
+            xs, ys = [], []
+            for px, py in ((bb.x0, bb.y0), (bb.x1, bb.y0), (bb.x0, bb.y1), (bb.x1, bb.y1)):
+                px_d, py_d = inv.transform((px, py))
+                xs.append(px_d)
+                ys.append(py_d)
+            if min(xs) < -0.5 or max(xs) > 100.5 or min(ys) < -1 or max(ys) > 100.5:
+                MASALAH.append(
+                    f"{nama}: teks {t.get_text().splitlines()[0][:30]!r} keluar kanvas "
+                    f"({min(xs):.1f}-{max(xs):.1f})"
+                )
+    _KOTAK.clear()
 
 
 def diamond(ax, cx, cy, w, h, text, fs=6.8):
@@ -80,6 +126,7 @@ def judul(ax, teks, fs=8.2):
 
 
 def simpan(fig, nama):
+    _cek_luapan(nama, fig)
     fig.savefig(OUT / nama, bbox_inches="tight", pad_inches=0.04, facecolor="white")
     plt.close(fig)
 
@@ -205,17 +252,18 @@ def fig_pipeline_penelitian():
     fig, ax = canvas(4.3)
     judul(ax, "Tahapan Penelitian AGRIVISTA")
     tahap = [
-        ("1. Pengumpulan data", BIRU_MUDA, BIRU, 2, 76),
-        ("2. Preprocessing", BIRU_MUDA, BIRU, 2, 60),
-        ("3. Integrasi (wide/long)", BIRU_MUDA, BIRU, 2, 44),
-        ("4. EDA dan analisis 4V", HIJAU_MUDA, HIJAU, 2, 28),
-        ("5. Rekayasa fitur", HIJAU_MUDA, HIJAU, 52, 28),
-        ("6. K-Means dan RF", ORANGE_MUDA, ORANGE, 52, 44),
-        ("7. Evaluasi dan benchmark", ORANGE_MUDA, ORANGE, 52, 60),
-        ("8. Web AGRIVISTA", MERAH_MUDA, MERAH, 52, 76),
+        ("1. Pengumpulan data", BIRU_MUDA, BIRU, 2, 76, 6.2),
+        ("2. Preprocessing", BIRU_MUDA, BIRU, 2, 60, 6.2),
+        ("3. Integrasi (wide/long)", BIRU_MUDA, BIRU, 2, 44, 6.2),
+        ("4. EDA dan analisis 4V", HIJAU_MUDA, HIJAU, 2, 28, 6.2),
+        ("5. Rekayasa fitur", HIJAU_MUDA, HIJAU, 52, 28, 6.2),
+        ("6. K-Means dan RF", ORANGE_MUDA, ORANGE, 52, 44, 6.2),
+        # Font dikecilkan agar teks panjang tetap di dalam kotak 46.
+        ("7. Evaluasi dan benchmark", ORANGE_MUDA, ORANGE, 52, 60, 5.7),
+        ("8. Web AGRIVISTA", MERAH_MUDA, MERAH, 52, 76, 6.2),
     ]
-    for teks, fc, ec, x, y in tahap:
-        box(ax, x, y, 46, 11, teks, fc=fc, ec=ec, fs=6.2)
+    for teks, fc, ec, x, y, fs in tahap:
+        box(ax, x, y, 46, 11, teks, fc=fc, ec=ec, fs=fs)
     for y in (76, 60, 44):
         arrow(ax, (25, y), (25, y - 5.4))
     arrow(ax, (48, 33.5), (52, 33.5))
@@ -289,14 +337,14 @@ def fig_arsitektur():
         "Frontend: React + Vite + TypeScript\nTailwind, Recharts, Leaflet (6 halaman)",
         fc=BIRU_MUDA, ec=BIRU, fs=6.2)
     box(ax, 2, 55, 96, 14,
-        "Backend FastAPI\nmeta, tren, clusters, forecast, classify, benchmark",
-        fc=HIJAU_MUDA, ec=HIJAU, fs=6.2)
+        "Backend FastAPI\nmeta, tren, clusters, forecast,\nclassify, benchmark",
+        fc=HIJAU_MUDA, ec=HIJAU, fs=6.0)
     box(ax, 2, 26, 47, 23,
-        "Lapisan data\n\ndata/processed/*.csv\nmaster_long, ntp_*, feature_table",
-        fc=ORANGE_MUDA, ec=ORANGE, fs=5.8)
+        "Lapisan data\n\ndata/processed/*.csv\nmaster_long.csv,\nntp_*, feature_table",
+        fc=ORANGE_MUDA, ec=ORANGE, fs=5.6)
     box(ax, 51, 26, 47, 23,
-        "Lapisan model\n\nbackend/models/*.pkl\nmetadata.json, reference_bulanan",
-        fc=MERAH_MUDA, ec=MERAH, fs=5.8)
+        "Lapisan model\n\nbackend/models/*.pkl\nmetadata.json,\nreference_bulanan.csv",
+        fc=MERAH_MUDA, ec=MERAH, fs=5.6)
     arrow(ax, (50, 74), (50, 69.4), style="<|-|>")
     ax.text(51, 71.6, "HTTP/JSON", fontsize=5.4, color=ABU)
     arrow(ax, (25, 55), (25, 49.4), style="<|-|>")
@@ -376,6 +424,12 @@ if __name__ == "__main__":
     fig_arsitektur()
     fig_colab()
     fig_confusion()
+    if MASALAH:
+        print("\nPERINGATAN: ada teks yang keluar dari kotak/kanvas:")
+        for m in MASALAH:
+            print(" -", m)
+        raise SystemExit(1)
+    print("Pemeriksa luapan teks: bersih (0 pelanggaran).")
     print("Selesai. Aset ada di", OUT)
     for f in sorted(OUT.glob("*.png")):
         print(" -", f.name)

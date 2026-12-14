@@ -117,6 +117,12 @@ def add_paragraph_before(anchor, text: str, style=None, bold=False, size=None,
         run.bold = True
     if size:
         run.font.size = Pt(size)
+    if align is None:
+        # Style Normal pada template ini rata tengah; paragraf body harus
+        # justify agar konsisten dengan teks lain. Heading tetap mengikuti
+        # style-nya (rata kiri).
+        if style in (None, "Normal", "Body Text"):
+            align = WD_ALIGN_PARAGRAPH.JUSTIFY
     if align is not None:
         p.alignment = align
     if space_before is not None:
@@ -200,6 +206,7 @@ def add_hyperlink(paragraph, url: str, text: str):
 
 def add_source_before(anchor, label: str, url: str, style="Normal"):
     p = anchor.insert_paragraph_before(style=style)
+    p.alignment = WD_ALIGN_PARAGRAPH.LEFT  # daftar poin rata kiri seperti referensi
     p.paragraph_format.left_indent = Cm(0.5)
     p.paragraph_format.space_after = Pt(1)
     p.add_run("• " + label + ": ")
@@ -210,14 +217,17 @@ def add_source_before(anchor, label: str, url: str, style="Normal"):
 def add_code_before(anchor, code: str, label: str | None = None):
     if label:
         p = anchor.insert_paragraph_before()
+        p.alignment = WD_ALIGN_PARAGRAPH.LEFT
         p.paragraph_format.space_before = Pt(6)
         p.paragraph_format.space_after = Pt(2)
         r = p.add_run(label)
         r.bold = True
         r.font.size = Pt(9)
     p = anchor.insert_paragraph_before()
+    p.alignment = WD_ALIGN_PARAGRAPH.LEFT  # kode selalu rata kiri, seperti di Colab
     pf = p.paragraph_format
     pf.left_indent = Cm(0.3)
+    pf.right_indent = Cm(0)
     pf.line_spacing = 1.0
     pf.space_before = Pt(2)
     pf.space_after = Pt(5)
@@ -918,8 +928,8 @@ def perbaiki_referensi():
         if any(t.startswith(nomor + " ") for t in teks_semua):
             continue
         teks, url = ref[nomor]
-        doc.add_paragraph()
         p = doc.add_paragraph()
+        p.alignment = WD_ALIGN_PARAGRAPH.LEFT  # samakan dengan referensi [1]-[8]
         base = teks.split(url)[0]
         p.add_run(base)
         if url:
@@ -982,6 +992,21 @@ def _set_tbl_pr(tbl, tag: str) -> OxmlElement:
         el = OxmlElement(tag)
         pr.append(el)
     return el
+
+
+_POLA_ANGKA = re.compile(
+    r"^[\s<>≤≥±~\-–—]*[\d.,]+"
+    r"(\s*(%|dtk|detik|cm|mm|pt|KB|MB|GB|TB|baris|provinsi))?$",
+    re.I,
+)
+
+
+def _sel_numerik(teks: str) -> bool:
+    """True bila isi sel hanya angka/nilai (termasuk satuan), bukan teks."""
+    t = teks.strip()
+    if not t:
+        return True
+    return bool(_POLA_ANGKA.match(t)) or t in {"–", "-", "—"}
 
 
 def rapikan_tabel():
@@ -1049,7 +1074,7 @@ def rapikan_tabel():
             el.set(qn("w:type"), "dxa")
 
         # Font 8 pt, spasi rapat, baris tidak dipaksa tinggi tetap
-        for baris in tabel.rows:
+        for i_baris, baris in enumerate(tabel.rows):
             tr_pr = baris._tr.find(qn("w:trPr"))
             if tr_pr is None:
                 tr_pr = OxmlElement("w:trPr")
@@ -1059,7 +1084,14 @@ def rapikan_tabel():
             for tinggi in tr_pr.findall(qn("w:trHeight")):
                 tinggi.set(qn("w:hRule"), "atLeast")
             for cell in baris.cells:
+                # Header dan sel angka rata tengah; sel teks rata kiri agar
+                # mudah dibaca dan konsisten dengan paragraf body.
+                teks = cell.text.strip()
+                rata = (WD_ALIGN_PARAGRAPH.CENTER
+                        if i_baris == 0 or _sel_numerik(teks)
+                        else WD_ALIGN_PARAGRAPH.LEFT)
                 for p in cell.paragraphs:
+                    p.alignment = rata
                     p.paragraph_format.space_before = Pt(0)
                     p.paragraph_format.space_after = Pt(0)
                     for run in p.runs:

@@ -34,6 +34,40 @@ KATA_UJI = ["Integrasi", "perbandingan", "Kementerian", "preprocessing",
 # Catatan kaki template (letaknya di bawah margin badan teks).
 CATATAN_KAKI = ("korespondensi", "naskah diterima", "direvisi", "disetujui")
 
+# Judul bagian yang memang rata tengah pada template.
+JUDUL_TENGAH = {"DEKLARASI", "REFERENSI", "ABSTRAK", "ABSTRACT", "KATA PENGANTAR"}
+
+
+def cek_perataan_docx(masalah: list[str]) -> None:
+    """Pastikan paragraf body tidak rata tengah (style Normal template = center)."""
+    from docx import Document
+    from docx.enum.text import WD_ALIGN_PARAGRAPH as W
+
+    docx_path = BASE / "laporan" / "PAPER.docx"
+    if not docx_path.exists():
+        masalah.append(f"DOCX belum ada: {docx_path}")
+        return
+
+    dok = Document(docx_path)
+    for i, p in enumerate(dok.paragraphs):
+        teks = p.text.strip()
+        if not teks or p.style.name not in ("Normal", "Body Text"):
+            continue
+        if p.alignment == W.CENTER:
+            if teks.startswith(("Tabel ", "Gambar ")) or teks in JUDUL_TENGAH:
+                continue  # caption & judul bagian: konvensi jurnal
+            masalah.append(f"DOCX par.{i}: paragraf body rata tengah -> {teks[:60]!r}")
+        if re.match(r"Kode \d+\.", teks) and p.alignment != W.LEFT:
+            masalah.append(f"DOCX par.{i}: label kode tidak rata kiri -> {teks[:60]!r}")
+
+    # Blok kode (font Consolas) wajib rata kiri.
+    for i, p in enumerate(dok.paragraphs):
+        if not p.text.strip():
+            continue
+        konsol = any(r.font.name == "Consolas" for r in p.runs)
+        if konsol and p.alignment != W.LEFT:
+            masalah.append(f"DOCX par.{i}: blok kode tidak rata kiri -> {p.text[:50]!r}")
+
 
 def cek_rentang(nama: str, hal: int, rect, cek_bawah: bool = True) -> list[str]:
     pesan = []
@@ -112,6 +146,7 @@ def main() -> int:
                 terpotong.append(kata)
                 break
 
+    cek_perataan_docx(masalah)
     print(f"halaman          : {dok.page_count}")
     print(f"jumlah gambar    : {jumlah_gambar}")
     print(f"tepi kanan maks  : {kanan_maks:.1f} pt (batas {KANAN})")
